@@ -1,0 +1,25 @@
+{
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "You can eat meat, fish, eggs, fruit, and vegetables. You're not going to eat bread, pasta, rice, tortillas, anything else. If it's not in that short list, water, coffee, or tea are fine. What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "awaiting_relevance_screening",
+      "retrieval": {
+        "status": "awaiting_relevance_screening",
+        "evidence_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/ollama-claim-contract-v1/claims/79443ea88e6b7475/retrieval/evidence-input.json",
+        "evidence_sha256": "e85e97a141fd2e7af2ff08511eed19d3ce630537541f41765fe2c67abcc7f265",
+        "candidate_pmids": 50,
+        "usable_abstracts": 49,
+        "unresolved_pmids": [],
+        "empty_abstract_pmids": [
+          "5831016"
+        ],
+        "queries": [
+          "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab]) AND (\"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"[tiab] OR \"processed foods\"[tiab] OR \"excess carbohydrates\"[tiab] OR \"excess fats\"[tiab] OR \"high carbohydrate intake\"[tiab] OR \"high fat intake\"[tiab])",
+          "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab])",
+          "(\"meat\"[tiab] OR \"fish\"[tiab] OR \"eggs\"[tiab] OR \"vegetables\"[tiab] OR \"fruit\"[tiab]) AND (\"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab])"
+        ]
+      }
+    }
+  ]
+}

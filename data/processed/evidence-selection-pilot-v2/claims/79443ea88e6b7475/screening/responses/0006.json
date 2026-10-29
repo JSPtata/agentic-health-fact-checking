@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\n      \"Q4\"\n    ]\n  },\n  \"outcome\": {\n    \"match\": \"match\",\n    \"quote_ids\": [\n      \"Q7\"\n    ]\n  },\n  \"context\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\n      \"Q3\"\n    ]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which differs from the low-carbohydrate intervention (<40g/d) studied in the abstract. The study population is limited to individuals without cardiovascular disease or diabetes, whereas the claim is generalized.\",\n  \"gaps\": [\n    \"The study does not evaluate the specific dietary composition described in the claim.\",\n    \"The claim lacks specific population parameters.\"\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 934,
+  "eval_count": 219,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

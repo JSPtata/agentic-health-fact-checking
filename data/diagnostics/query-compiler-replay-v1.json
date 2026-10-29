@@ -1,0 +1,27 @@
+{
+  "api_calls": 0,
+  "saved_runs_changed": false,
+  "scope": "Broad discovery queries. Omitted context remains a verification requirement.",
+  "results": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "attempt": 1,
+      "previous_error": "Each concept must be a short plain-text term",
+      "queries": [
+        "(\"animal-based diet\"[tiab] OR \"eating meat, fish, eggs, vegetables, and fruit\"[tiab] OR \"low carbohydrate diet\"[tiab] OR \"paleolithic diet\"[tiab] OR \"unprocessed food\"[tiab] OR \"whole foods diet\"[tiab]) AND (\"adipose tissue reduction\"[tiab] OR \"body composition change\"[tiab] OR \"body fat percentage\"[tiab] OR \"fat loss\"[tiab] OR \"lose a lot of fat\"[tiab] OR \"weight loss\"[tiab])"
+      ],
+      "context_constrained": false,
+      "original_context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together"
+    },
+    {
+      "claim_id": "nutrition-01-c001",
+      "attempt": 2,
+      "previous_error": "Each concept must be a short plain-text term",
+      "queries": [
+        "(\"animal protein\"[tiab] OR \"eating meat, fish, eggs, vegetables, and fruit\"[tiab] OR \"elimination diet\"[tiab] OR \"low carbohydrate diet\"[tiab] OR \"plant based foods\"[tiab] OR \"whole foods diet\"[tiab]) AND (\"adipose tissue loss\"[tiab] OR \"body composition change\"[tiab] OR \"fat loss\"[tiab] OR \"lose a lot of fat\"[tiab] OR \"weight loss\"[tiab] OR \"weight reduction\"[tiab])"
+      ],
+      "context_constrained": false,
+      "original_context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together"
+    }
+  ]
+}

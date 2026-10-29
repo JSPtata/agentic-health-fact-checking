@@ -1,0 +1,843 @@
+{
+  "schema_version": "checkpoint-screening-review-v1",
+  "recorded_events": [
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "structure_checked",
+      "prompt_sha256": "07813a35b133a98dc4d62323f5f139ec2a31c6cc6205ab643499cac4243b9abb",
+      "response_file": "responses/0001.json"
+    },
+    {
+      "key": "fdadab6faba4d9296fa1fc753c54605f2e47537d8b260e7171aeff8c61675a15",
+      "status": "invalid_output",
+      "prompt_sha256": "e2ce74674a637b4153f677e76590bc3ecee75b282c89948aa62900f13fce1735",
+      "response_file": "responses/0002.json",
+      "error": "A relevance judgment requires source quotation IDs"
+    },
+    {
+      "key": "fdadab6faba4d9296fa1fc753c54605f2e47537d8b260e7171aeff8c61675a15",
+      "status": "structure_checked",
+      "prompt_sha256": "6d98c0c551318a708781ad8bcc2c276d79444367d70bc6ad6ecaa1549aa3c528",
+      "response_file": "responses/0003.json"
+    },
+    {
+      "key": "913421be184be596719f77f87a425f6ade64f293504fb041de668e80c5db74c8",
+      "status": "structure_checked",
+      "prompt_sha256": "0df097f9f7bc2e60ea37893800637bf64a8a0e6565ae9903ec26a9ae0800c7e0",
+      "response_file": "responses/0004.json"
+    },
+    {
+      "key": "a964a3409da4991d4b394a897aaee68fc7ad27f4c667d21aba87af74aa2499c2",
+      "status": "structure_checked",
+      "prompt_sha256": "534fbdfe7cbd5c3f4da35848e46747c7dad3aa0d064a611a6d0d879ba671c289",
+      "response_file": "responses/0005.json"
+    },
+    {
+      "key": "4aaf16b4886f89219ab554ec747dc58768476ee9d5ba9d93bf514854a9c92091",
+      "status": "structure_checked",
+      "prompt_sha256": "f8afab9b015b90b907a04209e6b654e0b0c6fb1471eaa24bd779d95277743d34",
+      "response_file": "responses/0006.json"
+    },
+    {
+      "key": "b171947d94d79080ad894e0f792fe6ce13b4500cd69f1dc3131dd2b979b66d03",
+      "status": "invalid_output",
+      "prompt_sha256": "94df138f9dc0b61afd1be857b00774759392e8f9ff8612af99c570155f878ec4",
+      "response_file": "responses/0007.json",
+      "error": "1 validation error for Screen\nreason\n  String should have at most 400 characters [type=string_too_long, input_value=\"The claim describes a sp...mention of weight loss.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_long"
+    },
+    {
+      "key": "b171947d94d79080ad894e0f792fe6ce13b4500cd69f1dc3131dd2b979b66d03",
+      "status": "structure_checked",
+      "prompt_sha256": "6b04173498a114842550d3d8ac9531e972cb68d8792df290570cc0dbbbb15962",
+      "response_file": "responses/0008.json"
+    },
+    {
+      "key": "772748742760b249ef10901afc16fe389663265ff05556e4cd0b757f9f6a62a3",
+      "status": "structure_checked",
+      "prompt_sha256": "9e537c37013e4a8d61f9a775dae3987e1b516955d8f6bf62d07bba1da0771726",
+      "response_file": "responses/0009.json"
+    },
+    {
+      "key": "07ce4bb27b6455d492af6f79dc54d9f5e7e2c573515e5ac6b12a568f7a226fbb",
+      "status": "structure_checked",
+      "prompt_sha256": "53a98f486cd1311aeff5d394f5fae9ca6c260f0e182b3689efc88d34f38a2575",
+      "response_file": "responses/0010.json"
+    },
+    {
+      "key": "341d277110fbd9d151922b370dbc1d02bf6893e9bc6da608378d33284883241e",
+      "status": "structure_checked",
+      "prompt_sha256": "fae85a1965c4ac93be55e7712598c4224c70b52d65076b8a089bb98f84e84fd7",
+      "response_file": "responses/0011.json"
+    },
+    {
+      "key": "a967406e9a1ffb69d895e55a622d4f4b545d4ba096f23f5664a1f00ded0193f3",
+      "status": "structure_checked",
+      "prompt_sha256": "4660d82430c17802ffb4ebf35db3a28adae9ba8aa7797751ecdc499ba98b727c",
+      "response_file": "responses/0012.json"
+    }
+  ],
+  "claims": [
+    {
+      "claim": {
+        "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+        "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+        "outcome": "they lose a lot of fat very, very quickly",
+        "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+        "claim_id": "nutrition-01-c001"
+      },
+      "sources": [
+        {
+          "source_id": "S8acb806431d3cd51",
+          "source": {
+            "text": "The epidemics of obesity, metabolic syndrome and type 2 diabetes have worsened over the past decades. During this time our preventive and therapeutic approach (the 'vaccine'), consisting of a low-fat diet and exercise, has remained fundamentally unchanged. A case is made that these conditions are inter-related and may be caused by a single underlying factor related to the carbohydrate content of diet. The validity of the present approach is challenged when those most knowledgeable in its application succumb to diseases it is meant to prevent. Others argue against the status quo that a low-carbohydrate diet may be more beneficial. A strong belief in the present approach discouraged research into low-carbohydrate diets until recently. Several studies have now demonstrated their benefits and are refuting old claims that they cause harm. Aboriginal people suffer more acutely from the epidemics in question and their dietary history suggests that a sudden increase in carbohydrates is to blame. Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome and type 2 diabetes. The growing evidence in support of low-carbohydrate diets will encounter resistance from economic interests threatened by changes in consumption patterns.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "16916310",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/16916310/",
+              "title": "Health promotion when the 'vaccine' does not work.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Case Reports",
+                "Journal Article",
+                "Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2006 Aug"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+              "ranking_positions": {
+                "bi_encoder": 8,
+                "cross_encoder": 1
+              },
+              "id": "S8acb806431d3cd51",
+              "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match",
+          "screening_assessment": {
+            "exposure": {
+              "match": "partial",
+              "quote_ids": [
+                "Q8"
+              ]
+            },
+            "outcome": {
+              "match": "match",
+              "quote_ids": [
+                "Q8"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q8"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim specifies a diet of meat, fish, eggs, vegetables, and fruit, whereas the abstract only discusses carbohydrate restriction generally. The claim mentions rapid fat loss, while the abstract refers to weight loss and metabolic markers.",
+            "gaps": [
+              "Specific dietary composition of meat, fish, eggs, vegetables, and fruit",
+              "Rate of fat loss described as very, very quickly"
+            ]
+          }
+        },
+        {
+          "source_id": "Sfe4eccb2e625a3d0",
+          "source": {
+            "text": "Many magazines and health books for lay people extol the virtues of diets that produce weight loss, often rapidly and using unconventional régimes. In this article a dietitian summarises the basic physiology of weight loss and discusses three such types of diet: food-combining; \"detox\"; and the Atkins or high-protein, low-carbohydrate diet, including their physiological flaws and possible adverse side-effects.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "12875149",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/12875149/",
+              "title": "Health and fitness series--3. Popular dietary fads: how should health professionals respond?",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2003"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "367c55fd4630057311adf4dd10ac303562f3ccad65feccff40c2aa0f3215400d",
+              "ranking_positions": {
+                "bi_encoder": 14,
+                "cross_encoder": 2
+              },
+              "id": "Sfe4eccb2e625a3d0",
+              "text_sha256": "367c55fd4630057311adf4dd10ac303562f3ccad65feccff40c2aa0f3215400d"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated",
+          "screening_assessment": {
+            "exposure": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q2"
+              ]
+            },
+            "outcome": {
+              "match": "partial",
+              "quote_ids": [
+                "Q1"
+              ]
+            },
+            "context": {
+              "match": "unclear",
+              "quote_ids": [
+                "Q1"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) and rapid fat loss. The abstract mentions weight loss diets generally and the Atkins diet, but does not evaluate the specific dietary protocol or the rapid fat loss outcome described in the claim.",
+            "gaps": [
+              "Lack of specific dietary intervention details in the abstract",
+              "Absence of data regarding rapid fat loss outcomes",
+              "No mention of the specific population or duration of the intervention"
+            ]
+          }
+        },
+        {
+          "source_id": "S9cd65138f13e3191",
+          "source": {
+            "text": "BACKGROUND: Diets have been a central component of lifestyle modification for decades. The Low-Carbohydrate Diet (LCD), originally conceived as a treatment strategy for intractable epilepsy (due to its association with ketogenesis), became popular in the 1970s and since then has risen to prominence as a weight loss strategy.\n\nOBJECTIVE: To explore the efficacy, limitations and potential safety concerns of the LCD.\n\nDATA SOURCES: We performed a narrative review, based on relevant articles written in English from a Pubmed search, using the terms 'low carbohydrate diet and metabolic health'.\n\nRESULTS: Evidence supports the efficacy of the LCD in the short-term (up to 6-months) for reduction in fat mass and remission of Type 2 Diabetes Mellitus (T2D). However, the longer-term efficacy of the LCD is disappointing, with diminishment of weight loss potential and metabolic benefits of the LCD beyond 6-months of its adoption. Furthermore, practical limitations of the LCD include the associated restriction of food choices that restrict the acceptability of the LCD for the individual, particularly over the longer term. There are also safety concerns of the LCD that stem from nutritional imbalances (with a relative excess of dietary fat and protein intake with associated dyslipidaemia and increased risk of insulin resistance and T2D development) and ketotic effects. Finally, the LCD often results in a reduction in dietary fibre intake, with potentially serious adverse consequences for overall health and the gut microbiota.\n\nCONCLUSIONS: Although widely adopted, the LCD usually has short-lived metabolic benefits, with limited efficacy and practicality over the longer term. Dietary modification needs tailoring to the individual, with careful a priori assessments of food preferences to ensure acceptability and adherence over the longer term, with avoidance of dietary imbalances and optimization of dietary fibre intake (primarily from plant-based fruit and vegetables), and with a posteriori assessments of the highly individual responses to the LCD. Finally, we need to change our view of diets from simply an excipient for weight loss to an essential component of a healthy lifestyle.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "33916669",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33916669/",
+              "title": "The Low-Carbohydrate Diet: Short-Term Metabolic Efficacy Versus Longer-Term Limitations.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2021 Apr 03"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a",
+              "ranking_positions": {
+                "bi_encoder": 17,
+                "cross_encoder": 3
+              },
+              "id": "S9cd65138f13e3191",
+              "text_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match",
+          "screening_assessment": {
+            "exposure": {
+              "match": "partial",
+              "quote_ids": [
+                "Q2"
+              ]
+            },
+            "outcome": {
+              "match": "match",
+              "quote_ids": [
+                "Q5"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q5"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which is not explicitly defined as a 'Low-Carbohydrate Diet' in the abstract. The abstract focuses on LCDs generally, and the claim's specific food list is not fully addressed.",
+            "gaps": [
+              "The abstract does not define the specific food composition of the LCD studied.",
+              "The claim specifies a diet excluding alcohol and milk, which is not addressed in the abstract."
+            ]
+          }
+        },
+        {
+          "source_id": "S942736243eacba62",
+          "source": {
+            "text": "BACKGROUND: The rise in obesity has emphasised a focus on lifestyle and dietary habits. We aimed to address the debate between low-carbohydrate and low-fat diets and compare their effects on body weight, low-density lipoprotein cholesterol (LDL), high-density lipoprotein cholesterol (HDL), total cholesterol, and triglycerides in an adult population.\n\nMETHOD: Medline and Web of Science were searched for randomised controlled trials (RCTs) comparing low-fat and low-carbohydrate diets up to September 2019. Three independent reviewers extracted data. Risk of bias was assessed using the Cochrane tool. The meta-analysis was stratified by follow-up time using the random-effects models.\n\nRESULTS: This meta-analysis of 38 studies assessed a total of 6499 adults. At 6-12 months, pooled analyses of mean differences of low-carbohydrate vs. low-fat diets favoured the low-carbohydrate diet for average weight change (mean difference -1.30 kg; 95% CI -2.02 to -0.57), HDL (0.05 mmol/L; 95% CI 0.03 to 0.08), and triglycerides (TG) (-0.10 mmol/L; -0.16 to -0.04), and favoured the low-fat diet for LDL (0.07 mmol/L; 95% CI 0.02 to 0.12) and total cholesterol (0.10 mmol/L; 95% CI 0.02 to 0.18). Conclusion and Relevance: This meta-analysis suggests that low-carbohydrate diets are effective at improving weight loss, HDL and TG lipid profiles. However, this must be balanced with potential consequences of raised LDL and total cholesterol in the long-term.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "33317019",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33317019/",
+              "title": "The Effect of Low-Fat and Low-Carbohydrate Diets on Weight Loss and Lipid Levels: A Systematic Review and Meta-Analysis.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Meta-Analysis",
+                "Systematic Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2020 Dec 09"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "d7a8bb0a699dd2481150a9c591c4ac6dce22fe65568fdb3b85ee715088c4b38b",
+              "ranking_positions": {
+                "bi_encoder": 4,
+                "cross_encoder": 4
+              },
+              "id": "S942736243eacba62",
+              "text_sha256": "d7a8bb0a699dd2481150a9c591c4ac6dce22fe65568fdb3b85ee715088c4b38b"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated",
+          "screening_assessment": {
+            "exposure": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q3"
+              ]
+            },
+            "outcome": {
+              "match": "partial",
+              "quote_ids": [
+                "Q6",
+                "Q8"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q2",
+                "Q5"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific whole-food diet (meat, fish, eggs, vegetables, fruit), whereas the abstract compares low-carbohydrate vs. low-fat diets. The claim's dietary intervention is not equivalent to the low-carbohydrate diet studied in the meta-analysis.",
+            "gaps": [
+              "The abstract does not evaluate the specific whole-food diet described in the claim.",
+              "The claim lacks specific duration and population parameters compared to the meta-analysis."
+            ]
+          }
+        },
+        {
+          "source_id": "S1b4b0131684d3743",
+          "source": {
+            "text": "BACKGROUND: Low-carbohydrate diets are popular for weight loss, but their cardiovascular effects have not been well-studied, particularly in diverse populations.\n\nOBJECTIVE: To examine the effects of a low-carbohydrate diet compared with a low-fat diet on body weight and cardiovascular risk factors.\n\nDESIGN: A randomized, parallel-group trial. (ClinicalTrials.gov: NCT00609271).\n\nSETTING: A large academic medical center.\n\nPARTICIPANTS: 148 men and women without clinical cardiovascular disease and diabetes.\n\nINTERVENTION: A low-carbohydrate (<40 g/d) or low-fat (<30% of daily energy intake from total fat [<7% saturated fat]) diet. Both groups received dietary counseling at regular intervals throughout the trial.\n\nMEASUREMENTS: Data on weight, cardiovascular risk factors, and dietary composition were collected at 0, 3, 6, and 12 months.\n\nRESULTS: Sixty participants (82%) in the low-fat group and 59 (79%) in the low-carbohydrate group completed the intervention. At 12 months, participants on the low-carbohydrate diet had greater decreases in weight (mean difference in change, -3.5 kg [95% CI, -5.6 to -1.4 kg]; P = 0.002), fat mass (mean difference in change, -1.5% [CI, -2.6% to -0.4%]; P = 0.011), ratio of total-high-density lipoprotein (HDL) cholesterol (mean difference in change, -0.44 [CI, -0.71 to -0.16]; P = 0.002), and triglyceride level (mean difference in change, -0.16 mmol/L [-14.1 mg/dL] [CI, -0.31 to -0.01 mmol/L {-27.4 to -0.8 mg/dL}]; P = 0.038) and greater increases in HDL cholesterol level (mean difference in change, 0.18 mmol/L [7.0 mg/dL] [CI, 0.08 to 0.28 mmol/L {3.0 to 11.0 mg/dL}]; P < 0.001) than those on the low-fat diet.\n\nLIMITATION: Lack of clinical cardiovascular disease end points.\n\nCONCLUSION: The low-carbohydrate diet was more effective for weight loss and cardiovascular risk factor reduction than the low-fat diet. Restricting carbohydrate may be an option for persons seeking to lose weight and reduce cardiovascular risk factors.\n\nPRIMARY FUNDING SOURCE: National Institutes of Health.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "25178568",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25178568/",
+              "title": "Effects of low-carbohydrate and low-fat diets: a randomized trial.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Comparative Study",
+                "Journal Article",
+                "Randomized Controlled Trial",
+                "Research Support, N.I.H., Extramural"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2014 Sep 02"
+              },
+              "correction_notices": [
+                {
+                  "type": "SummaryForPatientsIn",
+                  "pmid": "25178581"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25732286"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25732287"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25732288"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25732289"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25732291"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25751921"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "25802358"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "28754086"
+                }
+              ],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421",
+              "ranking_positions": {
+                "bi_encoder": 6,
+                "cross_encoder": 5
+              },
+              "id": "S1b4b0131684d3743",
+              "text_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match",
+          "screening_assessment": {
+            "exposure": {
+              "match": "partial",
+              "quote_ids": [
+                "Q4"
+              ]
+            },
+            "outcome": {
+              "match": "match",
+              "quote_ids": [
+                "Q7"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q3"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which differs from the low-carbohydrate intervention (<40g/d) studied in the abstract. The study population is limited to individuals without cardiovascular disease or diabetes, whereas the claim is generalized.",
+            "gaps": [
+              "The study does not evaluate the specific dietary composition described in the claim.",
+              "The claim lacks specific population parameters."
+            ]
+          }
+        },
+        {
+          "source_id": "Se65c5ae6f2d2997c",
+          "source": {
+            "text": "The inability of current recommendations to control the epidemic of diabetes, the specific failure of the prevailing low-fat diets to improve obesity, cardiovascular risk, or general health and the persistent reports of some serious side effects of commonly prescribed diabetic medications, in combination with the continued success of low-carbohydrate diets in the treatment of diabetes and metabolic syndrome without significant side effects, point to the need for a reappraisal of dietary guidelines. The benefits of carbohydrate restriction in diabetes are immediate and well documented. Concerns about the efficacy and safety are long term and conjectural rather than data driven. Dietary carbohydrate restriction reliably reduces high blood glucose, does not require weight loss (although is still best for weight loss), and leads to the reduction or elimination of medication. It has never shown side effects comparable with those seen in many drugs. Here we present 12 points of evidence supporting the use of low-carbohydrate diets as the first approach to treating type 2 diabetes and as the most effective adjunct to pharmacology in type 1. They represent the best-documented, least controversial results. The insistence on long-term randomized controlled trials as the only kind of data that will be accepted is without precedent in science. The seriousness of diabetes requires that we evaluate all of the evidence that is available. The 12 points are sufficiently compelling that we feel that the burden of proof rests with those who are opposed.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "25287761",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25287761/",
+              "title": "Dietary carbohydrate restriction as the first approach in diabetes management: critical review and evidence base.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Research Support, Non-U.S. Gov't",
+                "Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2015 Jan"
+              },
+              "correction_notices": [
+                {
+                  "type": "CommentIn",
+                  "pmid": "25466671"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "26515899"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "26643750"
+                },
+                {
+                  "type": "ErratumIn",
+                  "pmid": "30935711"
+                }
+              ],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "17d614b795725d38bfff4645fe3f2a15e69ba37867bd02d6611dc75fcf53cbf1",
+              "ranking_positions": {
+                "bi_encoder": 7,
+                "cross_encoder": 6
+              },
+              "id": "Se65c5ae6f2d2997c",
+              "text_sha256": "17d614b795725d38bfff4645fe3f2a15e69ba37867bd02d6611dc75fcf53cbf1"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match",
+          "screening_assessment": {
+            "exposure": {
+              "match": "partial",
+              "quote_ids": [
+                "Q2",
+                "Q5"
+              ]
+            },
+            "outcome": {
+              "match": "partial",
+              "quote_ids": [
+                "Q5"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q3",
+                "Q7"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) for weight loss. The abstract discusses low-carbohydrate diets generally for diabetes and metabolic syndrome. While weight loss is mentioned as a benefit of carbohydrate restriction, the specific food list in the claim is not explicitly defined or studied in the abstract.",
+            "gaps": [
+              "Specific dietary composition of meat, fish, eggs, vegetables, and fruit",
+              "Direct evidence for the rapid fat loss claim"
+            ]
+          }
+        },
+        {
+          "source_id": "S4a52214757186c60",
+          "source": {
+            "text": "OBJECTIVE: To determine the effects of diets varying in carbohydrate to fat ratio on total energy expenditure.\n\nDESIGN: Randomized trial.\n\nSETTING: Multicenter collaboration at US two sites, August 2014 to May 2017.\n\nPARTICIPANTS: 164 adults aged 18-65 years with a body mass index of 25 or more.\n\nINTERVENTIONS: After 12% (within 2%) weight loss on a run-in diet, participants were randomly assigned to one of three test diets according to carbohydrate content (high, 60%, n=54; moderate, 40%, n=53; or low, 20%, n=57) for 20 weeks. Test diets were controlled for protein and were energy adjusted to maintain weight loss within 2 kg. To test for effect modification predicted by the carbohydrate-insulin model, the sample was divided into thirds of pre-weight loss insulin secretion (insulin concentration 30 minutes after oral glucose).\n\nMAIN OUTCOME MEASURES: The primary outcome was total energy expenditure, measured with doubly labeled water, by intention-to-treat analysis. Per protocol analysis included participants who maintained target weight loss, potentially providing a more precise effect estimate. Secondary outcomes were resting energy expenditure, measures of physical activity, and levels of the metabolic hormones leptin and ghrelin.\n\nRESULTS: Total energy expenditure differed by diet in the intention-to-treat analysis (n=162, P=0.002), with a linear trend of 52 kcal/d (95% confidence interval 23 to 82) for every 10% decrease in the contribution of carbohydrate to total energy intake (1 kcal=4.18 kJ=0.00418 MJ). Change in total energy expenditure was 91 kcal/d (95% confidence interval -29 to 210) greater in participants assigned to the moderate carbohydrate diet and 209 kcal/d (91 to 326) greater in those assigned to the low carbohydrate diet compared with the high carbohydrate diet. In the per protocol analysis (n=120, P<0.001), the respective differences were 131 kcal/d (-6 to 267) and 278 kcal/d (144 to 411). Among participants in the highest third of pre-weight loss insulin secretion, the difference between the low and high carbohydrate diet was 308 kcal/d in the intention-to-treat analysis and 478 kcal/d in the per protocol analysis (P<0.004). Ghrelin was significantly lower in participants assigned to the low carbohydrate diet compared with those assigned to the high carbohydrate diet (both analyses). Leptin was also significantly lower in participants assigned to the low carbohydrate diet (per protocol).\n\nCONCLUSIONS: Consistent with the carbohydrate-insulin model, lowering dietary carbohydrate increased energy expenditure during weight loss maintenance. This metabolic effect may improve the success of obesity treatment, especially among those with high insulin secretion.\n\nTRIAL REGISTRATION: ClinicalTrials.gov NCT02068885.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "30429127",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30429127/",
+              "title": "Effects of a low carbohydrate diet on energy expenditure during weight loss maintenance: randomized trial.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Multicenter Study",
+                "Randomized Controlled Trial",
+                "Research Support, N.I.H., Extramural",
+                "Research Support, Non-U.S. Gov't"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2018 Nov 14"
+              },
+              "correction_notices": [
+                {
+                  "type": "CommentIn",
+                  "pmid": "30884501"
+                },
+                {
+                  "type": "ErratumIn",
+                  "pmid": "33144344"
+                }
+              ],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "aab15c5288496dc6bf8b0ac4cc01158ffcfce34d8a438c43e27e289893fc1287",
+              "ranking_positions": {
+                "bi_encoder": 20,
+                "cross_encoder": 7
+              },
+              "id": "S4a52214757186c60",
+              "text_sha256": "aab15c5288496dc6bf8b0ac4cc01158ffcfce34d8a438c43e27e289893fc1287"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated",
+          "screening_assessment": {
+            "exposure": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q3",
+                "Q4"
+              ]
+            },
+            "outcome": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q6",
+                "Q8"
+              ]
+            },
+            "context": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q2",
+                "Q3",
+                "Q4"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) for rapid fat loss. The abstract describes a study on carbohydrate-to-fat ratios during weight loss maintenance, not the specific food groups mentioned in the claim, and measures energy expenditure rather than fat loss.",
+            "gaps": [
+              "The study does not evaluate the specific diet composition (meat, fish, eggs, vegetables, fruit) described in the claim.",
+              "The study measures energy expenditure, not fat loss.",
+              "The study focuses on weight loss maintenance, whereas the claim implies active weight loss."
+            ]
+          }
+        },
+        {
+          "source_id": "S92aae19ff90436e2",
+          "source": {
+            "text": "BACKGROUND: Trials comparing the effectiveness and safety of weight-loss diets are frequently limited by short follow-up times and high dropout rates.\n\nMETHODS: In this 2-year trial, we randomly assigned 322 moderately obese subjects (mean age, 52 years; mean body-mass index [the weight in kilograms divided by the square of the height in meters], 31; male sex, 86%) to one of three diets: low-fat, restricted-calorie; Mediterranean, restricted-calorie; or low-carbohydrate, non-restricted-calorie.\n\nRESULTS: The rate of adherence to a study diet was 95.4% at 1 year and 84.6% at 2 years. The Mediterranean-diet group consumed the largest amounts of dietary fiber and had the highest ratio of monounsaturated to saturated fat (P<0.05 for all comparisons among treatment groups). The low-carbohydrate group consumed the smallest amount of carbohydrates and the largest amounts of fat, protein, and cholesterol and had the highest percentage of participants with detectable urinary ketones (P<0.05 for all comparisons among treatment groups). The mean weight loss was 2.9 kg for the low-fat group, 4.4 kg for the Mediterranean-diet group, and 4.7 kg for the low-carbohydrate group (P<0.001 for the interaction between diet group and time); among the 272 participants who completed the intervention, the mean weight losses were 3.3 kg, 4.6 kg, and 5.5 kg, respectively. The relative reduction in the ratio of total cholesterol to high-density lipoprotein cholesterol was 20% in the low-carbohydrate group and 12% in the low-fat group (P=0.01). Among the 36 subjects with diabetes, changes in fasting plasma glucose and insulin levels were more favorable among those assigned to the Mediterranean diet than among those assigned to the low-fat diet (P<0.001 for the interaction among diabetes and Mediterranean diet and time with respect to fasting glucose levels).\n\nCONCLUSIONS: Mediterranean and low-carbohydrate diets may be effective alternatives to low-fat diets. The more favorable effects on lipids (with the low-carbohydrate diet) and on glycemic control (with the Mediterranean diet) suggest that personal preferences and metabolic considerations might inform individualized tailoring of dietary interventions. (ClinicalTrials.gov number, NCT00160108.)",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "18635428",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/18635428/",
+              "title": "Weight loss with a low-carbohydrate, Mediterranean, or low-fat diet.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Comparative Study",
+                "Journal Article",
+                "Randomized Controlled Trial",
+                "Research Support, Non-U.S. Gov't"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2008 Jul 17"
+              },
+              "correction_notices": [
+                {
+                  "type": "ErratumIn",
+                  "pmid": null
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19005201"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19009668"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19009669"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19009670"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19009671"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19043034"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "19192422"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "20050018"
+                },
+                {
+                  "type": "CommentIn",
+                  "pmid": "23452715"
+                }
+              ],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "9b285cdbc15df630a69a2cf59147470f81fc3738a9de7d2fb7291084c4179c2e",
+              "ranking_positions": {
+                "bi_encoder": 11,
+                "cross_encoder": 8
+              },
+              "id": "S92aae19ff90436e2",
+              "text_sha256": "9b285cdbc15df630a69a2cf59147470f81fc3738a9de7d2fb7291084c4179c2e"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match",
+          "screening_assessment": {
+            "exposure": {
+              "match": "partial",
+              "quote_ids": [
+                "Q3",
+                "Q5"
+              ]
+            },
+            "outcome": {
+              "match": "partial",
+              "quote_ids": [
+                "Q7",
+                "Q8"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q2"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which does not match the specific diets studied (low-fat, Mediterranean, low-carbohydrate). The study population is moderately obese adults, whereas the claim is general. The claim implies rapid fat loss, while the study reports mean weight loss over 2 years.",
+            "gaps": [
+              "The study does not evaluate the specific 'meat, fish, eggs, vegetables, and fruit' diet described in the claim.",
+              "The claim lacks specific population parameters and timeframes for the 'very, very quickly' fat loss."
+            ]
+          }
+        },
+        {
+          "source_id": "S4f5c40bbc9595064",
+          "source": {
+            "text": "The global prevalence of obesity is alarmingly high and is impacting both developed and underdeveloped countries, beyond the borders of ethnicity, sex, and age. On the other hand, the global interest in dieting has increased, and people are obsessed with certain fad diets, assuming them as a magic bullet for their long-term problems. A fad diet is a popular dietary pattern known to be a quick fix for obesity. These diets are quite appealing due to the proposed claims, but the lack of scientific evidence is a big question mark. Such diets are often marketed with specific claims that defy the basic principles of biochemistry and nutritional adequacy. These diets may have protective effects against obesity and certain chronic diseases like cardiovascular diseases, metabolic syndrome, and certain cancers. Limited evidence exists to support the proposed claims; rather certain studies suggest the negative health consequences of long-term adherence to such dietary patterns. Many fad diets have emerged in the previous few decades. This review article will explore the current evidence related to the health impacts of some most popular diets: Atkins diet, ketogenic diet, Paleolithic diet, Mediterranean diet, vegetarian diet, intermittent fasting and detox diet.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "35866077",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/35866077/",
+              "title": "Fad Diets: Facts and Fiction.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2022"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "06684036dd37561f1480239671f896c4fd9428a4d822ddf0d80c1183aeaf7000",
+              "ranking_positions": {
+                "bi_encoder": 5,
+                "cross_encoder": 9
+              },
+              "id": "S4f5c40bbc9595064",
+              "text_sha256": "06684036dd37561f1480239671f896c4fd9428a4d822ddf0d80c1183aeaf7000"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "unclear",
+          "screening_assessment": {
+            "exposure": {
+              "match": "unclear",
+              "quote_ids": [
+                "Q8"
+              ]
+            },
+            "outcome": {
+              "match": "unclear",
+              "quote_ids": [
+                "Q5",
+                "Q6"
+              ]
+            },
+            "context": {
+              "match": "unclear",
+              "quote_ids": [
+                "Q1"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) and a specific outcome (rapid fat loss). The abstract is a general review of fad diets and does not specify the dietary composition or the specific outcome of fat loss for the diets listed.",
+            "gaps": [
+              "Lack of specific dietary intervention details in the abstract",
+              "Lack of specific outcome data regarding fat loss",
+              "No mention of the specific dietary protocol described in the claim"
+            ]
+          }
+        },
+        {
+          "source_id": "Sf539c92164af847f",
+          "source": {
+            "text": "BACKGROUND & AIMS: Eating patterns significantly impact the weight loss process. This study aimed to investigate the influence of primary eating patterns on weight loss measures in overweight and obese adults using network meta-analysis.\n\nMETHODS: We systematically searched PubMed, Scopus, Web of Science (WOS), and Google Scholar until May 2, 2023. Our network meta-analysis followed the PRISMA extension guidelines for Comparing Mediterranean, low carbohydrate and low fat diet effects on weight loss among overweight/obese adults. We conducted a Frequentist random-effects network meta-analysis. Summary effects were presented as mean differences (MD) along with corresponding standard deviations (SD). P-scores were used for treatment ranking within the network.\n\nRESULTS: Initial literature searches yielded 1574 citations. Ultimately, 1004 participants from 7 RCTs (or 9 trials) met inclusion criteria. All diets resulted in weight loss. Comparatively, the low-carbohydrate diet exhibited a significant decrease in weight loss compared to the Mediterranean diet (MD = -2.70 kg, 95% CI: -4.65, -0.75). Indirect evidence revealed that both the low-carbohydrate diet (MD = -6.31 kg, 95% CI: -11.23, -1.39) and the low-fat diet (MD = -5.61 kg, 95% CI: -10.61, -0.61) significantly reduced weight among overweight/obese adults compared to the standard hypolipemic diet. Rankings indicated the low-carbohydrate diet as the most effective dietary intervention for enhancing weight loss (P-score = 0.8994) and reducing body fat (P-score = 0.7060).\n\nCONCLUSIONS: Overall, a low-carb diet appears to be among the most effective approaches for weight loss and body fat reduction. However, it's essential to consider that its efficacy may vary based on factors such as age, gender, genetics, and lifestyle habits.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "39255914",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39255914/",
+              "title": "Comparison of weight loss effects among overweight/obese adults: A network meta-analysis of mediterranean, low carbohydrate, and low-fat diets.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Systematic Review",
+                "Comparative Study",
+                "Network Meta-Analysis"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2024 Dec"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "e115c0013d9db617777352e77b6a67e4bb416dc7f48a30682013ea75cd719a55",
+              "ranking_positions": {
+                "bi_encoder": 12,
+                "cross_encoder": 10
+              },
+              "id": "Sf539c92164af847f",
+              "text_sha256": "e115c0013d9db617777352e77b6a67e4bb416dc7f48a30682013ea75cd719a55"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match",
+          "screening_assessment": {
+            "exposure": {
+              "match": "partial",
+              "quote_ids": [
+                "Q4"
+              ]
+            },
+            "outcome": {
+              "match": "partial",
+              "quote_ids": [
+                "Q10",
+                "Q11"
+              ]
+            },
+            "context": {
+              "match": "partial",
+              "quote_ids": [
+                "Q2",
+                "Q9"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) which does not align with the broad categories (Mediterranean, low-carbohydrate, low-fat) studied in the meta-analysis. The claim also specifies rapid fat loss, whereas the study focuses on weight loss and body fat reduction in overweight/obese adults.",
+            "gaps": [
+              "The specific dietary pattern described in the claim is not defined or tested in the study.",
+              "The claim implies rapid fat loss, while the study measures weight loss and body fat reduction over unspecified durations."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

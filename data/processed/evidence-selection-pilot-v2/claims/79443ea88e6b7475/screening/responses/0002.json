@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"mismatch\",\n    \"quote_ids\": []\n  },\n  \"outcome\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\n      \"Q1\"\n    ]\n  },\n  \"context\": {\n    \"match\": \"mismatch\",\n    \"quote_ids\": []\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary intervention involving meat, fish, eggs, vegetables, and fruit, while the abstract only mentions general categories of diets like food-combining, detox, and high-protein/low-carbohydrate diets without evaluating the specific dietary protocol described in the claim.\",\n  \"gaps\": [\n    \"The abstract does not evaluate the specific dietary intervention described in the claim.\",\n    \"The abstract does not provide data on the rate or magnitude of fat loss associated with the specific diet mentioned.\"\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 343,
+  "eval_count": 216,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "profile": "quotation-revalidation-v1",
+  "api_calls": 0,
+  "old_code_sha256": "7f25bfd0eeca82de4e49f387d5b99c90cfca1db62da2b692811c00deb252a421",
+  "new_code_sha256": "fb556ed004db5e8846cabeea281febcc31ab30c90538a311d1b5355167861855",
+  "old_state_sha256": "f1417425c7dc2325153bc10e1fb373f69295a60192ecb7fcb573af770261be94",
+  "replayed_valid_responses": 2,
+  "original_attempts_retained": 2,
+  "status": "provisional_extraction_revalidated_not_scientifically_verified"
+}

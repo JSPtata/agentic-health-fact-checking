@@ -1,0 +1,50 @@
+{
+  "claims": [
+    {
+      "claim_text": "You can eat meat, fish, eggs, fruit, and vegetables. You're not going to eat bread, pasta, rice, tortillas, anything else. If it's not in that short list, water, coffee, or tea are fine. What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit",
+      "outcome": "lose a lot of fat",
+      "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+      "claim_id": "nutrition-01-c001",
+      "evidence": []
+    }
+  ],
+  "searches": [
+    {
+      "query": "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab]) AND (\"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"[tiab] OR \"processed foods\"[tiab] OR \"excess carbohydrates\"[tiab] OR \"excess fats\"[tiab] OR \"high carbohydrate intake\"[tiab] OR \"high fat intake\"[tiab])",
+      "total_matches": "0",
+      "query_translation": "\"meat\"[Title/Abstract] AND \"fish\"[Title/Abstract] AND \"eggs\"[Title/Abstract] AND \"vegetables\"[Title/Abstract] AND \"fruit\"[Title/Abstract] AND (\"fat loss\"[Title/Abstract] OR \"weight reduction\"[Title/Abstract] OR \"body fat decrease\"[Title/Abstract] OR \"fat reduction\"[Title/Abstract] OR \"body fat loss\"[Title/Abstract]) AND (\"processed foods\"[Title/Abstract] OR \"excess carbohydrates\"[Title/Abstract] OR \"excess fats\"[Title/Abstract] OR \"high carbohydrate intake\"[Title/Abstract] OR \"high fat intake\"[Title/Abstract])",
+      "warnings": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [
+          "\"switch to eating meat fish eggs vegetables and fruit\"[tiab]",
+          "\"lose a lot of fat\"[tiab]",
+          "\"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"[tiab]"
+        ],
+        "outputmessages": [
+          "No items found."
+        ]
+      },
+      "returned_pmids": [],
+      "retrieved_at": "2026-10-26T16:17:31.729755+00:00"
+    },
+    {
+      "query": "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab])",
+      "total_matches": "0",
+      "query_translation": "\"meat\"[Title/Abstract] AND \"fish\"[Title/Abstract] AND \"eggs\"[Title/Abstract] AND \"vegetables\"[Title/Abstract] AND \"fruit\"[Title/Abstract] AND (\"fat loss\"[Title/Abstract] OR \"weight reduction\"[Title/Abstract] OR \"body fat decrease\"[Title/Abstract] OR \"fat reduction\"[Title/Abstract] OR \"body fat loss\"[Title/Abstract])",
+      "warnings": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [
+          "\"switch to eating meat fish eggs vegetables and fruit\"[tiab]",
+          "\"lose a lot of fat\"[tiab]"
+        ],
+        "outputmessages": [
+          "No items found."
+        ]
+      },
+      "returned_pmids": [],
+      "retrieved_at": "2026-10-26T16:17:32.738041+00:00"
+    }
+  ],
+  "retrieval_scope": "PubMed candidates only; no suitability or truth determination."
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "assessment-review-v1",
+  "claim_id": "nutrition-01-c001",
+  "draft_assessment_sha256": "ff874e2ddadcf28458b57c8904ad5840cb67379692d0e5e839ab759709ea3bc1",
+  "decision": "accept",
+  "reviewer": "Assistant-assisted claim-and-source audit; not independent expert review",
+  "method": "assisted",
+  "scope": "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+  "independently_reviewed": false,
+  "expert_validated": false,
+  "claim_requirements_complete": true,
+  "summary": "This assisted appraisal of one supplied abstract does not establish or refute the exact restrictive-diet claim. The abstract makes general claims about carbohydrate restriction and weight loss, without adequate reported results for the exact dietary package, body-fat outcome, large amount, rapid timing and stated population. The transcript is the assertion being assessed, not scientific evidence. Missing adequate evidence in this selected abstract is not proof of falsity or absence of research elsewhere. Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+  "criterion_reviews": [
+    {
+      "criterion_id": "C1",
+      "rationale": "The supplied abstract makes general claims about carbohydrate restriction and weight loss. It does not report evaluation of this exact food-and-beverage package with a body-fat endpoint. Weight loss cannot be substituted for fat loss. The quotation is indirect background, not proof of this intervention.",
+      "additional_citations": []
+    },
+    {
+      "criterion_id": "C2",
+      "rationale": "The supplied abstract provides no quantitative body-fat result establishing this magnitude. The claim supplies no numerical threshold for \"a lot\"; no threshold is invented.",
+      "additional_citations": []
+    },
+    {
+      "criterion_id": "C3",
+      "rationale": "The supplied abstract does not report a body-fat change over a defined interval adequate to assess the claimed speed. The claim specifies no numerical time window; none is invented.",
+      "additional_citations": []
+    },
+    {
+      "criterion_id": "C4",
+      "rationale": "The supplied abstract does not report an evaluation of the exact diet package and body-fat outcome in a cohort defined by this previous eating pattern. Broad discussion of diet history is not direct evidence for that population-specific effect.",
+      "additional_citations": []
+    }
+  ],
+  "resolved_objections": [
+    {
+      "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits.",
+      "resolution": "An assistant-assisted review checked the claim and supplied abstract. Corrected criteria cover the complete dietary package, body-fat endpoint, amount, timing and prior-diet population. The transcript is identified only as the claim source. Missing direct evidence is retained as a bounded evidence gap, not proof of falsity. No direct/sufficient support is asserted. Original model rejections are preserved separately. This is assisted review, not model acceptance or independent expert validation."
+    },
+    {
+      "problem": "The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings.",
+      "resolution": "An assistant-assisted review checked the claim and supplied abstract. Corrected criteria cover the complete dietary package, body-fat endpoint, amount, timing and prior-diet population. The transcript is identified only as the claim source. Missing direct evidence is retained as a bounded evidence gap, not proof of falsity. No direct/sufficient support is asserted. Original model rejections are preserved separately. This is assisted review, not model acceptance or independent expert validation."
+    },
+    {
+      "problem": "The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim.",
+      "resolution": "An assistant-assisted review checked the claim and supplied abstract. Corrected criteria cover the complete dietary package, body-fat endpoint, amount, timing and prior-diet population. The transcript is identified only as the claim source. Missing direct evidence is retained as a bounded evidence gap, not proof of falsity. No direct/sufficient support is asserted. Original model rejections are preserved separately. This is assisted review, not model acceptance or independent expert validation."
+    }
+  ],
+  "unresolved_objections": []
+}

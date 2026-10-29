@@ -1,0 +1,81 @@
+{
+  "profile": "claim-criteria-draft-v1",
+  "claim_id": "nutrition-01-c001",
+  "assessment_sha256": "aaf6b2dd8c384674e328b8817365de065051feddb17b969655c1cd3c54b7ea00",
+  "snapshot_sha256": "51442337adc64825162b124a61364cd2b8cfb35e668f078241d68d37a6f2eae6",
+  "historical_screening_attempts": 2,
+  "verification_attempts": 1,
+  "source_snapshots": {
+    "PMID:16916310": {
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    }
+  },
+  "source_metadata": {
+    "PMID:16916310": {
+      "kind": "pubmed_abstract",
+      "pmid": "16916310",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16916310/",
+      "title": "Health promotion when the 'vaccine' does not work.",
+      "organization": "PubMed record",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article",
+        "Review"
+      ],
+      "dates_as_reported": {
+        "journal_pubdate": "2006 Aug"
+      },
+      "correction_notices": [],
+      "retrieved_at": "2026-10-26T07:20:28.793522+00:00",
+      "text_scope": "abstract_only",
+      "matched_queries": [
+        1
+      ],
+      "abstract_available": true,
+      "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+      "ranking_positions": {
+        "bi_encoder": 6,
+        "cross_encoder": 2
+      },
+      "id": "S8acb806431d3cd51",
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    }
+  },
+  "proposed_source_facts": {
+    "16916310": {
+      "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+      "rationale": "{\"design\": \"Review and commentary on dietary research\", \"population\": \"General population, specifically those with obesity, metabolic syndrome, and type 2 diabetes\", \"intervention_comparator\": \"Low-carbohydrate diet versus low-fat diet (status quo)\", \"outcomes\": \"Weight loss, markers for metabolic syndrome, and type 2 diabetes\", \"results\": \"Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes\", \"limitations\": \"Historical resistance to research into low-carbohydrate diets due to economic interests and strong belief in the low-fat status quo\", \"quote_ids\": [\"D1-Q5\", \"D1-Q8\", \"D1-Q9\"]}",
+      "facts": {
+        "design": "Review and commentary on dietary research",
+        "population": "General population, specifically those with obesity, metabolic syndrome, and type 2 diabetes",
+        "intervention_comparator": "Low-carbohydrate diet versus low-fat diet (status quo)",
+        "outcomes": "Weight loss, markers for metabolic syndrome, and type 2 diabetes",
+        "results": "Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes",
+        "limitations": "Historical resistance to research into low-carbohydrate diets due to economic interests and strong belief in the low-fat status quo",
+        "quote_ids": [
+          "D1-Q5",
+          "D1-Q8",
+          "D1-Q9"
+        ]
+      },
+      "quotations": [
+        {
+          "pmid": "16916310",
+          "quote": " Others argue against the status quo that a low-carbohydrate diet may be more beneficial. A strong belief in the present approach discouraged research into low-carbohydrate diets until recently."
+        },
+        {
+          "pmid": "16916310",
+          "quote": " Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        },
+        {
+          "pmid": "16916310",
+          "quote": " and type 2 diabetes. The growing evidence in support of low-carbohydrate diets will encounter resistance from economic interests threatened by changes in consumption patterns."
+        }
+      ],
+      "status": "model_proposed_requires_review"
+    }
+  },
+  "coverage": "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+  "independently_reviewed": false,
+  "expert_validated": false
+}

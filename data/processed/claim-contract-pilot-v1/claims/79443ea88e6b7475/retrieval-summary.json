@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "awaiting_relevance_screening",
+      "retrieval": {
+        "status": "awaiting_relevance_screening",
+        "evidence_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/claim-contract-pilot-v1/claims/79443ea88e6b7475/retrieval/evidence-input.json",
+        "evidence_sha256": "c106ab5ba694ba9bb8304afa288b5a96089cb97fcc3199ded7c1b46cacbf4bce",
+        "candidate_pmids": 50,
+        "usable_abstracts": 45,
+        "unresolved_pmids": [
+          "29494064",
+          "30725769"
+        ],
+        "empty_abstract_pmids": [
+          "12770829",
+          "17308015",
+          "40734597"
+        ],
+        "queries": [
+          "(\"animal-based diet\"[tiab] OR \"eating meat, fish, eggs, vegetables, and fruit\"[tiab] OR \"low carbohydrate diet\"[tiab] OR \"paleolithic diet\"[tiab] OR \"unprocessed food\"[tiab] OR \"whole foods diet\"[tiab]) AND (\"adipose tissue reduction\"[tiab] OR \"body composition change\"[tiab] OR \"body mass reduction\"[tiab] OR \"fat loss\"[tiab] OR \"lose a lot of fat\"[tiab] OR \"weight loss\"[tiab])"
+        ]
+      }
+    }
+  ]
+}

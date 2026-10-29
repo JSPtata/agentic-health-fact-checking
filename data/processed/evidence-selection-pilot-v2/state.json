@@ -1,0 +1,172 @@
+{
+  "calls": {
+    "extraction/0": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.\",\n      \"exposure\": \"switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee\",\n      \"outcome\": \"they lose a lot of fat very, very quickly\",\n      \"context\": \"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 609,
+            "eval_count": 187,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "claims": [
+          {
+            "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+            "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+            "outcome": "they lose a lot of fat very, very quickly",
+            "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together"
+          }
+        ]
+      },
+      "identity": "f9462795320e0cc512715b5656c253135d61cd68503faf6acc2b449992d7fedf"
+    },
+    "review/nutrition-01-c001": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"decision\": \"revise\",\n  \"extraction_faithful\": false,\n  \"claim_requirements_complete\": false,\n  \"summary\": \"The draft fails to address the specific, restrictive dietary protocol claimed (meat, fish, eggs, vegetables, fruit only; no alcohol/milk). The provided evidence supports general low-carbohydrate diets but does not validate the specific exclusion criteria or the claim of 'very, very quickly' fat loss as a universal outcome. The draft lacks a rigorous assessment of the claim's specific constraints.\",\n  \"criterion_reviews\": [\n    {\n      \"criterion_id\": \"C1\",\n      \"rationale\": \"The claim specifies a highly restrictive diet. The cited evidence (PMID:25178568) evaluates a low-carbohydrate diet (<40g/d) vs. a low-fat diet, not the specific exclusion of alcohol and milk. The claim of 'very, very quickly' is not supported by the mean weight loss data provided.\"\n    },\n    {\n      \"criterion_id\": \"C2\",\n      \"rationale\": \"The draft correctly identifies that evidence for the specific exclusion of alcohol and milk is missing, but fails to conclude that the claim as stated is therefore unsupported by the current evidence base.\"\n    }\n  ],\n  \"resolved_objections\": [\n    {\n      \"problem\": \"The draft was incomplete and lacked a final verdict.\",\n      \"resolution\": \"The draft has been reviewed and a 'revise' decision has been issued based on the lack of evidence for the specific dietary constraints.\"\n    }\n  ],\n  \"unresolved_objections\": [\n    {\n      \"severity\": \"critical\",\n      \"problem\": \"The claim includes specific exclusions (alcohol, milk) and a magnitude of effect ('very, very quickly') that are not supported by the provided clinical trial data.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"problem\": \"The draft fails to distinguish between a general low-carbohydrate diet and the specific, highly restrictive protocol described in the claim.\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 3032,
+            "eval_count": 463,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "decision": "revise",
+        "extraction_faithful": false,
+        "claim_requirements_complete": false,
+        "summary": "The draft fails to address the specific, restrictive dietary protocol claimed (meat, fish, eggs, vegetables, fruit only; no alcohol/milk). The provided evidence supports general low-carbohydrate diets but does not validate the specific exclusion criteria or the claim of 'very, very quickly' fat loss as a universal outcome. The draft lacks a rigorous assessment of the claim's specific constraints.",
+        "criterion_reviews": [
+          {
+            "criterion_id": "C1",
+            "rationale": "The claim specifies a highly restrictive diet. The cited evidence (PMID:25178568) evaluates a low-carbohydrate diet (<40g/d) vs. a low-fat diet, not the specific exclusion of alcohol and milk. The claim of 'very, very quickly' is not supported by the mean weight loss data provided."
+          },
+          {
+            "criterion_id": "C2",
+            "rationale": "The draft correctly identifies that evidence for the specific exclusion of alcohol and milk is missing, but fails to conclude that the claim as stated is therefore unsupported by the current evidence base."
+          }
+        ],
+        "resolved_objections": [
+          {
+            "problem": "The draft was incomplete and lacked a final verdict.",
+            "resolution": "The draft has been reviewed and a 'revise' decision has been issued based on the lack of evidence for the specific dietary constraints."
+          }
+        ],
+        "unresolved_objections": [
+          {
+            "severity": "critical",
+            "problem": "The claim includes specific exclusions (alcohol, milk) and a magnitude of effect ('very, very quickly') that are not supported by the provided clinical trial data."
+          },
+          {
+            "severity": "major",
+            "problem": "The draft fails to distinguish between a general low-carbohydrate diet and the specific, highly restrictive protocol described in the claim."
+          }
+        ]
+      },
+      "identity": "5aace69446f4c05b1ff6955573e2d31f70a3e98dcf671ff972d16251efeccd0c"
+    }
+  },
+  "files": {
+    "claims-draft.json": "0a8ca0e6694eedaaab49dcfb3285eec10c68fd9d9ebc306e1079ac9dc2a885a2",
+    "transcript.json": "00b4c2276cc769aaedd51e6cadb60fe21c05a89b5700007d1145af9218f64f36",
+    "claims/79443ea88e6b7475/screening-snapshot.json": "6658e5dec5f1f39fb3ef04e7a0d1ab78b79a7446d173ee2ce3873ae0aa19231a",
+    "claims/79443ea88e6b7475/retrieval-summary.json": "b78257e58d87dcb625e3818ab3ec1400d4f31197d38ff110d0e891de311cd104",
+    "claims/79443ea88e6b7475/verification/provenance.json": "c3575f83fa0d37359f020ce5bd812693b7b60fb5a063697b30d75bdaf78fb84c",
+    "claims/79443ea88e6b7475/verification/assessment-draft.json": "580da0466a44e35268451ef524df6e7e1c5e20c893da94250d30d14489b99e56",
+    "claims/79443ea88e6b7475/retrieval/evidence-input.json": "218e2dd2be0ad416c5bf857fb200549bfea013edad01020be0b17960405c44bf",
+    "claims/79443ea88e6b7475/retrieval/planner-1.json": "de7c66db8cf962957311d751c480f1b205e9375cb29723a1a31017fc14b76adb",
+    "claims/79443ea88e6b7475/screening/responses/0009.json": "e178b1a2dfad2eb0a4ef5fb7788dba040b2907b8e41b0887d3c7af33caf55f1a",
+    "claims/79443ea88e6b7475/screening/responses/0005.json": "1055df44e94f1c6d8d9ecaf45b8e39a59e4e0ad169d999fdba1ff6a7065f0732",
+    "claims/79443ea88e6b7475/screening/responses/0004.json": "f1bd671e5d78e533a7f94e7223fc6f55a940532fc275f32e7aafe8f69dd7800d",
+    "claims/79443ea88e6b7475/screening/responses/0012.json": "c84b36a57c5d0e31452b967b0375e7f96b3749873efbb660c7c421c392e59335",
+    "claims/79443ea88e6b7475/screening/responses/0008.json": "615b1d19bedab6bd49542127796b989b4d60e771f0bfc710b64c6451d8a5ac98",
+    "claims/79443ea88e6b7475/screening/responses/0003.json": "402368a04ae38ef5fb40afaebc87c43d66761446ed5a6fcc55657d53a3324331",
+    "claims/79443ea88e6b7475/screening/responses/0002.json": "478f9931eecdcb9d776ec6c487ca638ecb52ec14fb4c0ad3d6b4ae67a71e6079",
+    "claims/79443ea88e6b7475/screening/responses/0001.json": "7188ffe81519f8c983e9325c4fcfcc0397e96086932c35a61e54355cda3fcdd7",
+    "claims/79443ea88e6b7475/screening/responses/0007.json": "770df26e936a1a17c30e6ff7816633665a0fdec492f1d40e7c8268f189b3beb7",
+    "claims/79443ea88e6b7475/screening/responses/0011.json": "59a69d16829921bdb7b5863273706102a2ba4d9c72f80fad8ec96d31bbc1d9f4",
+    "claims/79443ea88e6b7475/screening/responses/0010.json": "6aa747cb3e35836f4c54b06eb8198a87ecdc547ecd00235f563bb9339fdf0830",
+    "claims/79443ea88e6b7475/screening/responses/0006.json": "2d82f214bfa2c05a9e66078027dd4db78f7194e89e95257fc6503ca69b03c761",
+    "claims/79443ea88e6b7475/retrieval/pubmed-cache/73d3b6b2fc482cf5358bca30cb29e1af544fa1e70a876045b8845e45925aec7a.json": "9ad429d3892082e13cead98ab513632bb563e70584275f6130ae127c77c67058",
+    "claims/79443ea88e6b7475/retrieval/pubmed-cache/2291c782e31bca4903295e9665fae0f41732fd817a5b267391cade75afda5326.xml": "985328ea60af0a69d4072f3d9646e037e5357ee4a306d8af4e1313ba1085d141",
+    "claims/79443ea88e6b7475/verification/responses/1.json": "91cfcf2313117a30db5ebba22aef3b07ac3c423ea9ae29307687354c3c8724bf",
+    "claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cached-candidates.json": "8e821db913c81dea6b25f3d7f386e4b77eaba3be2036bb1bacc4dffe5911b1a6",
+    "claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/bi-encoder/passage-ranking.json": "00cfce373280aada1c505d795b28e0dce0ba97cf697f4f77b8c77fca3b72cd73",
+    "claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cross-encoder/cross-encoder-ranking.json": "099203db27f8deb6b3da5093310acc0b4825edb3d17f0990a93c575591b85325"
+  },
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "review_or_retry_required",
+      "verdict": null,
+      "error": "Critical review: revise; The draft fails to address the specific, restrictive dietary protocol claimed (meat, fish, eggs, vegetables, fruit only; no alcohol/milk). The provided evidence supports general low-carbohydrate diets but does not validate the specific exclusion criteria or the claim of 'very, very quickly' fat loss as a universal outcome. The draft lacks a rigorous assessment of the claim's specific constraints."
+    }
+  ],
+  "binding": {
+    "profile": "local-video-workflow-v1",
+    "source_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+    "source_sha256": "af42bf7b6387139342a619bcd43f1fbfaf4fbb219100e744e1f80297eb3acda2",
+    "input_kind": "transcript",
+    "model": "gemini-3.1-flash-lite",
+    "backend": "gemini",
+    "asr_model": "base",
+    "screen_top_k": 10,
+    "verify_sources": 3,
+    "max_seconds": 300,
+    "code": {
+      "extract_claims.py": "7f25bfd0eeca82de4e49f387d5b99c90cfca1db62da2b692811c00deb252a421",
+      "retrieval_controller.py": "e63749d03446af894bad5f720694bcfa4304a2f8dcac515ff774f819e6e26d64",
+      "rank_cached_passages.py": "1f4f8a42c62736ac45cf77e2d269a2ad2e2ba3f9a07f8f7604b9ba0a533f2eb0",
+      "screen_relevance_batch.py": "ab6eb5dfbea8f875b850a8e695f98175c86cf0aeeadeb3ce5baeb986d7cb2e53",
+      "prepare_assessment_draft.py": "5e9bd62caecf1e8fe42a2d275125ca6da39eced1f7a22b0ca24e00296ac1e3e7",
+      "apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "claim_workflow.py": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+      "run_video.py": "b3a0f35fbbdd692f050c82ff03f7b6a61ccdfa13ac305d11391f568e8935a92b",
+      "gemini_backend.py": "62920862cafb41e157865333a9e28eec3ec8c2cd32452e0078163ec925423845",
+      "verification_schemas.py": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+      "verification_tools.py": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+      "verify_claim_agent.py": "bb228ae05e7cd7e232d1bc07496a325cd50abc1fb4eb50d4bf254b5b50c84efb",
+      "local_quote_backend.py": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+      "diagnose_retrieval.py": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+      "assess_source_roles.py": "dfc47f0a9bf803297c74f2d072139824e85fbc343a41bd0f439b33b81d772279",
+      "rerank_cross_encoder.py": "beab1881c94411d97472006dd7ec0ac0da36dc2befeffc3bfee1e4b623f114e1",
+      "adjudicate_claim.py": "8bf845d20f12b5792eb7b737865dbd385ca0c9a3e5265e5e3678c14362858c79"
+    },
+    "versions": {
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2"
+    }
+  },
+  "model_digest": "gemini:remote-unpinned:gemini-3.1-flash-lite",
+  "ranking_attempts": {
+    "nutrition-01-c001": 1
+  }
+}

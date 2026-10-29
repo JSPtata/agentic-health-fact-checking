@@ -1,0 +1,41 @@
+{
+  "binding": {
+    "profile": "compiled-concept-retrieval-v2",
+    "claim": {
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+      "outcome": "they lose a lot of fat very, very quickly",
+      "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+      "claim_id": "nutrition-01-c001"
+    },
+    "model": "gemini-3.1-flash-lite",
+    "controller_sha256": "f0a8b8cef3feb1a49d38f9a59f111c9a9bcc9b02c970fdd59bced9e128973d2f",
+    "pubmed_client_sha256": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+    "parser_sha256": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+    "limits": {
+      "planner_attempts": 2,
+      "queries_per_plan": 2,
+      "max_queries_total": 4,
+      "results_per_query": 50,
+      "http_attempts_per_request": 2
+    }
+  },
+  "cache": {},
+  "events": [],
+  "planner_attempts": [
+    {
+      "status": "error",
+      "prompt_sha256": "fbd72eadfc39376cd720163573d64f723f82cbdfae7780473a4e7956d7d1bf44",
+      "response_file": "planner-1.json",
+      "error": "ValueError: Each concept must be a short plain-text term"
+    },
+    {
+      "status": "error",
+      "prompt_sha256": "df7e1ace8746c7553ae995e4700663b0e071e24cccceff6eff10161a8f85139e",
+      "response_file": "planner-2.json",
+      "error": "ValueError: Each concept must be a short plain-text term"
+    }
+  ],
+  "status": "retrieval_budget_exhausted",
+  "last_error": "RetrievalPaused: Two planner attempts consumed; inspect saved concept plans"
+}

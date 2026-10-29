@@ -1,0 +1,12 @@
+{
+  "profile": "screening-recovery-migration-v1",
+  "time_utc": "20261026T155210331758Z",
+  "old_code_sha256": "ab6eb5dfbea8f875b850a8e695f98175c86cf0aeeadeb3ce5baeb986d7cb2e53",
+  "new_code_sha256": "31fd27b228939fb5132d40bfa7130bb1c3ef0aa4f419eb68da40f36543035633",
+  "old_runner_state_sha256": "35427f2144e6cb965518ee286cc81d782acf0afe2e84987675274cbda5e46d63",
+  "retained_transport_failures": 2,
+  "service_failure_limit": 3,
+  "invalid_output_limit": 2,
+  "cooldown_seconds": 60,
+  "api_calls": 0
+}

@@ -1,0 +1,58 @@
+{
+  "status": "provisional_requires_content_review",
+  "pmid": "37836439",
+  "facts": {
+    "design": {
+      "text": "Randomized controlled trial",
+      "quote_ids": [
+        "Q3"
+      ]
+    },
+    "population": {
+      "text": "25 professional handball players",
+      "quote_ids": [
+        "Q3"
+      ]
+    },
+    "intervention_comparator": {
+      "text": "Paleo diet (PD) vs. rational diet (CD)",
+      "quote_ids": [
+        "Q3"
+      ]
+    },
+    "outcomes": {
+      "text": "Body composition (body mass, body mass index, fat mass, lean body mass, fat-free mass, muscle mass, bone mineral content, bone mineral density), blood concentration of metabolism markers (glucose, insulin, total cholesterol, HDL-cholesterol, non-HDL-cholesterol, LDL-cholesterol, triglycerides, free fatty acids, β-hydroxybutyrate, irisin, adiponectin and leptin)",
+      "quote_ids": [
+        "Q4"
+      ]
+    },
+    "results": {
+      "text": "Body mass was lower (p < 0.01), and adiponectin blood concentration was higher (p = 0.03) in the PD group at the end of the intervention. No changes in body composition and blood levels of other biochemical markers in either group.",
+      "quote_ids": [
+        "Q5",
+        "Q6"
+      ]
+    },
+    "limitations": {
+      "text": "not_reported",
+      "quote_ids": []
+    }
+  },
+  "quotations": {
+    "Q1": "The Paleo diet (PD) involves a restriction of carbohydrates and increased fat content (35% energy from carbohydrates, 35% energy from fats and 30% energy from protein).",
+    "Q2": "The aim of this study was to examine the effect of the PD on body composition, concentration of carbohydrates and lipids, as well as insulin, irisin, adiponectin and leptin in the blood.",
+    "Q3": "A total of 25 handball players were assigned to two groups: 14 in the experimental group (PD) and 11 in the control group (CD), using a PD and a rational diet, respectively.",
+    "Q4": "Analysis of body mass and body composition (body mass index, fat mass, lean body mass, fat-free mass, muscle mass, bone mineral content and bone mineral density), as well as blood concentration of metabolism markers (glucose, insulin, total cholesterol, HDL-cholesterol, non-HDL-cholesterol, LDL-cholesterol, triglycerides, free fatty acids, β-hydroxybutyrate, irisin, adiponectin and leptin), were determined at the beginning and after 4 and 8 weeks of nutritional intervention.",
+    "Q5": "Body mass was lower (p < 0.01), and adiponectin blood concentration was higher (p = 0.03) in the PD group at the end of the intervention.",
+    "Q6": "There were no changes (p ≥ 0.05) in body composition and blood levels of other biochemical markers in either group."
+  },
+  "format_normalizations": [
+    "limitations"
+  ],
+  "content_review_flags": [
+    "Assignment does not establish randomization.",
+    "Professional status is not stated in this abstract.",
+    "Nonsignificance does not prove absence of an effect."
+  ],
+  "independently_reviewed": false
+}

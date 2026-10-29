@@ -1,0 +1,19 @@
+{
+  "workflow_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/ollama-claim-contract-v1/claims/79443ea88e6b7475/retrieval-summary.json",
+  "workflow_sha256": "a98dfd60ba6c5a018a0c36ce05b59d9cc56afbb9efe79ebb153ccdc36fa86fe6",
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "workflow_status": "awaiting_relevance_screening",
+      "status": "passage_and_cross_encoder_ranked",
+      "passage_report": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/ollama-claim-contract-v1/claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/bi-encoder/passage-ranking.json",
+      "passage_report_sha256": "e550af473a878b95f9cf3084d3ff29ffb66b08f7259c15f6a89709a950be26ea",
+      "source_evidence_sha256": "e85e97a141fd2e7af2ff08511eed19d3ce630537541f41765fe2c67abcc7f265",
+      "usable_abstracts": 49,
+      "cross_encoder_report": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/ollama-claim-contract-v1/claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cross-encoder/cross-encoder-ranking.json",
+      "cross_encoder_report_sha256": "1ffd6cfbf77d681c9ddb455118c1a67f893748706897d57b8527403e9a8850a2"
+    }
+  ],
+  "cross_encoder_requested": true,
+  "scope": "Cached source relevance ranking only; no scientific verdict or review approval."
+}

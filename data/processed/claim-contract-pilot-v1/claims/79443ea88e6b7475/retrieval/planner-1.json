@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure_anchor\": \"eating meat, fish, eggs, vegetables, and fruit\",\n  \"exposure_terms\": [\n    \"whole foods diet\",\n    \"animal-based diet\",\n    \"paleolithic diet\",\n    \"low carbohydrate diet\",\n    \"unprocessed food\"\n  ],\n  \"outcome_anchor\": \"lose a lot of fat\",\n  \"outcome_terms\": [\n    \"weight loss\",\n    \"fat loss\",\n    \"adipose tissue reduction\",\n    \"body composition change\",\n    \"body mass reduction\"\n  ],\n  \"context_anchor\": null,\n  \"context_terms\": []\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 330,
+  "eval_count": 146,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

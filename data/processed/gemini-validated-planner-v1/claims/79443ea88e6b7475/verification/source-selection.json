@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "source_id": "S7d6c69438edd8a9f",
+      "pmid": "38684815",
+      "title": "Switching diets after 6-months does not result in renewed weight loss: a secondary analysis of a 12-month crossover randomized trial.",
+      "verification_scope": "not_assessed_in_this_draft",
+      "original_screen_status": "provisional_model_screen"
+    },
+    {
+      "source_id": "S8acb806431d3cd51",
+      "pmid": "16916310",
+      "title": "Health promotion when the 'vaccine' does not work.",
+      "verification_scope": "selected_complete_abstract",
+      "original_screen_status": "provisional_model_screen"
+    }
+  ],
+  "coverage": "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+}

@@ -1,0 +1,11 @@
+{
+  "method": "assisted",
+  "api_calls": 0,
+  "independently_reviewed": false,
+  "expert_validated": false,
+  "inputs": {
+    "data/processed/gemini-assessment-revision-v2/assessment-draft.json": "0a16a108ea2a797e3642f18ae5776e648541b85400a985c1c5533857e8ca6e8b",
+    "data/processed/gemini-assessment-revision-v2/provenance.json": "e01343b8f054716eb766e0561e2b035f48885f946c4f579e158a2696c84f2cc8",
+    "data/processed/gemini-assessment-revision-v2/state.json": "b515451dae5317cd27a9fff524997dc283d40a66868910b737174c37ca693fbe"
+  }
+}

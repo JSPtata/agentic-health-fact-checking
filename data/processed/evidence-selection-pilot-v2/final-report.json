@@ -1,0 +1,53 @@
+{
+  "profile": "new-video-workflow-v1",
+  "status": "paused",
+  "source": {
+    "profile": "local-video-workflow-v1",
+    "source_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+    "source_sha256": "af42bf7b6387139342a619bcd43f1fbfaf4fbb219100e744e1f80297eb3acda2",
+    "input_kind": "transcript",
+    "model": "gemini-3.1-flash-lite",
+    "backend": "gemini",
+    "asr_model": "base",
+    "screen_top_k": 10,
+    "verify_sources": 3,
+    "max_seconds": 300,
+    "code": {
+      "extract_claims.py": "7f25bfd0eeca82de4e49f387d5b99c90cfca1db62da2b692811c00deb252a421",
+      "retrieval_controller.py": "e63749d03446af894bad5f720694bcfa4304a2f8dcac515ff774f819e6e26d64",
+      "rank_cached_passages.py": "1f4f8a42c62736ac45cf77e2d269a2ad2e2ba3f9a07f8f7604b9ba0a533f2eb0",
+      "screen_relevance_batch.py": "ab6eb5dfbea8f875b850a8e695f98175c86cf0aeeadeb3ce5baeb986d7cb2e53",
+      "prepare_assessment_draft.py": "5e9bd62caecf1e8fe42a2d275125ca6da39eced1f7a22b0ca24e00296ac1e3e7",
+      "apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "claim_workflow.py": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+      "run_video.py": "b3a0f35fbbdd692f050c82ff03f7b6a61ccdfa13ac305d11391f568e8935a92b",
+      "gemini_backend.py": "62920862cafb41e157865333a9e28eec3ec8c2cd32452e0078163ec925423845",
+      "verification_schemas.py": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+      "verification_tools.py": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+      "verify_claim_agent.py": "bb228ae05e7cd7e232d1bc07496a325cd50abc1fb4eb50d4bf254b5b50c84efb",
+      "local_quote_backend.py": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+      "diagnose_retrieval.py": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+      "assess_source_roles.py": "dfc47f0a9bf803297c74f2d072139824e85fbc343a41bd0f439b33b81d772279",
+      "rerank_cross_encoder.py": "beab1881c94411d97472006dd7ec0ac0da36dc2befeffc3bfee1e4b623f114e1",
+      "adjudicate_claim.py": "8bf845d20f12b5792eb7b737865dbd385ca0c9a3e5265e5e3678c14362858c79"
+    },
+    "versions": {
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "review_or_retry_required",
+      "verdict": null,
+      "error": "Critical review: revise; The draft fails to address the specific, restrictive dietary protocol claimed (meat, fish, eggs, vegetables, fruit only; no alcohol/milk). The provided evidence supports general low-carbohydrate diets but does not validate the specific exclusion criteria or the claim of 'very, very quickly' fat loss as a universal outcome. The draft lacks a rigorous assessment of the claim's specific constraints."
+    }
+  ],
+  "error": null,
+  "new_model_attempts_this_invocation": 4,
+  "scope": "Model-extracted and model-reviewed development results; not independent clinical validation. Bounded PubMed abstracts only; official guidance/full-text retrieval is not connected in this runner."
+}

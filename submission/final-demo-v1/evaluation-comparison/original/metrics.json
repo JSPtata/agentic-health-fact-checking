@@ -1,0 +1,74 @@
+{
+  "scope": "Local model evidence-provided classification baseline; not project end-to-end accuracy.",
+  "final": true,
+  "sample_size": 30,
+  "statuses": {
+    "predicted": 30
+  },
+  "coverage": 1.0,
+  "accuracy_all_selected": 0.6333333333333333,
+  "accuracy_on_predictions": 0.6333333333333333,
+  "macro_f1_all_selected": 0.6365007541478129,
+  "per_class": {
+    "supported": {
+      "precision": 0.8571428571428571,
+      "recall": 0.6,
+      "f1": 0.7058823529411764,
+      "support": 10
+    },
+    "not_enough_information": {
+      "precision": 0.5,
+      "recall": 0.8,
+      "f1": 0.6153846153846154,
+      "support": 10
+    },
+    "refuted": {
+      "precision": 0.7142857142857143,
+      "recall": 0.5,
+      "f1": 0.588235294117647,
+      "support": 10
+    }
+  },
+  "confusion_matrix": [
+    [
+      6,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      8,
+      2,
+      0
+    ],
+    [
+      1,
+      4,
+      5,
+      0
+    ]
+  ],
+  "rows": [
+    "supported",
+    "not_enough_information",
+    "refuted"
+  ],
+  "columns": [
+    "supported",
+    "not_enough_information",
+    "refuted",
+    "no_prediction"
+  ],
+  "scoring": "No-prediction cases count as misses for their reference class. Pending metrics are provisional.",
+  "limitations": [
+    "30-item development pilot; not the official benchmark split.",
+    "Fact-checker-selected evidence may contain verdict cues.",
+    "Not video extraction, PubMed retrieval or pipeline evaluation.",
+    "Model training-data overlap has not been assessed."
+  ],
+  "dataset_documentation": "https://github.com/jvladika/HealthFC",
+  "citation": "Vladika, Schneider and Matthes (2024), HealthFC, LREC-COLING, pp. 8095–8107.",
+  "attribution": "Medizin-transparent article authors and University for Continuing Education Krems.",
+  "license": "CC BY-NC-ND 4.0; retain dataset attribution."
+}

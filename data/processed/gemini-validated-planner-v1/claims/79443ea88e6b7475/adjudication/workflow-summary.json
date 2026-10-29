@@ -1,0 +1,118 @@
+{
+  "binding": {
+    "verification_settings": null,
+    "retrieval_settings": null,
+    "profile": "claim-controller-v1",
+    "script_sha256": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+    "adjudicator_sha256": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+    "framework_versions": {
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2",
+      "langgraph-checkpoint": "4.3.0",
+      "pydantic": "2.13.5"
+    },
+    "claim_inputs": {
+      "nutrition-01-c001": "dcba483b3a5453a6082a0b9c4fc0ee71a59038401b0f46641093c2925a9f7546"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "completed_from_reviewed_assessment",
+      "interrupted": false,
+      "pending_action": "finished",
+      "source_review_status": "not_supplied",
+      "retrieval": null,
+      "verification": null,
+      "verdict": "insufficient_evidence",
+      "last_error": null,
+      "submissions": 1,
+      "history": [
+        {
+          "action": "adjudicated",
+          "input_sha256": "f41b83df5cc6591481062c1a22e6e08f140c1da371bcb1c495fb0be9de112d23",
+          "verdict": "insufficient_evidence"
+        }
+      ],
+      "adjudication": {
+        "status": "adjudicated_from_reviewed_assessments",
+        "verdict": "insufficient_evidence",
+        "reason": "The reviewed evidence does not establish support or refutation under this policy.",
+        "next_action": "stop_with_evidence_limits",
+        "summary": "This assisted appraisal of one supplied abstract does not establish or refute the exact restrictive-diet claim. The abstract makes general claims about carbohydrate restriction and weight loss, without adequate reported results for the exact dietary package, body-fat outcome, large amount, rapid timing and stated population. The transcript is the assertion being assessed, not scientific evidence. Missing adequate evidence in this selected abstract is not proof of falsity or absence of research elsewhere. Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+        "criteria": [
+          {
+            "criterion_id": "C1",
+            "wording": "Switching to only meat, fish, eggs, vegetables and fruit, with water and coffee and without alcohol or milk, causes body-fat loss.",
+            "role": "core",
+            "conclusion": "insufficient_evidence",
+            "applicability": "indirect",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract makes general claims about carbohydrate restriction and weight loss. It does not report evaluation of this exact food-and-beverage package with a body-fat endpoint. Weight loss cannot be substituted for fat loss. The quotation is indirect background, not proof of this intervention.",
+            "citations": [
+              {
+                "source_id": "PMID:16916310",
+                "quote": "Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+              }
+            ]
+          },
+          {
+            "criterion_id": "C2",
+            "wording": "The amount of body-fat loss is large, as expressed by \"a lot\".",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract provides no quantitative body-fat result establishing this magnitude. The claim supplies no numerical threshold for \"a lot\"; no threshold is invented.",
+            "citations": []
+          },
+          {
+            "criterion_id": "C3",
+            "wording": "Body-fat loss occurs \"very, very quickly\".",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract does not report a body-fat change over a defined interval adequate to assess the claimed speed. The claim specifies no numerical time window; none is invented.",
+            "citations": []
+          },
+          {
+            "criterion_id": "C4",
+            "wording": "The effect applies to people previously eating a lot of processed foods and excess carbohydrates and fats together.",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract does not report an evaluation of the exact diet package and body-fat outcome in a cohort defined by this previous eating pattern. Broad discussion of diet history is not direct evidence for that population-specific effect.",
+            "citations": []
+          }
+        ],
+        "evidence_gaps": [
+          "Exact dietary package and exclusions not directly evaluated in the supplied abstract.",
+          "Body-weight claims do not establish measured body-fat loss.",
+          "Magnitude, timing and prior-diet population are not established for this intervention.",
+          "Magnitude and timing have no numerical thresholds in the claim.",
+          "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+        ],
+        "review": {
+          "decision": "accept",
+          "reviewer": "Assistant-assisted claim-and-source audit; not independent expert review",
+          "method": "assisted",
+          "claim_requirements_complete": true,
+          "assessment_sha256": "d2b15b227f1077551fda6435d9f3c46ed6fa847c2dd991b9c615362b7fe1cb1d",
+          "unresolved_objections": []
+        },
+        "source_hashes": {
+          "PMID:16916310": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+        },
+        "decision_scope": "Rule-based synthesis of supplied reviewed assessments; citation presence does not prove entailment or scientific correctness.",
+        "claim_id": "nutrition-01-c001",
+        "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+        "input_sha256": "f41b83df5cc6591481062c1a22e6e08f140c1da371bcb1c495fb0be9de112d23",
+        "input_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/assessment-reviewed.json"
+      }
+    }
+  ],
+  "scope": "Persistent orchestration and validated adjudication of supplied reviewed assessments. Missing scientific stages pause. Local query planning and PubMed retrieval run only with --retrieve; candidates require scientific review."
+}

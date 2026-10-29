@@ -1,0 +1,31 @@
+{
+  "decision": "revise",
+  "extraction_faithful": true,
+  "claim_requirements_complete": false,
+  "summary": "The draft correctly identifies that the provided source (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss claimed. However, the draft fails to address the claim's reliance on anecdotal transcript data versus scientific evidence and requires a more rigorous assessment of the specific exclusions mentioned.",
+  "criterion_reviews": [
+    {
+      "criterion_id": "C1",
+      "rationale": "The criterion correctly identifies the lack of evidence for the specific food-based protocol and the 'very, very quick' rate of fat loss. The assessment is accurate in noting the indirectness of the cited evidence."
+    },
+    {
+      "criterion_id": "C2",
+      "rationale": "The criterion correctly notes that the source does not address the specific exclusion of alcohol or milk, though the rationale should explicitly state that the source is silent on these specific dietary restrictions."
+    }
+  ],
+  "resolved_objections": [],
+  "unresolved_objections": [
+    {
+      "severity": "major",
+      "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits."
+    },
+    {
+      "severity": "critical",
+      "problem": "The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings."
+    },
+    {
+      "severity": "major",
+      "problem": "The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim."
+    }
+  ]
+}

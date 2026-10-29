@@ -73,12 +73,12 @@ class Runner:
             if sha((self.folder / name).read_bytes()) != digest:
                 raise ValueError("Saved artifact changed: " + name)
         files = [Path(m.__file__) for m in (extraction, retrieval, ranking, screening, preparer, reviews, adjudicator, workflow)]
-        files += [Path(__file__)] + [Path(extraction.__file__).with_name(n + ".py") for n in
+        files += [Path(__file__), Path(__file__).with_name("gemini_backend.py")] + [Path(extraction.__file__).with_name(n + ".py") for n in
                   ("verification_schemas", "verification_tools", "verify_claim_agent", "local_quote_backend",
                    "diagnose_retrieval", "assess_source_roles", "rerank_cross_encoder", "adjudicate_claim")]
         binding = {"profile": "local-video-workflow-v1", "source_path": str(self.source),
                    "source_sha256": sha(self.source.read_bytes()), "input_kind": "video" if self.a.video else "transcript",
-                   "model": self.a.model, "asr_model": self.a.asr_model,
+                   "model": self.a.model, "backend": os.environ.get("HEALTH_MODEL_BACKEND", "ollama"), "asr_model": self.a.asr_model,
                    "screen_top_k": self.a.screen_top_k, "verify_sources": self.a.verify_sources,
                    "max_seconds": self.a.max_seconds,
                    "code": {p.name: sha(p.read_bytes()) for p in files},
@@ -104,7 +104,9 @@ class Runner:
         job["identity"] = identity
         if job["output"] is not None:
             return validator(deepcopy(job["output"]))
-        if len(prompt.encode()) + len(json.dumps(schema).encode()) > 18000:
+        remote = os.environ.get("HEALTH_MODEL_BACKEND") == "gemini"
+        byte_limit = 48000 if remote and not key.startswith("extraction/") else 18000
+        if len(prompt.encode()) + len(json.dumps(schema).encode()) > byte_limit:
             raise Pending("Complete input exceeds request budget; no source was truncated")
         while len(job["events"]) < 2:
             if self.remaining[0] <= 0 or self.paused:
@@ -114,7 +116,7 @@ class Runner:
             job["events"].append(event)
             self.save()
             try:
-                context, output = (4096, 1024) if key.startswith("extraction/") else (8192, 2048)
+                context, output = (4096, 1024) if key.startswith("extraction/") else ((16384, 4096) if remote else (8192, 2048))
                 feedback = "\nPrevious validation error: " + job["events"][-2].get("error", "")[:200] if len(job["events"]) > 1 else ""
                 reply = self.ex.request("chat", {"model": self.a.model, "stream": False, "think": False,
                     "format": schema, "messages": [{"role": "user", "content": prompt + feedback}],
@@ -227,13 +229,18 @@ class Runner:
             if self.remaining[0] < 2 or self.paused:
                 raise Pending("Reserve two planner slots; rerun the same command to resume retrieval")
             self.model()
-        original = self.rt.requests.post
+        import gemini_backend
+        original = gemini_backend.planner_post
         def guarded(*args, **kwargs):
             if self.remaining[0] <= 0:
                 raise Pending("Model budget exhausted")
             self.remaining[0] -= 1
-            return original(*args, **kwargs)
-        with patch.object(self.rt.requests, "post", guarded):
+            try:
+                return original(*args, **kwargs)
+            except OSError:
+                self.paused = True
+                raise
+        with patch.object(gemini_backend, "planner_post", guarded):
             return self.rt.retrieve(claim, directory, self.a.model, os.environ.get("NCBI_EMAIL"))
 
     def sources(self, claim, retrieval, directory):
@@ -278,7 +285,8 @@ class Runner:
                 value = None
             cards.append({"source_id": job["source_id"], "source": job["source"],
                 "status": "provisional_model_screen" if value else "unresolved_screen",
-                "label": self.sc.label(value, claim) if value else "unclear"})
+                "label": self.sc.label(value, claim) if value else "unclear",
+                "screening_assessment": value})
             if self.paused:
                 break
         # Freeze a screening snapshot only after all selected sources have a valid model screen.
@@ -305,7 +313,7 @@ class Runner:
             return {"type": "object", "additionalProperties": False, "properties": props, "required": list(props)}
         schema = obj({"decision": {"type": "string", "enum": ["accept", "revise", "needs_more_evidence"]},
             "extraction_faithful": {"type": "boolean"}, "claim_requirements_complete": {"type": "boolean"},
-            "summary": string, "criterion_reviews": {"type": "array", "minItems": 1, "maxItems": 5,
+            "summary": string, "criterion_reviews": {"type": "array", "minItems": 1, "maxItems": 8,
                 "items": obj({"criterion_id": {"type": "string"}, "rationale": string})},
             "resolved_objections": {"type": "array", "items": obj({"problem": string, "resolution": string})},
             "unresolved_objections": {"type": "array", "items": obj({
@@ -379,7 +387,7 @@ class Runner:
         data = {"profile": "new-video-workflow-v1", "status": "complete_with_evidence_limits" if complete else "paused",
             "source": self.state.get("binding"), "claims": rows, "error": error,
             "new_model_attempts_this_invocation": self.a.max_new_calls - self.remaining[0],
-            "scope": "Local model-extracted and model-reviewed development results; not independent clinical validation. "
+            "scope": "Model-extracted and model-reviewed development results; not independent clinical validation. "
                      "Bounded PubMed abstracts only; official guidance/full-text retrieval is not connected in this runner."}
         write(self.folder / "final-report.json", data)
         lines = ["# Video claim report", "", "Status: " + data["status"], "", data["scope"], ""]
@@ -451,16 +459,26 @@ def main():
     source.add_argument("--video")
     source.add_argument("--transcript", help="Explicitly supplied transcript/OCR JSON; video provenance is user-declared")
     parser.add_argument("--run-dir")
-    parser.add_argument("--model", default="qwen3:4b")
+    parser.add_argument("--backend", choices=("ollama", "gemini"), default="ollama")
+    parser.add_argument("--model", default=None)
     parser.add_argument("--asr-model", default="base", choices=("tiny", "base", "small"))
-    parser.add_argument("--screen-top-k", type=int, default=3, choices=range(1, 6))
-    parser.add_argument("--verify-sources", type=int, default=2, choices=(1, 2, 3))
+    parser.add_argument("--screen-top-k", type=int, default=3, choices=range(1, 11))
+    parser.add_argument("--verify-sources", type=int, default=2, choices=(1, 2, 3, 4, 5))
     parser.add_argument("--max-new-calls", type=int, default=24)
     parser.add_argument("--max-seconds", type=int, default=300)
     parser.add_argument("--review-mode", choices=("model", "pause"), default="model")
     parser.add_argument("--reviewed", action="append", default=[])
     parser.add_argument("--open-report", action="store_true")
     args = parser.parse_args()
+    os.environ["HEALTH_MODEL_BACKEND"] = args.backend
+    args.model = args.model or ("gemini-3.1-flash-lite" if args.backend == "gemini" else "qwen3:4b")
+    if args.backend == "gemini":
+        os.environ.pop("GOOGLE_API_KEY", None)
+        if not os.environ.get("GEMINI_API_KEY", "").strip():
+            import getpass
+            os.environ["GEMINI_API_KEY"] = getpass.getpass("Paste your Gemini API key: ").strip()
+        if not os.environ.get("GEMINI_API_KEY"):
+            parser.error("No Gemini key entered")
     if args.max_new_calls < 0 or args.max_seconds < 1 or args.verify_sources > args.screen_top_k:
         parser.error("Invalid budget or source limits")
     src = Path(args.video or args.transcript).resolve()
@@ -475,6 +493,94 @@ def main():
             return Runner(args).run()
     except (ImportError, OSError, ValueError) as error:
         parser.exit(2, f"Workflow stopped: {error}\n")
+
+
+# Workflow progress messages v1
+from functools import wraps as _progress_wraps
+from datetime import datetime as _progress_datetime
+from time import monotonic as _progress_clock
+
+
+def _progress(message):
+    print(
+        "[" + _progress_datetime.now().strftime("%H:%M:%S")
+        + "] " + message,
+        flush=True,
+    )
+
+
+def _with_progress(method, label):
+    @_progress_wraps(method)
+    def wrapped(self, *args, **kwargs):
+        started = _progress_clock()
+        detail = ""
+
+        if args and isinstance(args[0], dict):
+            if args[0].get("claim_id"):
+                detail = " | " + args[0]["claim_id"]
+
+        if method.__name__ == "transcript":
+            cached = (self.folder / "transcript.json").exists()
+            detail = " | " + (
+                "loading saved transcript" if cached else
+                "reading supplied transcript" if self.a.transcript else
+                "processing video: speech and on-screen text"
+            )
+
+        _progress("START: " + label + detail)
+
+        try:
+            result = method(self, *args, **kwargs)
+        except Exception as error:
+            _progress(
+                "STOPPED: " + label + detail
+                + " | " + type(error).__name__ + ": " + str(error)
+            )
+            raise
+
+        elapsed = f"{_progress_clock() - started:.1f}s"
+
+        if method.__name__ == "extract":
+            _progress(
+                f"READY: {len(result)} provisional claims | {elapsed}"
+            )
+        elif method.__name__ == "transcript":
+            _progress(
+                "READY: transcript | "
+                + str(self.folder / "transcript.json")
+                + " | " + elapsed
+            )
+        elif isinstance(result, dict) and result.get("status"):
+            _progress(
+                "RETURNED: " + label + detail
+                + " | status=" + str(result["status"])
+                + " | verdict=" + str(result.get("verdict"))
+                + " | " + elapsed
+            )
+        else:
+            _progress("RETURNED: " + label + detail + " | " + elapsed)
+
+        return result
+
+    return wrapped
+
+
+for _name, _label in {
+    "initialize": "Check dependencies, inputs and saved state",
+    "transcript": "Prepare transcript",
+    "extract": "Extract provisional claims",
+    "retrieve": "Plan queries and retrieve PubMed articles",
+    "sources": "Rank passages and rerank with cross-encoder",
+    "draft": "Screen sources and prepare verification draft",
+    "review": "Critical review and acceptance checks",
+    "claim": "Process claim",
+    "report": "Write final report (may contain paused claims)",
+}.items():
+    setattr(
+        Runner,
+        _name,
+        _with_progress(getattr(Runner, _name), _label),
+    )
 
 
 if __name__ == "__main__":

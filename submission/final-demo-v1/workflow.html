@@ -1,0 +1,275 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside the workflow · EvidenceLens</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0b1423;color:#eaf2ff;font:16px/1.7 system-ui}
+main{max-width:1100px;margin:auto;padding:30px}
+a{color:#83e4c2}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-2px}
+h2{margin-top:35px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+button,nav a{font:inherit;padding:10px 15px;border:1px solid #35516b;background:#173047;color:#eaf2ff;border-radius:9px;text-decoration:none;cursor:pointer}
+details,.panel{background:#122238;border:1px solid #2a425c;border-radius:13px;margin:14px 0}
+summary{cursor:pointer;padding:21px;font-size:20px;font-weight:700}
+.body,.panel{padding:23px}.muted{color:#b0c1d3}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#83e4c2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{font-size:12px;padding:4px 10px;border:1px solid #35546d;border-radius:20px;color:#bcdcff;overflow-wrap:anywhere;max-width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.box{background:#172b42;padding:18px;border-radius:10px}
+.limit{border-left:3px solid #dbb074;padding:15px;background:#2a2730;color:#e9d8bd;margin:20px 0}
+.speaker{background:#10342e;border:1px solid #326654;border-radius:10px;padding:20px;margin:20px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #30465f}
+.presenting .speaker{font-size:24px}.presenting .process{font-size:19px}
+button,a,summary{outline-offset:5px}
+footer{margin-top:35px;font-size:12px;color:#b0c1d3}
+@media(max-width:650px){main{padding:18px}.grid{grid-template-columns:1fr}}
+@media print{body{background:white;color:black}nav,button{display:none}
+details,.panel,.box,.speaker,.limit{background:white;color:black}.muted{color:#444}}
+</style><main><div class="tag">EvidenceLens / Project walkthrough</div><h1>What happens<br>behind the verdict?</h1><p class="muted">Select a stage to explore its tools, inputs, outputs and presenter notes. This explains the architecture; it is not live processing.</p><nav><a href="demo.html">← Results demo</a><a href="#architecture">Workflow</a><a href="#toolbox">Toolbox</a><a href="#evaluation">Evaluation</a><button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand all</button><button onclick="document.body.classList.toggle('presenting')">Presenter text size</button><button onclick="window.print()">Print / PDF</button></nav><h2 id="architecture">Explore the workflow</h2><details open><summary><span class="tag">01</span> Video input</summary><div class="body"><p class="muted">Start with a saved video or an explicitly supplied transcript.</p><div class="chips"><span class="chip">Python</span><span class="chip">yt-dlp · collection utility</span><span class="chip">run_video.py</span></div><div class="grid"><div class="box"><div class="tag">Input</div>A local video file, or transcript/OCR JSON.</div><div class="box"><div class="tag">Output</div>A saved input and a run directory with input/configuration bindings.</div></div><h3>What happens</h3><p class="process">The collection utility can download configured public video sources. The connected runner accepts a local video or supplied transcript. A supplied transcript has user-declared video provenance; it is not proof that transcription was checked.</p><div class="limit">Downloading a clip is collection, not evidence that its claims are true. Raw videos are not required for replaying a saved report.</div><p class="muted">Relevant scripts: collect_videos.py · run_video.py</p><div class="speaker"><div class="tag">What to say to your professor</div>We begin with a video or an existing transcript. The system records the input so later results can be traced back to their source.</div></div></details><details><summary><span class="tag">02</span> Speech &amp; on-screen text</summary><div class="body"><p class="muted">Turn audio and sampled video frames into text.</p><div class="chips"><span class="chip">FFmpeg</span><span class="chip">Whisper</span><span class="chip">OpenCV</span><span class="chip">Tesseract / pytesseract</span></div><div class="grid"><div class="box"><div class="tag">Input</div>Video audio and sampled frames.</div><div class="box"><div class="tag">Output</div>Transcript text/segments and available OCR text with timestamps.</div></div><h3>What happens</h3><p class="process">FFmpeg extracts audio. Whisper performs speech recognition. OpenCV supports frame sampling, and Tesseract reads visible text from frames. Saved transcripts can be reused instead of repeating processing.</p><div class="limit">Speech recognition and OCR can make mistakes. Noisy on-screen text should not become a health claim without checking its source.</div><p class="muted">Relevant scripts: process_videos.py · run_video.py</p><div class="speaker"><div class="tag">What to say to your professor</div>Whisper reads the speech, and OCR captures visible text. These are input-processing tools; they do not check whether a health statement is correct.</div></div></details><details><summary><span class="tag">03</span> Extract health claims</summary><div class="body"><p class="muted">Identify checkable assertions and preserve the speaker’s qualifiers.</p><div class="chips"><span class="chip">Qwen3:4B through Ollama</span><span class="chip">Structured JSON</span><span class="chip">Source-grounding checks</span></div><div class="grid"><div class="box"><div class="tag">Input</div>Transcript and OCR text.</div><div class="box"><div class="tag">Output</div>Provisional claim records with stable claim IDs.</div></div><h3>What happens</h3><p class="process">A language model proposes claim text, exposure, outcome and context. Validators check the output format and grounding in the source. The claim should preserve timing, magnitude, population and restrictions rather than turn a fragment into a new assertion.</p><div class="limit">A valid JSON claim can still be scientifically or semantically wrong. Source-grounded extraction is provisional, not a verified health verdict.</div><p class="muted">Relevant scripts: extract_claims.py · run_video.py</p><div class="speaker"><div class="tag">What to say to your professor</div>For each claim we identify what is being recommended, what effect is promised and under what conditions. We retain words such as always or quickly because they change the claim.</div></div></details><details><summary><span class="tag">04</span> Retrieve biomedical research</summary><div class="body"><p class="muted">Build bounded concept queries and retrieve PubMed records.</p><div class="chips"><span class="chip">PubMed</span><span class="chip">NCBI E-utilities</span><span class="chip">esearch / efetch</span><span class="chip">JSON/XML caching</span></div><div class="grid"><div class="box"><div class="tag">Input</div>The structured claim and its search concepts.</div><div class="box"><div class="tag">Output</div>A candidate pool of PubMed records, abstracts and search metadata.</div></div><h3>What happens</h3><p class="process">The retrieval controller compiles PubMed queries, searches for PMIDs and fetches available abstracts. Focused searches and broader discovery can find related evidence, but broad component matches do not establish the exact claim. Search queries, counts and source snapshots are retained.</p><div class="limit">The system does not always retrieve exactly 100 documents. Search budgets vary, some records lack abstracts, and the connected runner is not an exhaustive full-text search.</div><p class="muted">Relevant scripts: retrieval_controller.py · verification_tools.py</p><div class="speaker"><div class="tag">What to say to your professor</div>PubMed is a biomedical literature database. It supplies candidate research, but a paper appearing in PubMed does not mean it supports the video’s claim.</div></div></details><details><summary><span class="tag">05</span> Bi-encoder ranking</summary><div class="body"><p class="muted">Find passages whose meaning is related to the claim.</p><div class="chips"><span class="chip">Sentence Transformers</span><span class="chip">pritamdeka/S-PubMedBert-MS-MARCO</span></div><div class="grid"><div class="box"><div class="tag">Input</div>The claim and cached candidate abstracts/passages.</div><div class="box"><div class="tag">Output</div>A provisional relevance ordering with passage and article identifiers.</div></div><h3>What happens</h3><p class="process">The bi-encoder represents the query and passages separately as vectors. Similarity helps prioritize semantically related material. Passage windows help manage input limits; full saved abstracts remain available for appraisal.</p><div class="limit">Similarity is not a truth probability. Relevant text may support, oppose or merely mention a claim. Model input limits can affect ranking.</div><p class="muted">Relevant scripts: rank_cached_passages.py</p><div class="speaker"><div class="tag">What to say to your professor</div>This is the fast relevance stage. It brings related research toward the top, but it has not decided whether the claim is true.</div></div></details><details><summary><span class="tag">06</span> Cross-encoder reranking</summary><div class="body"><p class="muted">Re-examine claim–passage pairs for relevance.</p><div class="chips"><span class="chip">ncbi/MedCPT-Cross-Encoder</span><span class="chip">Hugging Face Transformers</span></div><div class="grid"><div class="box"><div class="tag">Input</div>Candidate claim–passage pairs from the ranking stage.</div><div class="box"><div class="tag">Output</div>Reranked candidates for subsequent screening.</div></div><h3>What happens</h3><p class="process">The cross-encoder processes the query and passage jointly. This can capture interactions missed by separate embeddings and provides a second relevance ordering. Scores and selected passage references are saved.</p><div class="limit">Reranking does not itself verify scientific applicability. A general nutrition paper can still rank highly for a specific diet claim.</div><p class="muted">Relevant scripts: rerank_cross_encoder.py</p><div class="speaker"><div class="tag">What to say to your professor</div>The second ranker reads the claim and passage together. We use it to refine relevance, not to assign a medical verdict.</div></div></details><details><summary><span class="tag">07</span> Screen applicability</summary><div class="body"><p class="muted">Check the exposure, outcome and context against the actual study.</p><div class="chips"><span class="chip">Qwen3:4B / Ollama</span><span class="chip">Structured source cards</span><span class="chip">Quotation IDs</span></div><div class="grid"><div class="box"><div class="tag">Input</div>Ranked abstracts and the exact claim.</div><div class="box"><div class="tag">Output</div>Provisional screening decisions, source cards and explicit scope gaps.</div></div><h3>What happens</h3><p class="process">Screening checks whether a source concerns the exposure, measured outcome and context of the claim. Source-role and endpoint diagnostics help distinguish direct evidence, partial matches and unrelated material. Cited quotation IDs are checked against saved source text.</p><div class="limit">A real quotation does not guarantee a correct interpretation. Weight loss, fat mass and body-fat percentage must not be substituted for one another.</div><p class="muted">Relevant scripts: screen_relevance_batch.py · assess_source_roles.py · check_endpoint_alignment.py</p><div class="speaker"><div class="tag">What to say to your professor</div>Here we ask whether the paper actually studies our question. A study of weight loss over months cannot automatically prove a claim of very rapid body-fat loss.</div></div></details><details><summary><span class="tag">08</span> Appraise &amp; synthesize</summary><div class="body"><p class="muted">Preserve study findings, then assess all material claim requirements.</p><div class="chips"><span class="chip">Pydantic validation</span><span class="chip">Exact source quotations</span><span class="chip">Bounded model requests</span></div><div class="grid"><div class="box"><div class="tag">Input</div>Selected abstracts, screening records and a claim requirement checklist.</div><div class="box"><div class="tag">Output</div>An unapproved assessment draft with criteria, citations and evidence gaps.</div></div><h3>What happens</h3><p class="process">Appraisal records design, population, intervention/comparator, outcomes, results and limitations. Claim-level synthesis assesses the whole claim plus context, magnitude and timing. A separate per-source appraisal pilot was added to make complete abstracts fit local requests.</p><div class="limit">The per-source pilot is separate development work, not a guarantee that every new-video run completes. Small-context models can misread design, negation and comparisons.</div><p class="muted">Relevant scripts: prepare_assessment_draft.py · appraise_sources_local.py · synthesize_source_cards.py</p><div class="speaker"><div class="tag">What to say to your professor</div>We separate what the study reports from what it can justify about the claim. The output is still a draft, and missing evidence is not automatically proof that a claim is false.</div></div></details><details><summary><span class="tag">09</span> Review &amp; adjudicate</summary><div class="body"><p class="muted">Check the assessment before applying verdict rules.</p><div class="chips"><span class="chip">LangGraph</span><span class="chip">Pydantic schemas</span><span class="chip">Deterministic adjudication rules</span></div><div class="grid"><div class="box"><div class="tag">Input</div>An assessment draft and a review record.</div><div class="box"><div class="tag">Output</div>A recorded disposition or a blocked/clarification state, with review provenance.</div></div><h3>What happens</h3><p class="process">Review checks source interpretation, claim coverage, citations and unresolved objections. LangGraph coordinates workflow state and routing. Adjudication applies the project’s rules to reviewed criteria; blocked or unclear cases should not receive an invented verdict.</p><div class="limit">LangGraph organizes execution; it does not supply scientific correctness. Assisted or model review is not independent clinical validation.</div><p class="muted">Relevant scripts: claim_workflow.py · apply_assessment_review.py · adjudicate_batch.py · adjudicate_claim.py</p><div class="speaker"><div class="tag">What to say to your professor</div>The workflow controller decides what happens next. The review gate prevents an unfinished assessment from silently becoming a final verdict.</div></div></details><details><summary><span class="tag">10</span> Report &amp; evaluate</summary><div class="body"><p class="muted">Show traceable results and measure a clearly defined component.</p><div class="chips"><span class="chip">Markdown / JSON / HTML</span><span class="chip">SHA-256 artifact hashes</span><span class="chip">HealthFC</span><span class="chip">Python metric calculations</span></div><div class="grid"><div class="box"><div class="tag">Input</div>Saved workflow dispositions and separate benchmark predictions.</div><div class="box"><div class="tag">Output</div>Saved reports, an offline demo and reproducible classification experiment records.</div></div><h3>What happens</h3><p class="process">Reports retain claim wording, citations, evidence limits and review method. JSON checkpoints and hashes support inspection and resumption. The HealthFC pilot separately evaluates Qwen3:4B using supplied evidence sentences, with precision, recall, F1, accuracy, coverage and confusion matrices.</p><div class="limit">Classifier benchmark scores are not video-to-verdict accuracy. HealthFC evidence is fact-checker-selected and may contain verdict cues; training-data overlap was not assessed.</div><p class="muted">Relevant scripts: run_video.py · project_claim_status.py · evaluate_healthfc.py · evaluate_healthfc_v2.py</p><div class="speaker"><div class="tag">What to say to your professor</div>Our final report is traceable to evidence. Separately, we measured a small classification baseline; we do not claim that its score measures the entire video pipeline.</div></div></details><div class="limit">Relevance is not a verdict. Ranking finds related research; verification still needs to assess what the evidence establishes about the exact claim.</div><h2 id="toolbox">The technology stack</h2><div class="grid"><div class="panel"><div class="tag">Project implementation</div><h3>Python</h3><p class="muted">Processing, CLI runners, validation glue, metric calculations and artifact generation.</p></div><div class="panel"><div class="tag">Input preparation</div><h3>FFmpeg + Whisper</h3><p class="muted">Audio extraction and speech recognition.</p></div><div class="panel"><div class="tag">Input preparation</div><h3>OpenCV + Tesseract</h3><p class="muted">Frame sampling and on-screen text recognition through pytesseract.</p></div><div class="panel"><div class="tag">Collection</div><h3>yt-dlp</h3><p class="muted">Video collection utility; the runner accepts local videos or transcripts.</p></div><div class="panel"><div class="tag">Evidence discovery</div><h3>PubMed + NCBI E-utilities</h3><p class="muted">Biomedical literature search and retrieval of records and abstracts.</p></div><div class="panel"><div class="tag">Relevance ranking</div><h3>S-PubMedBert-MS-MARCO</h3><p class="muted">Bi-encoder embedding model accessed through Sentence Transformers.</p></div><div class="panel"><div class="tag">Relevance reranking</div><h3>MedCPT-Cross-Encoder</h3><p class="muted">Joint query–passage scoring through Hugging Face Transformers.</p></div><div class="panel"><div class="tag">Local inference</div><h3>Ollama + Qwen3:4B</h3><p class="muted">Local model serving for the reported classifier experiments and local workflow development.</p></div><div class="panel"><div class="tag">Provider experiments; not required for this offline demo</div><h3>Gemini / OpenRouter</h3><p class="muted">Alternative providers explored during development; service availability and API compatibility varied.</p></div><div class="panel"><div class="tag">Validation</div><h3>Pydantic</h3><p class="muted">Structured schemas and checks for assessments, citations and review records.</p></div><div class="panel"><div class="tag">Orchestration</div><h3>LangGraph</h3><p class="muted">Claim-state routing and persistent workflow control alongside project checkpoints.</p></div><div class="panel"><div class="tag">Auditability</div><h3>JSON + SHA-256</h3><p class="muted">Saved inputs, raw responses, source snapshots, code/configuration bindings and artifact hashes.</p></div><div class="panel"><div class="tag">Component evaluation</div><h3>HealthFC</h3><p class="muted">750-row dataset available locally; two disjoint, balanced 30-claim samples used in development experiments.</p></div><div class="panel"><div class="tag">Collaboration</div><h3>Git + GitHub</h3><p class="muted">Version control and sharing project code and selected artifacts with teammates.</p></div><div class="panel"><div class="tag">Demo interface</div><h3>HTML + CSS + JavaScript</h3><p class="muted">Offline presentation of existing results and this interactive walkthrough.</p></div></div><h2 id="evaluation">What we measured</h2><div class="panel"><p>HealthFC claim + supplied evidence sentences → Qwen3:4B → predicted label → reference-label comparison.</p><div class="scroll"><table><thead><tr><th>Prompt</th><th>Sample</th><th>Accuracy</th><th>Macro-F1</th></tr></thead><tbody><tr><td>Original</td><td>Initial development sample</td><td>70.00%</td><td>68.18%</td></tr><tr><td>Original</td><td>Same fresh sample</td><td>63.33%</td><td>63.65%</td></tr><tr><td>Revised</td><td>Same fresh sample</td><td>60.00%</td><td>56.15%</td></tr></tbody></table></div><p class="muted">Only the two fresh-sample runs form a same-sample comparison. The revision did not outperform the original in that experiment. No statistical significance is claimed.</p><div class="limit">These scores measure evidence-provided classification, not transcription, extraction, retrieval or full-pipeline accuracy. Samples are small development experiments. Fact-checker-selected evidence may contain verdict cues; model training overlap is unknown.</div></div><h2>Your presentation sequence</h2><div class="panel"><ol><li>Explain the health misinformation problem.</li><li>Walk through the stages and tools.</li><li>Explain relevance versus support.</li><li>Show one saved claim with citations and review limits.</li><li>Present the classifier pilot and controlled comparison separately.</li><li>Finish with limitations and future evaluation.</li></ol><a href="workflow-presenter-notes.md" download>Download stage-by-stage speaking notes</a></div><footer>HealthFC: Vladika, Schneider &amp; Matthes (2024), LREC-COLING. Dataset: Medizin-transparent authors and University for Continuing Education Krems · CC BY-NC-ND 4.0.<br>Saved artifacts and assisted workflow results; not independent clinical validation. AWS deployment is not part of this demonstration.</footer></main><script>let states=[];addEventListener("beforeprint",()=>{states=[...document.querySelectorAll("details")].map(d=>[d,d.open]);states.forEach(([d])=>d.open=true)});addEventListener("afterprint",()=>states.forEach(([d,o])=>d.open=o));</script><!-- INLINE-DIAGRAM-FIX-START -->
+<style id="inline-diagram-fix">
+.speaker{display:none!important}
+#architecture-map{position:relative;padding:24px;background:#0d1c2e;border:1px solid #34506a;border-radius:16px;margin:24px 0;overflow:hidden}
+#architecture-grid{position:relative;display:grid;gap:42px 32px;align-items:start;z-index:1}
+#architecture-svg{position:absolute;inset:0;pointer-events:none}
+#architecture-grid>details{margin:0;min-width:0;border:1px solid #3c5e79;border-radius:13px;background:#13283e;overflow:hidden}
+#architecture-grid>details>summary{min-height:125px;display:flex;align-items:center;gap:10px;padding:20px;list-style:none;font-size:18px;font-weight:700;cursor:pointer}
+#architecture-grid>details>summary::-webkit-details-marker{display:none}
+#architecture-grid>details>summary::after{content:'＋';color:#83e5bf;font-size:24px;margin-left:auto}
+#architecture-grid>details[open]{border-color:#83e5bf}
+#architecture-grid>details[open]>summary{min-height:0;border-bottom:1px solid #34506a}
+#architecture-grid>details[open]>summary::after{content:'−'}
+#architecture-grid .body{padding:22px}
+#architecture-grid .grid{grid-template-columns:1fr 1fr}
+#architecture-grid .chip{overflow-wrap:anywhere;max-width:100%}
+.architecture-caption{color:#b0c1d3;font-size:13px}
+@media(max-width:600px){
+#architecture-map{padding:15px}
+#architecture-grid{gap:34px}
+#architecture-grid .grid{grid-template-columns:1fr}
+}
+</style>
+
+<script id="inline-diagram-fix-script">
+(()=>{
+'use strict';
+
+document.querySelectorAll('.speaker,#guide,#view-talk').forEach(e=>e.remove());
+
+document.querySelectorAll('button,a').forEach(e=>{
+    if(/presenter|speaking|professor/i.test(
+        e.textContent+' '+(e.getAttribute('href')||'')
+    )) e.remove();
+});
+
+document.querySelectorAll('h2,h3').forEach(h=>{
+    if(/presentation sequence|presentation flow|three.minute demo|speaking guide/i.test(h.textContent)){
+        const next=h.nextElementSibling;
+        if(next && next.classList.contains('panel')) next.remove();
+        h.remove();
+    }
+});
+
+document.querySelectorAll('p').forEach(p=>{
+    if(/presenter notes/i.test(p.textContent))
+        p.textContent='Select a block to expand its technical details directly in the flowchart.';
+});
+
+const stages=[...document.querySelectorAll('details')]
+    .filter(d=>d.querySelector('summary')&&d.querySelector('.body'))
+    .slice(0,10);
+
+if(stages.length!==10){
+    console.error('Expected 10 workflow stages');
+    return;
+}
+
+const diagram=document.createElement('div');
+diagram.id='architecture-map';
+diagram.innerHTML=
+    '<svg id="architecture-svg" aria-hidden="true"></svg>'+
+    '<div id="architecture-grid" role="group" aria-label="Expandable project flowchart"></div>';
+
+stages[0].before(diagram);
+const grid=diagram.querySelector('#architecture-grid');
+const svg=diagram.querySelector('svg');
+stages.forEach(s=>{s.open=false;grid.append(s);});
+
+const heading=document.getElementById('architecture');
+if(heading) heading.textContent='Interactive project flowchart';
+
+const caption=document.createElement('p');
+caption.className='architecture-caption';
+caption.textContent=
+    'Arrows show processing order. Click a block to expand it in place. '+
+    'This is an architecture view, not a live execution trace.';
+diagram.after(caption);
+
+let queued=false;
+
+function layout(){
+    const cols=diagram.clientWidth>900?3:diagram.clientWidth>600?2:1;
+    grid.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+    let row=1,pending=[];
+
+    function flush(){
+        if(!pending.length)return;
+        pending.forEach((s,j)=>{
+            s.style.gridRow=String(row);
+            s.style.gridColumn=String(row%2?j+1:cols-j);
+        });
+        pending=[];
+        row++;
+    }
+
+    stages.forEach(s=>{
+        if(s.open){
+            flush();
+            s.style.gridRow=String(row++);
+            s.style.gridColumn='1 / -1';
+        }else{
+            pending.push(s);
+            if(pending.length===cols)flush();
+        }
+    });
+    flush();
+    requestAnimationFrame(draw);
+}
+
+function draw(){
+    const r=diagram.getBoundingClientRect();
+    svg.setAttribute('width',diagram.clientWidth);
+    svg.setAttribute('height',diagram.clientHeight);
+
+    let out=
+        '<defs><marker id="architecture-arrow" markerWidth="9" '+
+        'markerHeight="9" refX="7" refY="4.5" orient="auto">'+
+        '<path d="M0,0 L9,4.5 L0,9" fill="#83cbb2"/>'+
+        '</marker></defs>';
+
+    for(let i=0;i<stages.length-1;i++){
+        const a=stages[i].getBoundingClientRect();
+        const b=stages[i+1].getBoundingClientRect();
+        let path;
+
+        if(Math.abs(a.top-b.top)<5){
+            const right=b.left>a.left;
+            const x1=(right?a.right:a.left)-r.left;
+            const x2=(right?b.left:b.right)-r.left;
+            const y1=a.top+a.height/2-r.top;
+            const y2=b.top+b.height/2-r.top;
+            const mid=(x1+x2)/2;
+            path='M '+x1+' '+y1+' L '+mid+' '+y1+
+                 ' L '+mid+' '+y2+' L '+x2+' '+y2;
+        }else{
+            const x1=a.left+a.width/2-r.left;
+            const y1=a.bottom-r.top;
+            const x2=b.left+b.width/2-r.left;
+            const y2=b.top-r.top;
+            const mid=(y1+y2)/2;
+            path='M '+x1+' '+y1+' L '+x1+' '+mid+
+                 ' L '+x2+' '+mid+' L '+x2+' '+y2;
+        }
+
+        out+='<path d="'+path+'" fill="none" stroke="#83cbb2" '+
+             'stroke-width="2" marker-end="url(#architecture-arrow)"/>';
+    }
+    svg.innerHTML=out;
+}
+
+function schedule(){
+    if(!queued){
+        queued=true;
+        requestAnimationFrame(()=>{queued=false;layout();});
+    }
+}
+
+const observer=new ResizeObserver(schedule);
+observer.observe(diagram);
+stages.forEach(s=>{
+    s.addEventListener('toggle',schedule);
+    observer.observe(s);
+});
+window.addEventListener('resize',schedule);
+if(document.fonts)document.fonts.ready.then(schedule);
+layout();
+})();
+</script>
+<!-- INLINE-DIAGRAM-FIX-END --><!-- EL-MONOCHROME-START -->
+<link rel="stylesheet" href="assets/monochrome.css">
+<script src="assets/monochrome.js"></script>
+<!-- EL-MONOCHROME-END -->
+<!-- EL-ARCHITECTURE-PRINT-START -->
+<style>
+@media print {
+#el-architecture-print {display:none!important}
+#architecture-svg,#edges,#flow-edges {display:none!important}
+#architecture-grid,#nodes {display:block!important}
+#architecture-grid>details,#nodes>.stage {
+margin:0 0 16px!important;width:100%!important;
+}
+#architecture-grid>details:not(:last-child)::after,
+#nodes>.stage:not(:last-child)::after {
+content:"↓";display:block;text-align:center;
+font-size:22px;color:#444;padding:8px;
+}
+}
+</style>
+<script>
+(()=>{
+'use strict';
+if(document.getElementById('el-architecture-print'))return;
+
+const button=document.createElement('button');
+button.id='el-architecture-print';
+button.type='button';
+button.className='button';
+button.textContent='Print / Save PDF';
+button.style.margin='10px 0';
+
+const target=document.querySelector('.controls')
+    ||document.querySelector('main nav')
+    ||document.querySelector('main');
+if(!target)return;
+target.append(button);
+
+let saved=null;
+
+button.addEventListener('click',()=>{
+    saved={
+        x:scrollX,y:scrollY,
+        details:[...document.querySelectorAll('details')].map(d=>[d,d.open]),
+        stages:[...document.querySelectorAll('.stage')].map(
+            s=>[s,s.classList.contains('open')]
+        )
+    };
+    saved.details.forEach(([d])=>d.open=true);
+    saved.stages.forEach(([s])=>{
+        s.classList.add('open');
+        const body=s.querySelector('.stage-body');
+        const control=s.querySelector('.stage-button');
+        const sign=s.querySelector('.sign');
+        if(body)body.hidden=false;
+        if(control)control.setAttribute('aria-expanded','true');
+        if(sign)sign.textContent='−';
+    });
+    window.dispatchEvent(new Event('resize'));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()));
+});
+
+window.addEventListener('afterprint',()=>{
+    if(!saved)return;
+    saved.details.forEach(([d,open])=>d.open=open);
+    saved.stages.forEach(([s,open])=>{
+        s.classList.toggle('open',open);
+        const body=s.querySelector('.stage-body');
+        const control=s.querySelector('.stage-button');
+        const sign=s.querySelector('.sign');
+        if(body)body.hidden=!open;
+        if(control)control.setAttribute('aria-expanded',String(open));
+        if(sign)sign.textContent=open?'−':'＋';
+    });
+    window.dispatchEvent(new Event('resize'));
+    window.scrollTo(saved.x,saved.y);
+    saved=null;
+});
+})();
+</script>
+<!-- EL-ARCHITECTURE-PRINT-END --></html>

@@ -208,6 +208,9 @@ def load_jobs(path):
 
 
 def model_digest(model):
+    import gemini_backend
+    if gemini_backend.enabled():
+        return gemini_backend.identity(model)
     with urllib.request.urlopen(
         "http://127.0.0.1:11434/api/tags",
         timeout=15,
@@ -226,6 +229,55 @@ def model_digest(model):
     )
 
 
+# Screening recovery policy v1
+def _screen_validation_attempts(previous, folder):
+    import re
+    import time
+
+    transport = [
+        e for e in previous
+        if e.get("status") == "transport_error"
+    ]
+
+    if transport:
+        last = transport[-1]
+
+        if not re.search(
+            r"Gemini request failed \((?:502|503|504)\)",
+            last.get("error", ""),
+        ):
+            raise OSError(
+                "Screening paused: non-transient or unclassified "
+                "service error; inspect the saved error"
+            )
+
+        if len(transport) >= 3:
+            raise OSError(
+                "Screening service-failure limit reached (3); "
+                "manual recovery review required"
+            )
+
+        retry_at = last.get("retry_after")
+        if retry_at is None:
+            state_file = folder / "state.json"
+            retry_at = (
+                state_file.stat().st_mtime + 60
+                if state_file.exists() else 0
+            )
+
+        if time.time() < retry_at:
+            raise OSError(
+                "Screening cooldown active; retry after "
+                + str(int(retry_at - time.time()) + 1)
+                + " seconds"
+            )
+
+    return sum(
+        e.get("status") != "transport_error"
+        for e in previous
+    )
+
+
 def call(folder, state, job, model, remaining=None):
     prompt, schema, anchors = request_data(
         job["claim"], job["source"]
@@ -240,7 +292,7 @@ def call(folder, state, job, model, remaining=None):
         if event["key"] == key
     ]
 
-    for attempt in range(len(previous), 2):
+    for attempt in range(_screen_validation_attempts(previous, folder), 2):
         if remaining is not None and remaining[0] <= 0:
             return None
         feedback = [
@@ -299,9 +351,7 @@ def call(folder, state, job, model, remaining=None):
                 },
             )
 
-            with urllib.request.urlopen(
-                request, timeout=240
-            ) as response:
+            with __import__("gemini_backend").open_chat(payload, timeout=240) as response:
                 raw = json.load(response)
 
             filename = (
@@ -341,9 +391,11 @@ def call(folder, state, job, model, remaining=None):
                 raise
 
         except OSError as error:
+            import time
             event.update(
                 status="transport_error",
                 error=str(error),
+                retry_after=time.time() + 60,
             )
             raise
 

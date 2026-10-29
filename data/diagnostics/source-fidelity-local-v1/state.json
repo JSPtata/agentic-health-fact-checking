@@ -1,0 +1,248 @@
+{
+  "binding": {
+    "protocol": "source-fidelity-v1",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "sources_sha256": "4abd15fb7bcb90b338693eb41210207b3935c6ba5a4e2acdf6e67814c3fbbf0a",
+    "cases": [
+      [
+        "37836439",
+        "Does the abstract report a statistically significant change in body composition in either group?",
+        [
+          "yes",
+          "no",
+          "not_reported"
+        ],
+        "no",
+        "There were no changes (p ≥ 0.05) in body composition"
+      ],
+      [
+        "37836439",
+        "What percentage of energy from carbohydrates is reported for the Paleo diet?",
+        [
+          "0%",
+          "20%",
+          "35%",
+          "not_reported"
+        ],
+        "35%",
+        "35% energy from carbohydrates"
+      ],
+      [
+        "39854812",
+        "In the OVERALL meta-analysis at carbohydrate intake ≤100 g/d, was fat mass significantly reduced? Do not answer for subgroups.",
+        [
+          "yes",
+          "no",
+          "not_reported"
+        ],
+        "no",
+        "significantly reduced BW, BMI, and BFP, but not FM"
+      ],
+      [
+        "39854812",
+        "In that OVERALL meta-analysis, was body fat percentage significantly reduced?",
+        [
+          "yes",
+          "no",
+          "not_reported"
+        ],
+        "yes",
+        "significantly reduced BW, BMI, and BFP, but not FM"
+      ],
+      [
+        "15148063",
+        "At what follow-up time are the main weight-loss and fat-mass results reported?",
+        [
+          "4 weeks",
+          "12 weeks",
+          "24 weeks",
+          "not_reported"
+        ],
+        "24 weeks",
+        "At 24 weeks, weight loss was greater"
+      ],
+      [
+        "15148063",
+        "Were nutritional supplements provided only to the low-carbohydrate group, making their effects difficult to separate from diet effects?",
+        [
+          "yes",
+          "no",
+          "not_reported"
+        ],
+        "yes",
+        "nutritional supplements provided only to that group"
+      ]
+    ]
+  },
+  "results": {
+    "F1": {
+      "status": "completed",
+      "pmid": "37836439",
+      "question": "Does the abstract report a statistically significant change in body composition in either group?",
+      "gold_answer": "no",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-26T16:59:12.165222Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"no\",\n  \"passage_id\": \"P6\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 15596722166,
+        "load_duration": 9050845166,
+        "prompt_eval_count": 437,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 4635853000,
+        "eval_count": 20,
+        "eval_duration": 1853553000
+      },
+      "answer": "no",
+      "selected_passage": "There were no changes (p ≥ 0.05) in body composition and blood levels of other biochemical markers in either group.",
+      "answer_correct": true,
+      "reference_passage_selected": true,
+      "passed": true
+    },
+    "F2": {
+      "status": "completed",
+      "pmid": "37836439",
+      "question": "What percentage of energy from carbohydrates is reported for the Paleo diet?",
+      "gold_answer": "35%",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-26T16:59:18.536895Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"35%\",\n  \"passage_id\": \"P1\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 6228195083,
+        "load_duration": 24498250,
+        "prompt_eval_count": 440,
+        "prompt_eval_cached_count": 52,
+        "prompt_eval_duration": 4186542999,
+        "eval_count": 21,
+        "eval_duration": 1966009000
+      },
+      "answer": "35%",
+      "selected_passage": "The Paleo diet (PD) involves a restriction of carbohydrates and increased fat content (35% energy from carbohydrates, 35% energy from fats and 30% energy from protein).",
+      "answer_correct": true,
+      "reference_passage_selected": true,
+      "passed": true
+    },
+    "F3": {
+      "status": "completed",
+      "pmid": "39854812",
+      "question": "In the OVERALL meta-analysis at carbohydrate intake ≤100 g/d, was fat mass significantly reduced? Do not answer for subgroups.",
+      "gold_answer": "no",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-26T16:59:25.821454Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"no\",\n  \"passage_id\": \"P10\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 7228520666,
+        "load_duration": 8058666,
+        "prompt_eval_count": 575,
+        "prompt_eval_cached_count": 52,
+        "prompt_eval_duration": 5196341000,
+        "eval_count": 21,
+        "eval_duration": 1945688000
+      },
+      "answer": "no",
+      "selected_passage": "Overall meta-analysis results indicated that KD/LCD significantly reduced BW, BMI, and BFP, but not FM, in individuals with a carbohydrate intake of ≤100 g/d.",
+      "answer_correct": true,
+      "reference_passage_selected": true,
+      "passed": true
+    },
+    "F4": {
+      "status": "completed",
+      "pmid": "39854812",
+      "question": "In that OVERALL meta-analysis, was body fat percentage significantly reduced?",
+      "gold_answer": "yes",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-26T16:59:33.293992Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"yes\",\n  \"passage_id\": \"P10\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 7413051542,
+        "load_duration": 15002625,
+        "prompt_eval_count": 560,
+        "prompt_eval_cached_count": 53,
+        "prompt_eval_duration": 5378678000,
+        "eval_count": 21,
+        "eval_duration": 1975094000
+      },
+      "answer": "yes",
+      "selected_passage": "Overall meta-analysis results indicated that KD/LCD significantly reduced BW, BMI, and BFP, but not FM, in individuals with a carbohydrate intake of ≤100 g/d.",
+      "answer_correct": true,
+      "reference_passage_selected": true,
+      "passed": true
+    },
+    "F5": {
+      "status": "completed",
+      "pmid": "15148063",
+      "question": "At what follow-up time are the main weight-loss and fat-mass results reported?",
+      "gold_answer": "24 weeks",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-26T16:59:44.762206Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"24 weeks\",\n  \"passage_id\": \"P9\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 11408568959,
+        "load_duration": 8360250,
+        "prompt_eval_count": 877,
+        "prompt_eval_cached_count": 52,
+        "prompt_eval_duration": 9208810000,
+        "eval_count": 22,
+        "eval_duration": 2118417000
+      },
+      "answer": "24 weeks",
+      "selected_passage": "At 24 weeks, weight loss was greater in the low-carbohydrate diet group than in the low-fat diet group (mean change, -12.9% vs. -6.7%; P < 0.001).",
+      "answer_correct": true,
+      "reference_passage_selected": true,
+      "passed": true
+    },
+    "F6": {
+      "status": "completed",
+      "pmid": "15148063",
+      "question": "Were nutritional supplements provided only to the low-carbohydrate group, making their effects difficult to separate from diet effects?",
+      "gold_answer": "yes",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-26T16:59:55.896257Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"yes\",\n  \"passage_id\": \"P14\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 11037350666,
+        "load_duration": 30975208,
+        "prompt_eval_count": 875,
+        "prompt_eval_cached_count": 52,
+        "prompt_eval_duration": 8913103000,
+        "eval_count": 21,
+        "eval_duration": 2021608000
+      },
+      "answer": "yes",
+      "selected_passage": "LIMITATIONS: We could not definitively distinguish effects of the low-carbohydrate diet and those of the nutritional supplements provided only to that group.",
+      "answer_correct": true,
+      "reference_passage_selected": true,
+      "passed": true
+    }
+  }
+}

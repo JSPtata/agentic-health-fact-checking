@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q2\"]\n  },\n  \"outcome\": {\n    \"match\": \"match\",\n    \"quote_ids\": [\"Q5\"]\n  },\n  \"context\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q5\"]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which is not explicitly defined as a 'Low-Carbohydrate Diet' in the abstract. The abstract focuses on LCDs generally, and the claim's specific food list is not fully addressed.\",\n  \"gaps\": [\"The abstract does not define the specific food composition of the LCD studied.\", \"The claim specifies a diet excluding alcohol and milk, which is not addressed in the abstract.\"]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 730,
+  "eval_count": 203,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

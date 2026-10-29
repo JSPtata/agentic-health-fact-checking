@@ -1,0 +1,28 @@
+{
+  "decision": "revise",
+  "extraction_faithful": false,
+  "claim_requirements_complete": false,
+  "summary": "The draft fails to address the specific claim provided, which describes a restrictive diet (meat, fish, eggs, vegetables, fruit) rather than general carbohydrate restriction. The rationale relies on a citation (PMID:16916310) that discusses carbohydrate restriction in general, failing to support the specific dietary intervention or the claim of 'very, very quick' fat loss. The draft lacks critical appraisal of the source transcript's anecdotal nature.",
+  "criterion_reviews": [
+    {
+      "criterion_id": "C1",
+      "rationale": "The criterion conflates the specific dietary intervention described in the claim with general carbohydrate restriction. The evidence provided (PMID:16916310) is a review/commentary and does not validate the specific 'meat, fish, eggs, vegetables, and fruit' protocol or the magnitude of effect ('very, very quickly') claimed."
+    }
+  ],
+  "resolved_objections": [
+    {
+      "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits.",
+      "resolution": "The review has now performed this check, identifying that the draft's evidence is insufficient and misaligned with the specific claim."
+    }
+  ],
+  "unresolved_objections": [
+    {
+      "severity": "critical",
+      "problem": "The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings."
+    },
+    {
+      "severity": "major",
+      "problem": "The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim."
+    }
+  ]
+}

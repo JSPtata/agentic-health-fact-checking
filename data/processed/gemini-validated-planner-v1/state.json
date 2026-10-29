@@ -1,0 +1,241 @@
+{
+  "calls": {
+    "extraction/0": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.\",\n      \"exposure\": \"switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee\",\n      \"outcome\": \"they lose a lot of fat very, very quickly\",\n      \"context\": \"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 609,
+            "eval_count": 187,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "claims": [
+          {
+            "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+            "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+            "outcome": "they lose a lot of fat very, very quickly",
+            "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together"
+          }
+        ]
+      },
+      "identity": "f9462795320e0cc512715b5656c253135d61cd68503faf6acc2b449992d7fedf"
+    },
+    "review/nutrition-01-c001": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"decision\": \"revise\",\n  \"extraction_faithful\": false,\n  \"claim_requirements_complete\": false,\n  \"summary\": \"The draft fails to address the specific claim provided, which describes a restrictive diet (meat, fish, eggs, vegetables, fruit) rather than general carbohydrate restriction. The rationale relies on a citation (PMID:16916310) that discusses carbohydrate restriction in general, failing to support the specific dietary intervention or the claim of 'very, very quick' fat loss. The draft lacks critical appraisal of the source transcript's anecdotal nature.\",\n  \"criterion_reviews\": [\n    {\n      \"criterion_id\": \"C1\",\n      \"rationale\": \"The criterion conflates the specific dietary intervention described in the claim with general carbohydrate restriction. The evidence provided (PMID:16916310) is a review/commentary and does not validate the specific 'meat, fish, eggs, vegetables, and fruit' protocol or the magnitude of effect ('very, very quickly') claimed.\"\n    }\n  ],\n  \"resolved_objections\": [\n    {\n      \"problem\": \"Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits.\",\n      \"resolution\": \"The review has now performed this check, identifying that the draft's evidence is insufficient and misaligned with the specific claim.\"\n    }\n  ],\n  \"unresolved_objections\": [\n    {\n      \"severity\": \"critical\",\n      \"problem\": \"The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"problem\": \"The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim.\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1473,
+            "eval_count": 417,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "decision": "revise",
+        "extraction_faithful": false,
+        "claim_requirements_complete": false,
+        "summary": "The draft fails to address the specific claim provided, which describes a restrictive diet (meat, fish, eggs, vegetables, fruit) rather than general carbohydrate restriction. The rationale relies on a citation (PMID:16916310) that discusses carbohydrate restriction in general, failing to support the specific dietary intervention or the claim of 'very, very quick' fat loss. The draft lacks critical appraisal of the source transcript's anecdotal nature.",
+        "criterion_reviews": [
+          {
+            "criterion_id": "C1",
+            "rationale": "The criterion conflates the specific dietary intervention described in the claim with general carbohydrate restriction. The evidence provided (PMID:16916310) is a review/commentary and does not validate the specific 'meat, fish, eggs, vegetables, and fruit' protocol or the magnitude of effect ('very, very quickly') claimed."
+          }
+        ],
+        "resolved_objections": [
+          {
+            "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits.",
+            "resolution": "The review has now performed this check, identifying that the draft's evidence is insufficient and misaligned with the specific claim."
+          }
+        ],
+        "unresolved_objections": [
+          {
+            "severity": "critical",
+            "problem": "The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings."
+          },
+          {
+            "severity": "major",
+            "problem": "The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim."
+          }
+        ]
+      },
+      "identity": "e3b73d3cc254c40e88ef29d78aba248bda176e39177b3477053621dbfa7c97c7"
+    }
+  },
+  "files": {
+    "claims-draft.json": "0a8ca0e6694eedaaab49dcfb3285eec10c68fd9d9ebc306e1079ac9dc2a885a2",
+    "transcript.json": "00b4c2276cc769aaedd51e6cadb60fe21c05a89b5700007d1145af9218f64f36",
+    "claims/79443ea88e6b7475/assessment-reviewed.json": "f41b83df5cc6591481062c1a22e6e08f140c1da371bcb1c495fb0be9de112d23",
+    "claims/79443ea88e6b7475/worklist.json": "97a5ff501e55a7a8bd1c8ed1d2e1a7860e59235b864c497cf6594ad8070d4e92",
+    "claims/79443ea88e6b7475/screening-snapshot.json": "51442337adc64825162b124a61364cd2b8cfb35e668f078241d68d37a6f2eae6",
+    "claims/79443ea88e6b7475/retrieval-summary.json": "a8007c62f3b27deb575786a874dca6c3deaffcb6ae6184ab6b7113d92bd067b3",
+    "claims/79443ea88e6b7475/adjudication/run-binding.json": "1aa9f8396d0c31a52b861cfebebb5438b1acd63f85cf4ac1b763784a294465cc",
+    "claims/79443ea88e6b7475/verification/provenance.json": "7abfcb2b31b59c037dc82bfa3a7b9658796164340f20efdcd1270392a3533ab6",
+    "claims/79443ea88e6b7475/verification/assessment-draft.json": "c1e50ad1e1754d5f2a7f5f32c3167bf1aef9c934bf51ad6f70361d476c971d85",
+    "claims/79443ea88e6b7475/retrieval/evidence-input.json": "4e29e8c349fcca3e495c3ace97ee3850afa2fa93690f4680190d8140a15c5363",
+    "claims/79443ea88e6b7475/retrieval/planner-1.json": "de7c66db8cf962957311d751c480f1b205e9375cb29723a1a31017fc14b76adb",
+    "claims/79443ea88e6b7475/screening/responses/0002.json": "7188ffe81519f8c983e9325c4fcfcc0397e96086932c35a61e54355cda3fcdd7",
+    "claims/79443ea88e6b7475/screening/responses/0001.json": "d3992cf30e1493b447f7867d8ccc703fc0fcf96759f841d4246e608e44ef2538",
+    "claims/79443ea88e6b7475/retrieval/pubmed-cache/8e43f2f9765ff9a180b83919a85c1b9e342f0ae530ff57c1a9cc033072873dee.xml": "5c7b0e4a7078fea1b0f74ab03bce577e9d4b8eb3e7094c9222736c4aa60d5c73",
+    "claims/79443ea88e6b7475/retrieval/pubmed-cache/73d3b6b2fc482cf5358bca30cb29e1af544fa1e70a876045b8845e45925aec7a.json": "547c0388fbbbc476ba09a1119166264a8937a6e67a0f099b1bb8e8cdf639d07b",
+    "claims/79443ea88e6b7475/verification/responses/1.json": "38f28c0ca163a7c96f668468b5fb1c01337a488325daf4c581bf3178799256e4",
+    "claims/79443ea88e6b7475/adjudication/claims/79443ea88e6b7475.json": "82505ea40409c5b7cae8c9d7c5ecb75bcac5197d2e9ee0438e0eb8ab3311adb5",
+    "claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cached-candidates.json": "fe3f45f988abbf9060051caa097d479488aa97fa611ca43eb662fa081ac2b110",
+    "claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/bi-encoder/passage-ranking.json": "6d5de924bffa06edd54e320566bf22888ad26aae25773b72ec796ef64e4b19da",
+    "claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cross-encoder/cross-encoder-ranking.json": "a53f41dad654bd5e15aa46dd9a846feb06ba38f4ecabc77194ec75a218021d5a"
+  },
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "completed_from_reviewed_assessment",
+      "verdict": "insufficient_evidence",
+      "adjudication": {
+        "status": "adjudicated_from_reviewed_assessments",
+        "verdict": "insufficient_evidence",
+        "reason": "The reviewed evidence does not establish support or refutation under this policy.",
+        "next_action": "stop_with_evidence_limits",
+        "summary": "This assisted appraisal of one supplied abstract does not establish or refute the exact restrictive-diet claim. The abstract makes general claims about carbohydrate restriction and weight loss, without adequate reported results for the exact dietary package, body-fat outcome, large amount, rapid timing and stated population. The transcript is the assertion being assessed, not scientific evidence. Missing adequate evidence in this selected abstract is not proof of falsity or absence of research elsewhere. Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+        "criteria": [
+          {
+            "criterion_id": "C1",
+            "wording": "Switching to only meat, fish, eggs, vegetables and fruit, with water and coffee and without alcohol or milk, causes body-fat loss.",
+            "role": "core",
+            "conclusion": "insufficient_evidence",
+            "applicability": "indirect",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract makes general claims about carbohydrate restriction and weight loss. It does not report evaluation of this exact food-and-beverage package with a body-fat endpoint. Weight loss cannot be substituted for fat loss. The quotation is indirect background, not proof of this intervention.",
+            "citations": [
+              {
+                "source_id": "PMID:16916310",
+                "quote": "Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+              }
+            ]
+          },
+          {
+            "criterion_id": "C2",
+            "wording": "The amount of body-fat loss is large, as expressed by \"a lot\".",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract provides no quantitative body-fat result establishing this magnitude. The claim supplies no numerical threshold for \"a lot\"; no threshold is invented.",
+            "citations": []
+          },
+          {
+            "criterion_id": "C3",
+            "wording": "Body-fat loss occurs \"very, very quickly\".",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract does not report a body-fat change over a defined interval adequate to assess the claimed speed. The claim specifies no numerical time window; none is invented.",
+            "citations": []
+          },
+          {
+            "criterion_id": "C4",
+            "wording": "The effect applies to people previously eating a lot of processed foods and excess carbohydrates and fats together.",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The supplied abstract does not report an evaluation of the exact diet package and body-fat outcome in a cohort defined by this previous eating pattern. Broad discussion of diet history is not direct evidence for that population-specific effect.",
+            "citations": []
+          }
+        ],
+        "evidence_gaps": [
+          "Exact dietary package and exclusions not directly evaluated in the supplied abstract.",
+          "Body-weight claims do not establish measured body-fat loss.",
+          "Magnitude, timing and prior-diet population are not established for this intervention.",
+          "Magnitude and timing have no numerical thresholds in the claim.",
+          "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+        ],
+        "review": {
+          "decision": "accept",
+          "reviewer": "Assistant-assisted claim-and-source audit; not independent expert review",
+          "method": "assisted",
+          "claim_requirements_complete": true,
+          "assessment_sha256": "d2b15b227f1077551fda6435d9f3c46ed6fa847c2dd991b9c615362b7fe1cb1d",
+          "unresolved_objections": []
+        },
+        "source_hashes": {
+          "PMID:16916310": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+        },
+        "decision_scope": "Rule-based synthesis of supplied reviewed assessments; citation presence does not prove entailment or scientific correctness.",
+        "claim_id": "nutrition-01-c001",
+        "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+        "input_sha256": "f41b83df5cc6591481062c1a22e6e08f140c1da371bcb1c495fb0be9de112d23",
+        "input_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/assessment-reviewed.json"
+      },
+      "assessment_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/assessment-reviewed.json",
+      "review_method": "assisted",
+      "expert_validated": false
+    }
+  ],
+  "binding": {
+    "profile": "local-video-workflow-v1",
+    "source_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+    "source_sha256": "af42bf7b6387139342a619bcd43f1fbfaf4fbb219100e744e1f80297eb3acda2",
+    "input_kind": "transcript",
+    "model": "gemini-3.1-flash-lite",
+    "backend": "gemini",
+    "asr_model": "base",
+    "screen_top_k": 2,
+    "verify_sources": 1,
+    "max_seconds": 300,
+    "code": {
+      "extract_claims.py": "7f25bfd0eeca82de4e49f387d5b99c90cfca1db62da2b692811c00deb252a421",
+      "retrieval_controller.py": "e63749d03446af894bad5f720694bcfa4304a2f8dcac515ff774f819e6e26d64",
+      "rank_cached_passages.py": "1f4f8a42c62736ac45cf77e2d269a2ad2e2ba3f9a07f8f7604b9ba0a533f2eb0",
+      "screen_relevance_batch.py": "ab6eb5dfbea8f875b850a8e695f98175c86cf0aeeadeb3ce5baeb986d7cb2e53",
+      "prepare_assessment_draft.py": "684e9a382d48a4cab23761314c27ae990dc227ecd4335672708f9e0b9e34bfa1",
+      "apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "claim_workflow.py": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+      "run_video.py": "a4b943ea7a55147bc7287523bcffec3013bd633b76d7bce1776609bbb2b7ad0c",
+      "gemini_backend.py": "62920862cafb41e157865333a9e28eec3ec8c2cd32452e0078163ec925423845",
+      "verification_schemas.py": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+      "verification_tools.py": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+      "verify_claim_agent.py": "bb228ae05e7cd7e232d1bc07496a325cd50abc1fb4eb50d4bf254b5b50c84efb",
+      "local_quote_backend.py": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+      "diagnose_retrieval.py": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+      "assess_source_roles.py": "dfc47f0a9bf803297c74f2d072139824e85fbc343a41bd0f439b33b81d772279",
+      "rerank_cross_encoder.py": "beab1881c94411d97472006dd7ec0ac0da36dc2befeffc3bfee1e4b623f114e1",
+      "adjudicate_claim.py": "8bf845d20f12b5792eb7b737865dbd385ca0c9a3e5265e5e3678c14362858c79"
+    },
+    "versions": {
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2"
+    }
+  },
+  "model_digest": "gemini:remote-unpinned:gemini-3.1-flash-lite",
+  "ranking_attempts": {
+    "nutrition-01-c001": 2
+  }
+}

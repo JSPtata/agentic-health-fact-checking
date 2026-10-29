@@ -1,0 +1,118 @@
+
+--- Explicit website Run/Resume ---
+[18:24:39] START: Check dependencies, inputs and saved state
+[18:24:39] RETURNED: Check dependencies, inputs and saved state | 0.6s
+[18:24:39] START: Prepare transcript | reading supplied transcript
+[18:24:39] READY: transcript | /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/transcript.json | 0.0s
+[18:24:39] START: Extract provisional claims
+[18:25:17] READY: 1 provisional claims | 37.9s
+[18:25:17] START: Process claim | nutrition-01-c001
+[18:25:17] START: Plan queries and retrieve PubMed articles | nutrition-01-c001
+[18:25:44] RETURNED: Plan queries and retrieve PubMed articles | nutrition-01-c001 | status=awaiting_relevance_screening | verdict=None | 26.9s
+[18:25:44] START: Rank passages and rerank with cross-encoder | nutrition-01-c001
+
+PASSAGE RANKING: nutrition-01-c001
+W1027 18:26:08.972000 12393 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 31407.96it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (409 > 350). Running this sequence through the model will result in indexing errors
+CLAIM: nutrition-01-c001
+ARTICLES: 49
+PASSAGES: 82
+
+PASSAGE RANKING (provisional relevance only)
+31139631 | 0.93 | Impact of Whole, Fresh Fruit Consumption on Energy Intake and Adiposity: A Systematic Review.
+23736950 | 0.9239 | Increased consumption of fruit and vegetables for the primary prevention of cardiovascular diseases.
+11700269 | 0.9214 | A prospective study of diet and stomach cancer mortality in United States men and women.
+24667750 | 0.9199 | Weight loss effects from vegetable intake: a 12-month randomised controlled trial.
+30982113 | 0.9191 | Adherence to American Cancer Society and American Institute of Cancer Research dietary guidelines in overweight African American breast cancer survivors.
+32253544 | 0.9178 | Associations between changes in fruit and vegetable consumption and weight change in Japanese adults.
+19107428 | 0.9166 | Lifestyle, genes, and cancer.
+36627985 | 0.9165 | Recipes for Health: A Community-Based Nutrition and Culinary Intervention.
+34755477 | 0.9157 | Red meat consumption and risk of frailty in older women.
+31159899 | 0.9149 | Meat avoidance: motives, alternative proteins and diet quality in a sample of Swiss consumers.
+REPORT: /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/bi-encoder/passage-ranking.json
+
+CROSS-ENCODER: nutrition-01-c001
+Loading biomedical cross-encoder: ncbi/MedCPT-Cross-Encoder
+W1027 18:26:42.118000 12447 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 24115.54it/s]
+Scored 1/49 articles
+Scored 10/49 articles
+Scored 20/49 articles
+Scored 30/49 articles
+Scored 40/49 articles
+Scored 49/49 articles
+CLAIM: nutrition-01-c001
+ARTICLES: 49
+
+CROSS-ENCODER RANKING (relevance scores, not claim verdicts)
+1 | 11930391 | CE: 6.4418 | previous rank: 11 | A review of current weight management: research and recommendations.
+2 | 31139631 | CE: 4.9692 | previous rank: 1 | Impact of Whole, Fresh Fruit Consumption on Energy Intake and Adiposity: A Systematic Review.
+3 | 24667750 | CE: 4.7681 | previous rank: 4 | Weight loss effects from vegetable intake: a 12-month randomised controlled trial.
+4 | 23736950 | CE: 4.274 | previous rank: 2 | Increased consumption of fruit and vegetables for the primary prevention of cardiovascular diseases.
+5 | 31256714 | CE: 3.5707 | previous rank: 16 | Fruit and Vegetable Consumption in Overweight or Obese Individuals: A Meta-Analysis.
+6 | 34755477 | CE: 3.4097 | previous rank: 9 | Red meat consumption and risk of frailty in older women.
+7 | 30400139 | CE: 3.2412 | previous rank: 15 | The Relationship between Vegetable Intake and Weight Outcomes: A Systematic Review of Cohort Studies.
+8 | 22027054 | CE: 3.1857 | previous rank: 12 | Effects of cognitive-behavioral treatment for weight loss in family members.
+9 | 29686382 | CE: 3.0628 | previous rank: 32 | Habit-based interventions for weight loss maintenance in adults with overweight and obesity: a randomized controlled trial.
+10 | 33461965 | CE: 2.9252 | previous rank: 22 | Effect of green-Mediterranean diet on intrahepatic fat: the DIRECT PLUS randomised controlled trial.
+REPORT: /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cross-encoder/cross-encoder-ranking.json
+nutrition-01-c001 | passage_and_cross_encoder_ranked
+SUMMARY: /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/ranking/ranking-summary.json
+INPUT CHECKS: source hashes, claim identity and passage token limits passed
+[18:27:05] RETURNED: Rank passages and rerank with cross-encoder | nutrition-01-c001 | 81.4s
+[18:27:05] START: Screen sources and prepare verification draft | nutrition-01-c001
+nutrition-01-c001 S7511c6261360dff3 attempt 1/2
+nutrition-01-c001 S7511c6261360dff3 attempt 2/2
+nutrition-01-c001 S24b24152f60595e6 attempt 1/2
+nutrition-01-c001 Sc1bf0151014957d5 attempt 1/2
+[18:29:39] STOPPED: Screen sources and prepare verification draft | nutrition-01-c001 | ValueError: No complete abstract fits the bounded local request; no source truncated
+[18:29:39] STOPPED: Process claim | nutrition-01-c001 | ValueError: No complete abstract fits the bounded local request; no source truncated
+[18:29:39] START: Write final report (may contain paused claims)
+STATUS: paused | NEW MODEL ATTEMPTS: 6
+REPORT: /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/final-report.md
+[18:29:39] RETURNED: Write final report (may contain paused claims) | 0.0s
+
+--- Explicit website Run/Resume ---
+[18:32:22] START: Check dependencies, inputs and saved state
+[18:32:22] RETURNED: Check dependencies, inputs and saved state | 0.6s
+[18:32:22] START: Prepare transcript | loading saved transcript
+[18:32:22] READY: transcript | /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/transcript.json | 0.0s
+[18:32:22] START: Extract provisional claims
+[18:32:22] READY: 1 provisional claims | 0.0s
+[18:32:22] START: Process claim | nutrition-01-c001
+[18:32:22] START: Plan queries and retrieve PubMed articles | nutrition-01-c001
+[18:32:22] RETURNED: Plan queries and retrieve PubMed articles | nutrition-01-c001 | status=awaiting_relevance_screening | verdict=None | 0.0s
+[18:32:22] START: Rank passages and rerank with cross-encoder | nutrition-01-c001
+INPUT CHECKS: source hashes, claim identity and passage token limits passed
+[18:32:22] RETURNED: Rank passages and rerank with cross-encoder | nutrition-01-c001 | 0.0s
+[18:32:22] START: Screen sources and prepare verification draft | nutrition-01-c001
+[18:32:23] STOPPED: Screen sources and prepare verification draft | nutrition-01-c001 | ValueError: No complete abstract fits the bounded local request; no source truncated
+[18:32:23] STOPPED: Process claim | nutrition-01-c001 | ValueError: No complete abstract fits the bounded local request; no source truncated
+[18:32:23] START: Write final report (may contain paused claims)
+STATUS: paused | NEW MODEL ATTEMPTS: 0
+REPORT: /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/final-report.md
+[18:32:23] RETURNED: Write final report (may contain paused claims) | 0.0s
+
+--- Explicit website Run/Resume ---
+[18:32:27] START: Check dependencies, inputs and saved state
+[18:32:28] RETURNED: Check dependencies, inputs and saved state | 0.6s
+[18:32:28] START: Prepare transcript | loading saved transcript
+[18:32:28] READY: transcript | /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/transcript.json | 0.0s
+[18:32:28] START: Extract provisional claims
+[18:32:28] READY: 1 provisional claims | 0.0s
+[18:32:28] START: Process claim | nutrition-01-c001
+[18:32:28] START: Plan queries and retrieve PubMed articles | nutrition-01-c001
+[18:32:28] RETURNED: Plan queries and retrieve PubMed articles | nutrition-01-c001 | status=awaiting_relevance_screening | verdict=None | 0.0s
+[18:32:28] START: Rank passages and rerank with cross-encoder | nutrition-01-c001
+INPUT CHECKS: source hashes, claim identity and passage token limits passed
+[18:32:28] RETURNED: Rank passages and rerank with cross-encoder | nutrition-01-c001 | 0.0s
+[18:32:28] START: Screen sources and prepare verification draft | nutrition-01-c001
+[18:32:28] STOPPED: Screen sources and prepare verification draft | nutrition-01-c001 | ValueError: No complete abstract fits the bounded local request; no source truncated
+[18:32:28] STOPPED: Process claim | nutrition-01-c001 | ValueError: No complete abstract fits the bounded local request; no source truncated
+[18:32:28] START: Write final report (may contain paused claims)
+STATUS: paused | NEW MODEL ATTEMPTS: 0
+REPORT: /Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/final-report.md
+[18:32:28] RETURNED: Write final report (may contain paused claims) | 0.0s

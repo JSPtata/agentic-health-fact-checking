@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"mismatch\",\n    \"quote_ids\": [\n      \"Q3\",\n      \"Q4\"\n    ]\n  },\n  \"outcome\": {\n    \"match\": \"mismatch\",\n    \"quote_ids\": [\n      \"Q6\",\n      \"Q8\"\n    ]\n  },\n  \"context\": {\n    \"match\": \"mismatch\",\n    \"quote_ids\": [\n      \"Q2\",\n      \"Q3\",\n      \"Q4\"\n    ]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) for rapid fat loss. The abstract describes a study on carbohydrate-to-fat ratios during weight loss maintenance, not the specific food groups mentioned in the claim, and measures energy expenditure rather than fat loss.\",\n  \"gaps\": [\n    \"The study does not evaluate the specific diet composition (meat, fish, eggs, vegetables, fruit) described in the claim.\",\n    \"The study measures energy expenditure, not fat loss.\",\n    \"The study focuses on weight loss maintenance, whereas the claim implies active weight loss.\"\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 1053,
+  "eval_count": 279,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

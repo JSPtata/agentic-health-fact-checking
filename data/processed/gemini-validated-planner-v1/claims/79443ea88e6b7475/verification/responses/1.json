@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"facts\": {\n    \"D1\": {\n      \"design\": \"Review and commentary on dietary research\",\n      \"population\": \"General population, specifically those with obesity, metabolic syndrome, and type 2 diabetes\",\n      \"intervention_comparator\": \"Low-carbohydrate diet versus low-fat diet (status quo)\",\n      \"outcomes\": \"Weight loss, markers for metabolic syndrome, and type 2 diabetes\",\n      \"results\": \"Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes\",\n      \"limitations\": \"Historical resistance to research into low-carbohydrate diets due to economic interests and strong belief in the low-fat status quo\",\n      \"quote_ids\": [\"D1-Q5\", \"D1-Q8\", \"D1-Q9\"]\n    }\n  },\n  \"criteria\": [\n    {\n      \"wording\": \"Carbohydrate restriction leads to weight loss\",\n      \"role\": \"core\",\n      \"conclusion\": \"supported\",\n      \"applicability\": \"direct\",\n      \"evidence_strength\": \"sufficient\",\n      \"rationale\": \"The source cites recent studies demonstrating that carbohydrate restriction leads to weight loss and improvements in metabolic markers.\",\n      \"quote_ids\": [\"D1-Q8\"]\n    }\n  ],\n  \"summary\": \"The provided text argues that carbohydrate restriction is effective for weight loss and improving metabolic health, contrasting this with the traditional low-fat dietary approach.\",\n  \"evidence_gaps\": [\"Lack of specific study protocols or participant demographics\", \"No quantitative data on the rate of weight loss\", \"Absence of long-term follow-up data\"]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 543,
+  "eval_count": 371,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

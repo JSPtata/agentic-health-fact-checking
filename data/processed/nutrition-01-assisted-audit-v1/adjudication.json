@@ -1,0 +1,73 @@
+{
+  "status": "adjudicated_from_reviewed_assessments",
+  "verdict": "insufficient_evidence",
+  "reason": "The reviewed evidence does not establish support or refutation under this policy.",
+  "next_action": "stop_with_evidence_limits",
+  "summary": "This assisted appraisal of one supplied abstract does not establish or refute the exact restrictive-diet claim. The abstract makes general claims about carbohydrate restriction and weight loss, without adequate reported results for the exact dietary package, body-fat outcome, large amount, rapid timing and stated population. The transcript is the assertion being assessed, not scientific evidence. Missing adequate evidence in this selected abstract is not proof of falsity or absence of research elsewhere. Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+  "criteria": [
+    {
+      "criterion_id": "C1",
+      "wording": "Switching to only meat, fish, eggs, vegetables and fruit, with water and coffee and without alcohol or milk, causes body-fat loss.",
+      "role": "core",
+      "conclusion": "insufficient_evidence",
+      "applicability": "indirect",
+      "evidence_strength": "limited",
+      "rationale": "The supplied abstract makes general claims about carbohydrate restriction and weight loss. It does not report evaluation of this exact food-and-beverage package with a body-fat endpoint. Weight loss cannot be substituted for fat loss. The quotation is indirect background, not proof of this intervention.",
+      "citations": [
+        {
+          "source_id": "PMID:16916310",
+          "quote": "Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        }
+      ]
+    },
+    {
+      "criterion_id": "C2",
+      "wording": "The amount of body-fat loss is large, as expressed by \"a lot\".",
+      "role": "qualifier",
+      "conclusion": "insufficient_evidence",
+      "applicability": "unclear",
+      "evidence_strength": "limited",
+      "rationale": "The supplied abstract provides no quantitative body-fat result establishing this magnitude. The claim supplies no numerical threshold for \"a lot\"; no threshold is invented.",
+      "citations": []
+    },
+    {
+      "criterion_id": "C3",
+      "wording": "Body-fat loss occurs \"very, very quickly\".",
+      "role": "qualifier",
+      "conclusion": "insufficient_evidence",
+      "applicability": "unclear",
+      "evidence_strength": "limited",
+      "rationale": "The supplied abstract does not report a body-fat change over a defined interval adequate to assess the claimed speed. The claim specifies no numerical time window; none is invented.",
+      "citations": []
+    },
+    {
+      "criterion_id": "C4",
+      "wording": "The effect applies to people previously eating a lot of processed foods and excess carbohydrates and fats together.",
+      "role": "qualifier",
+      "conclusion": "insufficient_evidence",
+      "applicability": "unclear",
+      "evidence_strength": "limited",
+      "rationale": "The supplied abstract does not report an evaluation of the exact diet package and body-fat outcome in a cohort defined by this previous eating pattern. Broad discussion of diet history is not direct evidence for that population-specific effect.",
+      "citations": []
+    }
+  ],
+  "evidence_gaps": [
+    "Exact dietary package and exclusions not directly evaluated in the supplied abstract.",
+    "Body-weight claims do not establish measured body-fat loss.",
+    "Magnitude, timing and prior-diet population are not established for this intervention.",
+    "Magnitude and timing have no numerical thresholds in the claim.",
+    "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+  ],
+  "review": {
+    "decision": "accept",
+    "reviewer": "Assistant-assisted claim-and-source audit; not independent expert review",
+    "method": "assisted",
+    "claim_requirements_complete": true,
+    "assessment_sha256": "d2b15b227f1077551fda6435d9f3c46ed6fa847c2dd991b9c615362b7fe1cb1d",
+    "unresolved_objections": []
+  },
+  "source_hashes": {
+    "PMID:16916310": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+  },
+  "decision_scope": "Rule-based synthesis of supplied reviewed assessments; citation presence does not prove entailment or scientific correctness."
+}

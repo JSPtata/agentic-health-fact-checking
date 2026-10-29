@@ -1,0 +1,71 @@
+{
+  "events": [
+    {
+      "key": "95a89e9f666c6bfda71ba41b09b6c45b7810c7ade36e72ab4d0a32dc16a0ebf1",
+      "status": "structure_checked",
+      "prompt_sha256": "9675914f946a7774eee988f4668c92bc5717bd879aecdd3b8d3d3f1b96a5e60d",
+      "response_file": "responses/0001.json"
+    },
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "structure_checked",
+      "prompt_sha256": "07813a35b133a98dc4d62323f5f139ec2a31c6cc6205ab643499cac4243b9abb",
+      "response_file": "responses/0002.json"
+    }
+  ],
+  "outputs": {
+    "95a89e9f666c6bfda71ba41b09b6c45b7810c7ade36e72ab4d0a32dc16a0ebf1": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "partial",
+        "quote_ids": [
+          "Q5",
+          "Q6"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q4"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which does not match the low-fat or low-carbohydrate diets studied in the abstract. The abstract reports modest weight loss after switching diets, contradicting the claim of rapid fat loss.",
+      "gaps": [
+        "The abstract does not study the specific diet described in the claim.",
+        "The abstract reports a plateau effect that contradicts the claim's assertion of rapid, sustained fat loss."
+      ]
+    },
+    "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "outcome": {
+        "match": "match",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim specifies a diet of meat, fish, eggs, vegetables, and fruit, whereas the abstract only discusses carbohydrate restriction generally. The claim mentions rapid fat loss, while the abstract refers to weight loss and metabolic markers.",
+      "gaps": [
+        "Specific dietary composition of meat, fish, eggs, vegetables, and fruit",
+        "Rate of fat loss described as very, very quickly"
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "checkpoint-screening-review-v1",
+  "recorded_events": [
+    {
+      "key": "95a89e9f666c6bfda71ba41b09b6c45b7810c7ade36e72ab4d0a32dc16a0ebf1",
+      "status": "structure_checked",
+      "prompt_sha256": "9675914f946a7774eee988f4668c92bc5717bd879aecdd3b8d3d3f1b96a5e60d",
+      "response_file": "responses/0001.json"
+    },
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "structure_checked",
+      "prompt_sha256": "07813a35b133a98dc4d62323f5f139ec2a31c6cc6205ab643499cac4243b9abb",
+      "response_file": "responses/0002.json"
+    }
+  ],
+  "claims": [
+    {
+      "claim": {
+        "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+        "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+        "outcome": "they lose a lot of fat very, very quickly",
+        "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+        "claim_id": "nutrition-01-c001"
+      },
+      "sources": [
+        {
+          "source_id": "S7d6c69438edd8a9f",
+          "source": {
+            "text": "Weight change trajectory from diet and lifestyle interventions typically involves rapid weight loss followed by a weight plateau after approximately 6 months. Changing from one weight-loss diet to another at the time of the plateau could instigate renewed weight loss. Therefore, our secondary analysis aimed to assess trajectory of weight loss in a 12-month, randomized, cross-over study. Forty-two adults were randomized to eat a healthy low-fat or healthy low-carbohydrate diet for 6 months then switched to the opposite diet for an additional 6 months. Regardless of diet assignment, participants experienced rapid initial weight loss, which slowed between 3 to 6 months. After switching diets at 6 months, weight modestly decreased until 9 months, but at a rate slower than the initial 3 months and slower than the rate from 3 to 6 months. This suggests that the weight loss plateau typically seen at 6 months is physiological and cannot be overcome by simply switching to a different weight-loss diet.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "38684815",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38684815/",
+              "title": "Switching diets after 6-months does not result in renewed weight loss: a secondary analysis of a 12-month crossover randomized trial.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Randomized Controlled Trial",
+                "Research Support, Non-U.S. Gov't",
+                "Research Support, N.I.H., Extramural"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2024 Apr 29"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T07:20:28.793522+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "19eddd056e43e94b36795998d23688cd2d47e126f732200a53c1122bb3ae87c0",
+              "ranking_positions": {
+                "bi_encoder": 29,
+                "cross_encoder": 1
+              },
+              "id": "S7d6c69438edd8a9f",
+              "text_sha256": "19eddd056e43e94b36795998d23688cd2d47e126f732200a53c1122bb3ae87c0"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated"
+        },
+        {
+          "source_id": "S8acb806431d3cd51",
+          "source": {
+            "text": "The epidemics of obesity, metabolic syndrome and type 2 diabetes have worsened over the past decades. During this time our preventive and therapeutic approach (the 'vaccine'), consisting of a low-fat diet and exercise, has remained fundamentally unchanged. A case is made that these conditions are inter-related and may be caused by a single underlying factor related to the carbohydrate content of diet. The validity of the present approach is challenged when those most knowledgeable in its application succumb to diseases it is meant to prevent. Others argue against the status quo that a low-carbohydrate diet may be more beneficial. A strong belief in the present approach discouraged research into low-carbohydrate diets until recently. Several studies have now demonstrated their benefits and are refuting old claims that they cause harm. Aboriginal people suffer more acutely from the epidemics in question and their dietary history suggests that a sudden increase in carbohydrates is to blame. Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome and type 2 diabetes. The growing evidence in support of low-carbohydrate diets will encounter resistance from economic interests threatened by changes in consumption patterns.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "16916310",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/16916310/",
+              "title": "Health promotion when the 'vaccine' does not work.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Case Reports",
+                "Journal Article",
+                "Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2006 Aug"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-26T07:20:28.793522+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                1
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+              "ranking_positions": {
+                "bi_encoder": 6,
+                "cross_encoder": 2
+              },
+              "id": "S8acb806431d3cd51",
+              "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "partial_match"
+        }
+      ]
+    }
+  ]
+}

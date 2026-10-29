@@ -1,0 +1,153 @@
+{
+  "calls": {
+    "revision/nutrition-01-c001": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"facts\": {\n    \"D1\": {\n      \"design\": \"Review and case history analysis\",\n      \"population\": \"General population with obesity, metabolic syndrome, and type 2 diabetes; specific mention of Aboriginal people\",\n      \"intervention_comparator\": \"Low-carbohydrate diet vs. traditional low-fat diet and exercise\",\n      \"outcomes\": \"Weight loss, appetite, markers for metabolic syndrome and type 2 diabetes\",\n      \"results\": \"Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes\",\n      \"limitations\": \"The source is a review/commentary rather than a primary clinical trial; lacks specific dietary protocol details (e.g., meat/fish/eggs/vegetables/fruit) and quantitative data on the rate of fat loss\",\n      \"quote_ids\": [\"D1-Q8\"]\n    }\n  },\n  \"criteria\": [\n    {\n      \"wording\": \"Switching to a diet of meat, fish, eggs, vegetables, and fruit leads to rapid fat loss\",\n      \"role\": \"core\",\n      \"conclusion\": \"insufficient_evidence\",\n      \"applicability\": \"indirect\",\n      \"evidence_strength\": \"limited\",\n      \"rationale\": \"The source supports general carbohydrate restriction for weight loss but does not evaluate the specific food-based protocol or the claim of 'very, very quick' fat loss.\",\n      \"quote_ids\": [\"D1-Q8\"]\n    },\n    {\n      \"wording\": \"Exclusion of alcohol and milk in a dietary intervention\",\n      \"role\": \"qualifier\",\n      \"conclusion\": \"insufficient_evidence\",\n      \"applicability\": \"unclear\",\n      \"evidence_strength\": \"limited\",\n      \"rationale\": \"The provided source does not address the specific exclusion of alcohol or milk as part of the dietary intervention.\",\n      \"quote_ids\": [\"D1-Q8\"]\n    }\n  ],\n  \"summary\": \"The source provides general support for carbohydrate restriction as a means to achieve weight loss and improve metabolic markers, but it does not contain evidence for the specific dietary protocol (meat, fish, eggs, vegetables, fruit) or the rapid rate of fat loss described in the claim.\",\n  \"evidence_gaps\": [\"Lack of clinical trial data for the specific food-based diet described\", \"No evidence regarding the speed of fat loss ('very, very quickly')\", \"Absence of data on the specific beverage restrictions (alcohol, milk) mentioned in the claim\"]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1964,
+            "eval_count": 558,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "facts": {
+          "D1": {
+            "design": "Review and case history analysis",
+            "population": "General population with obesity, metabolic syndrome, and type 2 diabetes; specific mention of Aboriginal people",
+            "intervention_comparator": "Low-carbohydrate diet vs. traditional low-fat diet and exercise",
+            "outcomes": "Weight loss, appetite, markers for metabolic syndrome and type 2 diabetes",
+            "results": "Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes",
+            "limitations": "The source is a review/commentary rather than a primary clinical trial; lacks specific dietary protocol details (e.g., meat/fish/eggs/vegetables/fruit) and quantitative data on the rate of fat loss",
+            "quote_ids": [
+              "D1-Q8"
+            ]
+          }
+        },
+        "criteria": [
+          {
+            "wording": "Switching to a diet of meat, fish, eggs, vegetables, and fruit leads to rapid fat loss",
+            "role": "core",
+            "conclusion": "insufficient_evidence",
+            "applicability": "indirect",
+            "evidence_strength": "limited",
+            "rationale": "The source supports general carbohydrate restriction for weight loss but does not evaluate the specific food-based protocol or the claim of 'very, very quick' fat loss.",
+            "quote_ids": [
+              "D1-Q8"
+            ]
+          },
+          {
+            "wording": "Exclusion of alcohol and milk in a dietary intervention",
+            "role": "qualifier",
+            "conclusion": "insufficient_evidence",
+            "applicability": "unclear",
+            "evidence_strength": "limited",
+            "rationale": "The provided source does not address the specific exclusion of alcohol or milk as part of the dietary intervention.",
+            "quote_ids": [
+              "D1-Q8"
+            ]
+          }
+        ],
+        "summary": "The source provides general support for carbohydrate restriction as a means to achieve weight loss and improve metabolic markers, but it does not contain evidence for the specific dietary protocol (meat, fish, eggs, vegetables, fruit) or the rapid rate of fat loss described in the claim.",
+        "evidence_gaps": [
+          "Lack of clinical trial data for the specific food-based diet described",
+          "No evidence regarding the speed of fat loss ('very, very quickly')",
+          "Absence of data on the specific beverage restrictions (alcohol, milk) mentioned in the claim"
+        ]
+      },
+      "identity": "eefb44266639a799bf920242fed72be430d976f86681b4e9b7a81a3e311e37bd"
+    },
+    "review/nutrition-01-c001": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"decision\": \"revise\",\n  \"extraction_faithful\": true,\n  \"claim_requirements_complete\": false,\n  \"summary\": \"The draft correctly identifies that the provided source (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss claimed. However, the draft fails to address the claim's reliance on anecdotal transcript data versus scientific evidence and requires a more rigorous assessment of the specific exclusions mentioned.\",\n  \"criterion_reviews\": [\n    {\n      \"criterion_id\": \"C1\",\n      \"rationale\": \"The criterion correctly identifies the lack of evidence for the specific food-based protocol and the 'very, very quick' rate of fat loss. The assessment is accurate in noting the indirectness of the cited evidence.\"\n    },\n    {\n      \"criterion_id\": \"C2\",\n      \"rationale\": \"The criterion correctly notes that the source does not address the specific exclusion of alcohol or milk, though the rationale should explicitly state that the source is silent on these specific dietary restrictions.\"\n    }\n  ],\n  \"resolved_objections\": [],\n  \"unresolved_objections\": [\n    {\n      \"severity\": \"major\",\n      \"problem\": \"Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits.\"\n    },\n    {\n      \"severity\": \"critical\",\n      \"problem\": \"The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"problem\": \"The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim.\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1950,
+            "eval_count": 397,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "decision": "revise",
+        "extraction_faithful": true,
+        "claim_requirements_complete": false,
+        "summary": "The draft correctly identifies that the provided source (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss claimed. However, the draft fails to address the claim's reliance on anecdotal transcript data versus scientific evidence and requires a more rigorous assessment of the specific exclusions mentioned.",
+        "criterion_reviews": [
+          {
+            "criterion_id": "C1",
+            "rationale": "The criterion correctly identifies the lack of evidence for the specific food-based protocol and the 'very, very quick' rate of fat loss. The assessment is accurate in noting the indirectness of the cited evidence."
+          },
+          {
+            "criterion_id": "C2",
+            "rationale": "The criterion correctly notes that the source does not address the specific exclusion of alcohol or milk, though the rationale should explicitly state that the source is silent on these specific dietary restrictions."
+          }
+        ],
+        "resolved_objections": [],
+        "unresolved_objections": [
+          {
+            "severity": "major",
+            "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits."
+          },
+          {
+            "severity": "critical",
+            "problem": "The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings."
+          },
+          {
+            "severity": "major",
+            "problem": "The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim."
+          }
+        ]
+      },
+      "identity": "c7f1783a4003755fd43a3accf2efea4dc43ff753f8cb4a7e5d6e956ea61f5bab"
+    }
+  },
+  "files": {},
+  "claims": [],
+  "binding": {
+    "profile": "bounded-assessment-revision-v1",
+    "model": "gemini-3.1-flash-lite",
+    "claim_id": "nutrition-01-c001",
+    "revision_rounds": 1,
+    "inputs": {
+      "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/state.json": "26f9b0a1862da64f3980eabb6c0fe6d508455aa336e2206e15d9b64059a173f2",
+      "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims-draft.json": "0a8ca0e6694eedaaab49dcfb3285eec10c68fd9d9ebc306e1079ac9dc2a885a2",
+      "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/transcript.json": "00b4c2276cc769aaedd51e6cadb60fe21c05a89b5700007d1145af9218f64f36",
+      "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/screening-snapshot.json": "51442337adc64825162b124a61364cd2b8cfb35e668f078241d68d37a6f2eae6",
+      "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/verification/assessment-draft.json": "c1e50ad1e1754d5f2a7f5f32c3167bf1aef9c934bf51ad6f70361d476c971d85",
+      "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/verification/provenance.json": "7abfcb2b31b59c037dc82bfa3a7b9658796164340f20efdcd1270392a3533ab6"
+    },
+    "code": {
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/revise_saved_assessment.py": "313f8defc5170bc5d9c7bbd02844f508403c1bc618c585364753513e496ce8e9",
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/run_video.py": "a4b943ea7a55147bc7287523bcffec3013bd633b76d7bce1776609bbb2b7ad0c",
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/prepare_assessment_draft.py": "684e9a382d48a4cab23761314c27ae990dc227ecd4335672708f9e0b9e34bfa1",
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/extract_claims.py": "7f25bfd0eeca82de4e49f387d5b99c90cfca1db62da2b692811c00deb252a421",
+      "/Users/User/Desktop/agentic-health-fact-checking/scripts/gemini_backend.py": "62920862cafb41e157865333a9e28eec3ec8c2cd32452e0078163ec925423845"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "You can eat meat, fish, eggs, fruit, and vegetables. You're not going to eat bread, pasta, rice, tortillas, anything else. If it's not in that short list, water, coffee, or tea are fine. What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "awaiting_relevance_screening",
+      "retrieval": {
+        "status": "awaiting_relevance_screening",
+        "evidence_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/retrieval/evidence-input.json",
+        "evidence_sha256": "5788691d5b5fecc0d114a5ca3ed7fd0946b2afbbcda76232c21c7a0b26741bb3",
+        "candidate_pmids": 50,
+        "usable_abstracts": 49,
+        "unresolved_pmids": [
+          "38593189"
+        ],
+        "empty_abstract_pmids": [],
+        "queries": [
+          "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR \"meat consumption\"[tiab] OR \"fish consumption\"[tiab] OR \"egg consumption\"[tiab] OR \"vegetable consumption\"[tiab] OR \"fruit consumption\"[tiab]) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"body fat reduction\"[tiab] OR \"weight loss\"[tiab] OR \"fat mass decrease\"[tiab] OR \"rapid fat reduction\"[tiab]) AND (\"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"[tiab])",
+          "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR \"meat consumption\"[tiab] OR \"fish consumption\"[tiab] OR \"egg consumption\"[tiab] OR \"vegetable consumption\"[tiab] OR \"fruit consumption\"[tiab]) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"body fat reduction\"[tiab] OR \"weight loss\"[tiab] OR \"fat mass decrease\"[tiab] OR \"rapid fat reduction\"[tiab])"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:4b",
+  "created_at": "2026-10-26T16:07:12.779173Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"exposure_anchor\": \"meat, fish, eggs, vegetables, fruit\",\n  \"exposure_terms\": [\n    \"meat\",\n    \"fish\",\n    \"eggs\",\n    \"vegetables\",\n    \"fruit\"\n  ],\n  \"outcome_anchor\": \"lose fat\",\n  \"outcome_terms\": [\n    \"fat loss\",\n    \"weight reduction\",\n    \"body fat decrease\",\n    \"fat reduction\",\n    \"fat loss\"\n  ],\n  \"context_anchor\": \"processed foods\",\n  \"context_terms\": [\n    \"highly processed foods\",\n    \"processed food intake\",\n    \"excess carbohydrates\",\n    \"excess fats\",\n    \"carbohydrate and fat excess\"\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 15726490458,
+  "load_duration": 29390292,
+  "prompt_eval_count": 403,
+  "prompt_eval_cached_count": 367,
+  "prompt_eval_duration": 601840000,
+  "eval_count": 147,
+  "eval_duration": 15056957000
+}

@@ -1,0 +1,136 @@
+{
+  "events": [
+    {
+      "key": "8e747b09ee0c291ed728a3b9f1522a26c40dd6cd7e9ce9cf990a462d4dafac6f",
+      "status": "invalid_output",
+      "prompt_sha256": "fa046cb9c6a3e744252a0095429d4c8aa9fbb3225c85ad900b9d071c4415b5b5",
+      "response_file": "responses/0001.json",
+      "error": "Each gap must contain 1-240 characters"
+    },
+    {
+      "key": "8e747b09ee0c291ed728a3b9f1522a26c40dd6cd7e9ce9cf990a462d4dafac6f",
+      "status": "structure_checked",
+      "prompt_sha256": "8340b1b76678874f20b3676494c1f1659a309ac0f2af96065a8e9061bda7524a",
+      "response_file": "responses/0002.json"
+    },
+    {
+      "key": "3fe19a003cc3132a626b3716f560bcd52486bed944690d28b02209744258c6d0",
+      "status": "structure_checked",
+      "prompt_sha256": "60fc5118933569b5d93841d53b338ee10baa7a833683c5e0fa3fcf07c7581d6c",
+      "response_file": "responses/0003.json"
+    },
+    {
+      "key": "46f73b0d150733b0ca5c624489a1769544d6127a53c1830f735774d41506752f",
+      "status": "structure_checked",
+      "prompt_sha256": "d8845f9b8daf04ae1116741b58bd18b3e1d00fcc3e64407fd60e178c2c712df0",
+      "response_file": "responses/0004.json"
+    }
+  ],
+  "outputs": {
+    "8e747b09ee0c291ed728a3b9f1522a26c40dd6cd7e9ce9cf990a462d4dafac6f": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q5",
+          "Q6",
+          "Q7"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary protocol (meat, fish, eggs, fruit, vegetables only) with no carbohydrates or grains. The abstract mentions calorie reduction, exercise, and grains/fruits/vegetables but does not specify a strict elimination of grains or carbohydrates. The claim's 'no bread, pasta, rice, tortillas' is not addressed in the abstract. The abstract does not discuss rapid fat loss,",
+      "gaps": [
+        "Abstract does not specify elimination of grains or carbohydrates as in claim",
+        "Abstract does not mention rapid fat loss as claimed",
+        "Abstract does not address the claim's specific dietary restrictions (no bread, pasta, rice, tortillas)"
+      ]
+    },
+    "3fe19a003cc3132a626b3716f560bcd52486bed944690d28b02209744258c6d0": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary intervention (exclusively meat, fish, eggs, fruit, vegetables, water, coffee, tea) with no mention of processed foods, carbohydrates, or fats. The abstract focuses on whole, fresh fruit consumption and its impact on weight, energy intake, and adiposity in RCTs and observational studies. The claim's intervention is not explicitly covered by the abstract, which",
+      "gaps": [
+        "The abstract does not address the specific dietary intervention described in the claim (exclusively meat, fish, eggs, fruit, vegetables, water, coffee, tea).",
+        "The claim mentions 'switching' from processed foods and excess carbohydrates/fats, but the abstract does not discuss dietary transitions or comparisons with such interventions.",
+        "The claim states 'lose a lot of fat very quickly', but the abstract does not provide evidence for rapid fat loss (e.g., within days or weeks) as the claim suggests."
+      ]
+    },
+    "46f73b0d150733b0ca5c624489a1769544d6127a53c1830f735774d41506752f": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) with no processed foods, carbohydrates, or fats, but the abstract focuses on increasing vegetable intake within a healthy low-energy diet without excluding other food groups. The claim's 'no processed foods' and 'no carbohydrates/fats' are not reflected in the study's context (Q2: 120 overweight adults with a",
+      "gaps": [
+        "The claim does not specify the exclusion of processed foods, carbohydrates, or fats, which are central to the claim's intervention.",
+        "The abstract does not restrict the intervention to only meat, fish, eggs, vegetables, and fruit; it includes a healthy low-energy diet with increased vegetable portions."
+      ]
+    }
+  }
+}

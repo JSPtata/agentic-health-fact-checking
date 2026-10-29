@@ -1,0 +1,191 @@
+{
+  "binding": {
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "script": "b636e9877fcecc7b095342a1a4e3197d716a998f540b0b060d657c36b5eefcc6",
+    "sources": "86d99da47bff6d53d4081d23c02ddf593ce16e5875b47e01c3f5f9847b35d34b"
+  },
+  "items": {
+    "37836439": {
+      "status": "error",
+      "source_sha256": "4c5535f95895fca2e98ebcaf29214d38540b24cfb761a692803dd2e5e88ccc4f",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-27T04:29:04.293988Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"design\": {\n    \"text\": \"Randomized controlled trial\",\n    \"quote_ids\": [\"Q3\"]\n  },\n  \"population\": {\n    \"text\": \"25 professional handball players\",\n    \"quote_ids\": [\"Q3\"]\n  },\n  \"intervention_comparator\": {\n    \"text\": \"Paleo diet (PD) vs. rational diet (CD)\",\n    \"quote_ids\": [\"Q3\"]\n  },\n  \"outcomes\": {\n    \"text\": \"Body composition (body mass, body mass index, fat mass, lean body mass, fat-free mass, muscle mass, bone mineral content, bone mineral density), blood concentration of metabolism markers (glucose, insulin, total cholesterol, HDL-cholesterol, non-HDL-cholesterol, LDL-cholesterol, triglycerides, free fatty acids, β-hydroxybutyrate, irisin, adiponectin and leptin)\",\n    \"quote_ids\": [\"Q4\"]\n  },\n  \"results\": {\n    \"text\": \"Body mass was lower (p < 0.01), and adiponectin blood concentration was higher (p = 0.03) in the PD group at the end of the intervention. No changes in body composition and blood levels of other biochemical markers in either group.\",\n    \"quote_ids\": [\"Q5\", \"Q6\"]\n  },\n  \"limitations\": {\n    \"text\": \"not reported\",\n    \"quote_ids\": []\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 46418427583,
+        "load_duration": 8215238166,
+        "prompt_eval_count": 488,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 5504332000,
+        "eval_count": 317,
+        "eval_duration": 32640459000
+      },
+      "error": "Reported facts need citations; absent fields use not_reported"
+    },
+    "39854812": {
+      "status": "provisional_source_card_requires_review",
+      "source_sha256": "14c7f607d2d82679decc54ba0df2f26ff69e77d1ff0ba9d3bb45a499e3c87044",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-27T04:32:22.698021Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"design\": {\n    \"text\": \"systematic review and meta-analysis of randomised controlled trials\",\n    \"quote_ids\": [\"Q4\", \"Q5\"]\n  },\n  \"population\": {\n    \"text\": \"adults with overweight or obesity\",\n    \"quote_ids\": [\"Q4\"]\n  },\n  \"intervention_comparator\": {\n    \"text\": \"ketogenic diet (KD) and low-carbohydrate diet (LCD)\",\n    \"quote_ids\": [\"Q4\"]\n  },\n  \"outcomes\": {\n    \"text\": \"body weight (BW), body mass index (BMI), fat mass (FM), body fat percentage (BFP)\",\n    \"quote_ids\": [\"Q4\"]\n  },\n  \"results\": {\n    \"text\": \"KD/LCD significantly reduced BW, BMI, and BFP, but not FM, in individuals with a carbohydrate intake of ≤100 g/d\",\n    \"quote_ids\": [\"Q10\"]\n  },\n  \"limitations\": {\n    \"text\": \"high statistical heterogeneity due to variations in interventions and participant characteristics\",\n    \"quote_ids\": [\"Q12\"]\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 31399701750,
+        "load_duration": 30317208,
+        "prompt_eval_count": 622,
+        "prompt_eval_cached_count": 111,
+        "prompt_eval_duration": 6653338000,
+        "eval_count": 244,
+        "eval_duration": 24410396000
+      },
+      "facts": {
+        "design": {
+          "text": "systematic review and meta-analysis of randomised controlled trials",
+          "quote_ids": [
+            "Q4",
+            "Q5"
+          ]
+        },
+        "population": {
+          "text": "adults with overweight or obesity",
+          "quote_ids": [
+            "Q4"
+          ]
+        },
+        "intervention_comparator": {
+          "text": "ketogenic diet (KD) and low-carbohydrate diet (LCD)",
+          "quote_ids": [
+            "Q4"
+          ]
+        },
+        "outcomes": {
+          "text": "body weight (BW), body mass index (BMI), fat mass (FM), body fat percentage (BFP)",
+          "quote_ids": [
+            "Q4"
+          ]
+        },
+        "results": {
+          "text": "KD/LCD significantly reduced BW, BMI, and BFP, but not FM, in individuals with a carbohydrate intake of ≤100 g/d",
+          "quote_ids": [
+            "Q10"
+          ]
+        },
+        "limitations": {
+          "text": "high statistical heterogeneity due to variations in interventions and participant characteristics",
+          "quote_ids": [
+            "Q12"
+          ]
+        }
+      },
+      "quotations": {
+        "Q1": "BACKGROUND AND AIMS: More than one-third of individuals are overweight and obese in the world.",
+        "Q2": "Their risks of chronic health conditions are increased, which places additional burden on their family, caregivers, and healthcare system.",
+        "Q3": "Dietary modification is widely used for overweight and obese individuals.",
+        "Q4": "We investigated the effects of ketogenic diet (KD) and low-carbohydrate diet (LCD) in improving body weight (BW), body mass index (BMI), fat mass (FM), and body fat percentage (BFP) in overweight or obese individuals.",
+        "Q5": "METHODS: A three-step approach was adopted for searching relevant randomised controlled trials (RCTs) across five electronic databases.",
+        "Q6": "Two reviewers conducted the screening, review, and quality appraisal independently.",
+        "Q7": "A random-effects model was used because of variations in intervention and participant characteristics.",
+        "Q8": "Sensitivity and subgroup analyses were conducted to assess heterogeneity and variations in the results, respectively.",
+        "Q9": "RESULTS: Thirty-three RCTs involving 2821 individuals were included.",
+        "Q10": "Overall meta-analysis results indicated that KD/LCD significantly reduced BW, BMI, and BFP, but not FM, in individuals with a carbohydrate intake of ≤100 g/d.",
+        "Q11": "Subgroup analyses revealed significant improvements in BW, BMI, and FM in individuals on KD/LCD for ≥1 month and in all parameters for those with a carbohydrate intake of ≤50 g/d.",
+        "Q12": "High statistical heterogeneity was noted because of variations in interventions and participant characteristics.",
+        "Q13": "CONCLUSION: Adults with overweight or obesity should consume KD/LCD for ≥1 month and limit carbohydrate intake to ≤50 g/d.",
+        "Q14": "Further multicentre or multicountry RCTs are needed to improve the generalisability of our findings.",
+        "Q15": "We recommend integrating text messaging and evidence-based information to support interventions and ensuring stringent medical supervision throughout the intervention.",
+        "Q16": "PROSPERO REGISTRATION NUMBER: CRD42022353074."
+      }
+    },
+    "15148063": {
+      "status": "provisional_source_card_requires_review",
+      "source_sha256": "ba6b65842c86edf30903f75d06cfc0c0b91c1f91cd91777ebef9bc3c1681b474",
+      "response": {
+        "model": "qwen3:4b",
+        "created_at": "2026-10-27T04:33:37.513751Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"design\": {\n    \"text\": \"Randomized, controlled trial\",\n    \"quote_ids\": [\"Q3\"]\n  },\n  \"population\": {\n    \"text\": \"120 overweight, hyperlipidemic volunteers from the community\",\n    \"quote_ids\": [\"Q5\"]\n  },\n  \"intervention_comparator\": {\n    \"text\": \"Low-carbohydrate diet (initially, <20 g of carbohydrate daily) plus nutritional supplementation, exercise recommendation, and group meetings vs. low-fat diet (<30% energy from fat, <300 mg of cholesterol daily, and deficit of 500 to 1000 kcal/d) plus exercise recommendation and group meetings\",\n    \"quote_ids\": [\"Q6\"]\n  },\n  \"outcomes\": {\n    \"text\": \"Body weight, body composition, fasting serum lipid levels, and tolerability\",\n    \"quote_ids\": [\"Q7\"]\n  },\n  \"results\": {\n    \"text\": \"A greater proportion of the low-carbohydrate diet group than the low-fat diet group completed the study (76% vs. 57%; P = 0.02). At 24 weeks, weight loss was greater in the low-carbohydrate diet group than in the low-fat diet group (mean change, -12.9% vs. -6.7%; P < 0.001). Patients in both groups lost substantially more fat mass (change, -9.4 kg with the low-carbohydrate diet vs. -4.8 kg with the low-fat diet) than fat-free mass (change, -3.3 kg vs. -2.4 kg, respectively). Compared with recipients of the low-fat diet, recipients of the low-carbohydrate diet had greater decreases in serum triglyceride levels (change, -0.84 mmol/L vs. -0.31 mmol/L [-74.2 mg/dL vs. -27.9 mg/dL]; P = 0.004) and greater increases in high-density lipoprotein cholesterol levels (0.14 mmol/L vs. -0.04 mmol/L [5.5 mg/dL vs. -1.6 mg/dL]; P < 0.001). Changes in low-density lipoprotein cholesterol level did not differ statistically (0.04 mmol/L [1.6 mg/dL] with the low-carbohydrate diet and -0.19 mmol/L [-7.4 mg/dL] with the low-fat diet; P = 0.2). Minor adverse effects were more frequent in the low-carbohydrate diet group.\",\n    \"quote_ids\": [\"Q8\", \"Q9\"]\n  },\n  \"limitations\": {\n    \"text\": \"We could not definitively distinguish effects of the low-carbohydrate diet and those of the nutritional supplements provided only to that group. Participants were healthy and were followed for only 24 weeks.\",\n    \"quote_ids\": [\"Q14\", \"Q15\"]\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 74749627375,
+        "load_duration": 28172292,
+        "prompt_eval_count": 924,
+        "prompt_eval_cached_count": 111,
+        "prompt_eval_duration": 9133008000,
+        "eval_count": 651,
+        "eval_duration": 65401052000
+      },
+      "facts": {
+        "design": {
+          "text": "Randomized, controlled trial",
+          "quote_ids": [
+            "Q3"
+          ]
+        },
+        "population": {
+          "text": "120 overweight, hyperlipidemic volunteers from the community",
+          "quote_ids": [
+            "Q5"
+          ]
+        },
+        "intervention_comparator": {
+          "text": "Low-carbohydrate diet (initially, <20 g of carbohydrate daily) plus nutritional supplementation, exercise recommendation, and group meetings vs. low-fat diet (<30% energy from fat, <300 mg of cholesterol daily, and deficit of 500 to 1000 kcal/d) plus exercise recommendation and group meetings",
+          "quote_ids": [
+            "Q6"
+          ]
+        },
+        "outcomes": {
+          "text": "Body weight, body composition, fasting serum lipid levels, and tolerability",
+          "quote_ids": [
+            "Q7"
+          ]
+        },
+        "results": {
+          "text": "A greater proportion of the low-carbohydrate diet group than the low-fat diet group completed the study (76% vs. 57%; P = 0.02). At 24 weeks, weight loss was greater in the low-carbohydrate diet group than in the low-fat diet group (mean change, -12.9% vs. -6.7%; P < 0.001). Patients in both groups lost substantially more fat mass (change, -9.4 kg with the low-carbohydrate diet vs. -4.8 kg with the low-fat diet) than fat-free mass (change, -3.3 kg vs. -2.4 kg, respectively). Compared with recipients of the low-fat diet, recipients of the low-carbohydrate diet had greater decreases in serum triglyceride levels (change, -0.84 mmol/L vs. -0.31 mmol/L [-74.2 mg/dL vs. -27.9 mg/dL]; P = 0.004) and greater increases in high-density lipoprotein cholesterol levels (0.14 mmol/L vs. -0.04 mmol/L [5.5 mg/dL vs. -1.6 mg/dL]; P < 0.001). Changes in low-density lipoprotein cholesterol level did not differ statistically (0.04 mmol/L [1.6 mg/dL] with the low-carbohydrate diet and -0.19 mmol/L [-7.4 mg/dL] with the low-fat diet; P = 0.2). Minor adverse effects were more frequent in the low-carbohydrate diet group.",
+          "quote_ids": [
+            "Q8",
+            "Q9"
+          ]
+        },
+        "limitations": {
+          "text": "We could not definitively distinguish effects of the low-carbohydrate diet and those of the nutritional supplements provided only to that group. Participants were healthy and were followed for only 24 weeks.",
+          "quote_ids": [
+            "Q14",
+            "Q15"
+          ]
+        }
+      },
+      "quotations": {
+        "Q1": "BACKGROUND: Low-carbohydrate diets remain popular despite a paucity of scientific evidence on their effectiveness.",
+        "Q2": "OBJECTIVE: To compare the effects of a low-carbohydrate, ketogenic diet program with those of a low-fat, low-cholesterol, reduced-calorie diet.",
+        "Q3": "DESIGN: Randomized, controlled trial.",
+        "Q4": "SETTING: Outpatient research clinic.",
+        "Q5": "PARTICIPANTS: 120 overweight, hyperlipidemic volunteers from the community.",
+        "Q6": "INTERVENTION: Low-carbohydrate diet (initially, <20 g of carbohydrate daily) plus nutritional supplementation, exercise recommendation, and group meetings, or low-fat diet (<30% energy from fat, <300 mg of cholesterol daily, and deficit of 500 to 1000 kcal/d) plus exercise recommendation and group meetings.",
+        "Q7": "MEASUREMENTS: Body weight, body composition, fasting serum lipid levels, and tolerability.",
+        "Q8": "RESULTS: A greater proportion of the low-carbohydrate diet group than the low-fat diet group completed the study (76% vs. 57%; P = 0.02).",
+        "Q9": "At 24 weeks, weight loss was greater in the low-carbohydrate diet group than in the low-fat diet group (mean change, -12.9% vs. -6.7%; P < 0.001).",
+        "Q10": "Patients in both groups lost substantially more fat mass (change, -9.4 kg with the low-carbohydrate diet vs. -4.8 kg with the low-fat diet) than fat-free mass (change, -3.3 kg vs. -2.4 kg, respectively).",
+        "Q11": "Compared with recipients of the low-fat diet, recipients of the low-carbohydrate diet had greater decreases in serum triglyceride levels (change, -0.84 mmol/L vs. -0.31 mmol/L [-74.2 mg/dL vs. -27.9 mg/dL]; P = 0.004) and greater increases in high-density lipoprotein cholesterol levels (0.14 mmol/L vs. -0.04 mmol/L [5.5 mg/dL vs. -1.6 mg/dL]; P < 0.001).",
+        "Q12": "Changes in low-density lipoprotein cholesterol level did not differ statistically (0.04 mmol/L [1.6 mg/dL] with the low-carbohydrate diet and -0.19 mmol/L [-7.4 mg/dL] with the low-fat diet; P = 0.2).",
+        "Q13": "Minor adverse effects were more frequent in the low-carbohydrate diet group.",
+        "Q14": "LIMITATIONS: We could not definitively distinguish effects of the low-carbohydrate diet and those of the nutritional supplements provided only to that group.",
+        "Q15": "In addition, participants were healthy and were followed for only 24 weeks.",
+        "Q16": "These factors limit the generalizability of the study results.",
+        "Q17": "CONCLUSIONS: Compared with a low-fat diet, a low-carbohydrate diet program had better participant retention and greater weight loss.",
+        "Q18": "During active weight loss, serum triglyceride levels decreased more and high-density lipoprotein cholesterol level increased more with the low-carbohydrate diet than with the low-fat diet."
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "profile": "new-video-workflow-v1",
+  "status": "paused",
+  "source": {
+    "profile": "local-video-workflow-v1",
+    "source_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+    "source_sha256": "af42bf7b6387139342a619bcd43f1fbfaf4fbb219100e744e1f80297eb3acda2",
+    "input_kind": "transcript",
+    "model": "qwen3:4b",
+    "asr_model": "base",
+    "screen_top_k": 2,
+    "verify_sources": 1,
+    "max_seconds": 300,
+    "code": {
+      "extract_claims.py": "13687e1da2bc46f8b5eb4a5649de37133a487318f520899dbd989c7a6f203779",
+      "retrieval_controller.py": "65d664e7c5b14d99d2cc0fb09e4e2d16d5ed03cf47df3ced03faa8c788f11d68",
+      "rank_cached_passages.py": "1f4f8a42c62736ac45cf77e2d269a2ad2e2ba3f9a07f8f7604b9ba0a533f2eb0",
+      "screen_relevance_batch.py": "0d100a0e77bb9baed6de7d98c868bf8c24abf4a8530a904f8433265a47a58399",
+      "prepare_assessment_draft.py": "d666a51fc87a0e70449ac7ceb4e2df323c9f5a29e045ec2edc2b164b28999f37",
+      "apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "claim_workflow.py": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+      "run_video.py": "6cc424a88a5ba6b4eab01b8ad5576229c816c95bbb749490c892f44f7e7920ee",
+      "verification_schemas.py": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+      "verification_tools.py": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+      "verify_claim_agent.py": "bb228ae05e7cd7e232d1bc07496a325cd50abc1fb4eb50d4bf254b5b50c84efb",
+      "local_quote_backend.py": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+      "diagnose_retrieval.py": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+      "assess_source_roles.py": "dfc47f0a9bf803297c74f2d072139824e85fbc343a41bd0f439b33b81d772279",
+      "rerank_cross_encoder.py": "beab1881c94411d97472006dd7ec0ac0da36dc2befeffc3bfee1e4b623f114e1",
+      "adjudicate_claim.py": "8bf845d20f12b5792eb7b737865dbd385ca0c9a3e5265e5e3678c14362858c79"
+    },
+    "versions": {
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2"
+    }
+  },
+  "claims": [],
+  "error": "Pending: Two attempts exhausted: extraction/0; inspect state.json",
+  "new_model_attempts_this_invocation": 2,
+  "scope": "Local model-extracted and model-reviewed development results; not independent clinical validation. Bounded PubMed abstracts only; official guidance/full-text retrieval is not connected in this runner."
+}

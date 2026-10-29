@@ -1,0 +1,75 @@
+{
+  "schema_version": "adjudication-ready-v1",
+  "workflow_status": "incomplete",
+  "claim": {
+    "claim_id": "nutrition-01-c001",
+    "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly."
+  },
+  "criteria": [
+    {
+      "wording": "Switching to a diet of meat, fish, eggs, vegetables, and fruit leads to rapid fat loss",
+      "role": "core",
+      "conclusion": "insufficient_evidence",
+      "applicability": "indirect",
+      "evidence_strength": "limited",
+      "rationale": "The source supports general carbohydrate restriction for weight loss but does not evaluate the specific food-based protocol or the claim of 'very, very quick' fat loss.",
+      "citations": [
+        {
+          "source_id": "PMID:16916310",
+          "quote": " Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        }
+      ],
+      "criterion_id": "C1"
+    },
+    {
+      "wording": "Exclusion of alcohol and milk in a dietary intervention",
+      "role": "qualifier",
+      "conclusion": "insufficient_evidence",
+      "applicability": "unclear",
+      "evidence_strength": "limited",
+      "rationale": "The provided source does not address the specific exclusion of alcohol or milk as part of the dietary intervention.",
+      "citations": [
+        {
+          "source_id": "PMID:16916310",
+          "quote": " Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        }
+      ],
+      "criterion_id": "C2"
+    }
+  ],
+  "sources": {
+    "PMID:16916310": {
+      "text": "The epidemics of obesity, metabolic syndrome and type 2 diabetes have worsened over the past decades. During this time our preventive and therapeutic approach (the 'vaccine'), consisting of a low-fat diet and exercise, has remained fundamentally unchanged. A case is made that these conditions are inter-related and may be caused by a single underlying factor related to the carbohydrate content of diet. The validity of the present approach is challenged when those most knowledgeable in its application succumb to diseases it is meant to prevent. Others argue against the status quo that a low-carbohydrate diet may be more beneficial. A strong belief in the present approach discouraged research into low-carbohydrate diets until recently. Several studies have now demonstrated their benefits and are refuting old claims that they cause harm. Aboriginal people suffer more acutely from the epidemics in question and their dietary history suggests that a sudden increase in carbohydrates is to blame. Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome and type 2 diabetes. The growing evidence in support of low-carbohydrate diets will encounter resistance from economic interests threatened by changes in consumption patterns.",
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    }
+  },
+  "summary": "The source provides general support for carbohydrate restriction as a means to achieve weight loss and improve metabolic markers, but it does not contain evidence for the specific dietary protocol (meat, fish, eggs, vegetables, fruit) or the rapid rate of fat loss described in the claim.",
+  "evidence_gaps": [
+    "Lack of clinical trial data for the specific food-based diet described",
+    "No evidence regarding the speed of fat loss ('very, very quickly')",
+    "Absence of data on the specific beverage restrictions (alcohol, milk) mentioned in the claim",
+    "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+  ],
+  "proposed_verdict": null,
+  "review": {
+    "decision": "revise",
+    "reviewer": "local-model-draft",
+    "method": "model",
+    "claim_requirements_complete": false,
+    "assessment_sha256": "f0da3d2d215ca6966802234b11b736901d2ae992a444c7a214d0dbfb60019d16",
+    "unresolved_objections": [
+      {
+        "severity": "major",
+        "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits."
+      },
+      {
+        "severity": "critical",
+        "problem": "The claim is based on anecdotal transcript data, not clinical evidence, and the draft fails to distinguish this from scientific findings."
+      },
+      {
+        "severity": "major",
+        "problem": "The evidence cited (PMID:16916310) does not support the specific dietary protocol or the rapid rate of fat loss described in the claim."
+      }
+    ]
+  }
+}

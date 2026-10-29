@@ -1,0 +1,356 @@
+{
+  "events": [
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "structure_checked",
+      "prompt_sha256": "07813a35b133a98dc4d62323f5f139ec2a31c6cc6205ab643499cac4243b9abb",
+      "response_file": "responses/0001.json"
+    },
+    {
+      "key": "fdadab6faba4d9296fa1fc753c54605f2e47537d8b260e7171aeff8c61675a15",
+      "status": "invalid_output",
+      "prompt_sha256": "e2ce74674a637b4153f677e76590bc3ecee75b282c89948aa62900f13fce1735",
+      "response_file": "responses/0002.json",
+      "error": "A relevance judgment requires source quotation IDs"
+    },
+    {
+      "key": "fdadab6faba4d9296fa1fc753c54605f2e47537d8b260e7171aeff8c61675a15",
+      "status": "structure_checked",
+      "prompt_sha256": "6d98c0c551318a708781ad8bcc2c276d79444367d70bc6ad6ecaa1549aa3c528",
+      "response_file": "responses/0003.json"
+    },
+    {
+      "key": "913421be184be596719f77f87a425f6ade64f293504fb041de668e80c5db74c8",
+      "status": "structure_checked",
+      "prompt_sha256": "0df097f9f7bc2e60ea37893800637bf64a8a0e6565ae9903ec26a9ae0800c7e0",
+      "response_file": "responses/0004.json"
+    },
+    {
+      "key": "a964a3409da4991d4b394a897aaee68fc7ad27f4c667d21aba87af74aa2499c2",
+      "status": "structure_checked",
+      "prompt_sha256": "534fbdfe7cbd5c3f4da35848e46747c7dad3aa0d064a611a6d0d879ba671c289",
+      "response_file": "responses/0005.json"
+    },
+    {
+      "key": "4aaf16b4886f89219ab554ec747dc58768476ee9d5ba9d93bf514854a9c92091",
+      "status": "structure_checked",
+      "prompt_sha256": "f8afab9b015b90b907a04209e6b654e0b0c6fb1471eaa24bd779d95277743d34",
+      "response_file": "responses/0006.json"
+    },
+    {
+      "key": "b171947d94d79080ad894e0f792fe6ce13b4500cd69f1dc3131dd2b979b66d03",
+      "status": "invalid_output",
+      "prompt_sha256": "94df138f9dc0b61afd1be857b00774759392e8f9ff8612af99c570155f878ec4",
+      "response_file": "responses/0007.json",
+      "error": "1 validation error for Screen\nreason\n  String should have at most 400 characters [type=string_too_long, input_value=\"The claim describes a sp...mention of weight loss.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_long"
+    },
+    {
+      "key": "b171947d94d79080ad894e0f792fe6ce13b4500cd69f1dc3131dd2b979b66d03",
+      "status": "structure_checked",
+      "prompt_sha256": "6b04173498a114842550d3d8ac9531e972cb68d8792df290570cc0dbbbb15962",
+      "response_file": "responses/0008.json"
+    },
+    {
+      "key": "772748742760b249ef10901afc16fe389663265ff05556e4cd0b757f9f6a62a3",
+      "status": "structure_checked",
+      "prompt_sha256": "9e537c37013e4a8d61f9a775dae3987e1b516955d8f6bf62d07bba1da0771726",
+      "response_file": "responses/0009.json"
+    },
+    {
+      "key": "07ce4bb27b6455d492af6f79dc54d9f5e7e2c573515e5ac6b12a568f7a226fbb",
+      "status": "structure_checked",
+      "prompt_sha256": "53a98f486cd1311aeff5d394f5fae9ca6c260f0e182b3689efc88d34f38a2575",
+      "response_file": "responses/0010.json"
+    },
+    {
+      "key": "341d277110fbd9d151922b370dbc1d02bf6893e9bc6da608378d33284883241e",
+      "status": "structure_checked",
+      "prompt_sha256": "fae85a1965c4ac93be55e7712598c4224c70b52d65076b8a089bb98f84e84fd7",
+      "response_file": "responses/0011.json"
+    },
+    {
+      "key": "a967406e9a1ffb69d895e55a622d4f4b545d4ba096f23f5664a1f00ded0193f3",
+      "status": "structure_checked",
+      "prompt_sha256": "4660d82430c17802ffb4ebf35db3a28adae9ba8aa7797751ecdc499ba98b727c",
+      "response_file": "responses/0012.json"
+    }
+  ],
+  "outputs": {
+    "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "outcome": {
+        "match": "match",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim specifies a diet of meat, fish, eggs, vegetables, and fruit, whereas the abstract only discusses carbohydrate restriction generally. The claim mentions rapid fat loss, while the abstract refers to weight loss and metabolic markers.",
+      "gaps": [
+        "Specific dietary composition of meat, fish, eggs, vegetables, and fruit",
+        "Rate of fat loss described as very, very quickly"
+      ]
+    },
+    "fdadab6faba4d9296fa1fc753c54605f2e47537d8b260e7171aeff8c61675a15": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q2"
+        ]
+      },
+      "outcome": {
+        "match": "partial",
+        "quote_ids": [
+          "Q1"
+        ]
+      },
+      "context": {
+        "match": "unclear",
+        "quote_ids": [
+          "Q1"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) and rapid fat loss. The abstract mentions weight loss diets generally and the Atkins diet, but does not evaluate the specific dietary protocol or the rapid fat loss outcome described in the claim.",
+      "gaps": [
+        "Lack of specific dietary intervention details in the abstract",
+        "Absence of data regarding rapid fat loss outcomes",
+        "No mention of the specific population or duration of the intervention"
+      ]
+    },
+    "913421be184be596719f77f87a425f6ade64f293504fb041de668e80c5db74c8": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q2"
+        ]
+      },
+      "outcome": {
+        "match": "match",
+        "quote_ids": [
+          "Q5"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q5"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which is not explicitly defined as a 'Low-Carbohydrate Diet' in the abstract. The abstract focuses on LCDs generally, and the claim's specific food list is not fully addressed.",
+      "gaps": [
+        "The abstract does not define the specific food composition of the LCD studied.",
+        "The claim specifies a diet excluding alcohol and milk, which is not addressed in the abstract."
+      ]
+    },
+    "a964a3409da4991d4b394a897aaee68fc7ad27f4c667d21aba87af74aa2499c2": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q3"
+        ]
+      },
+      "outcome": {
+        "match": "partial",
+        "quote_ids": [
+          "Q6",
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q2",
+          "Q5"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific whole-food diet (meat, fish, eggs, vegetables, fruit), whereas the abstract compares low-carbohydrate vs. low-fat diets. The claim's dietary intervention is not equivalent to the low-carbohydrate diet studied in the meta-analysis.",
+      "gaps": [
+        "The abstract does not evaluate the specific whole-food diet described in the claim.",
+        "The claim lacks specific duration and population parameters compared to the meta-analysis."
+      ]
+    },
+    "4aaf16b4886f89219ab554ec747dc58768476ee9d5ba9d93bf514854a9c92091": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "match",
+        "quote_ids": [
+          "Q7"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q3"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which differs from the low-carbohydrate intervention (<40g/d) studied in the abstract. The study population is limited to individuals without cardiovascular disease or diabetes, whereas the claim is generalized.",
+      "gaps": [
+        "The study does not evaluate the specific dietary composition described in the claim.",
+        "The claim lacks specific population parameters."
+      ]
+    },
+    "b171947d94d79080ad894e0f792fe6ce13b4500cd69f1dc3131dd2b979b66d03": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q2",
+          "Q5"
+        ]
+      },
+      "outcome": {
+        "match": "partial",
+        "quote_ids": [
+          "Q5"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q3",
+          "Q7"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) for weight loss. The abstract discusses low-carbohydrate diets generally for diabetes and metabolic syndrome. While weight loss is mentioned as a benefit of carbohydrate restriction, the specific food list in the claim is not explicitly defined or studied in the abstract.",
+      "gaps": [
+        "Specific dietary composition of meat, fish, eggs, vegetables, and fruit",
+        "Direct evidence for the rapid fat loss claim"
+      ]
+    },
+    "772748742760b249ef10901afc16fe389663265ff05556e4cd0b757f9f6a62a3": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q6",
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) for rapid fat loss. The abstract describes a study on carbohydrate-to-fat ratios during weight loss maintenance, not the specific food groups mentioned in the claim, and measures energy expenditure rather than fat loss.",
+      "gaps": [
+        "The study does not evaluate the specific diet composition (meat, fish, eggs, vegetables, fruit) described in the claim.",
+        "The study measures energy expenditure, not fat loss.",
+        "The study focuses on weight loss maintenance, whereas the claim implies active weight loss."
+      ]
+    },
+    "07ce4bb27b6455d492af6f79dc54d9f5e7e2c573515e5ac6b12a568f7a226fbb": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q3",
+          "Q5"
+        ]
+      },
+      "outcome": {
+        "match": "partial",
+        "quote_ids": [
+          "Q7",
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q2"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which does not match the specific diets studied (low-fat, Mediterranean, low-carbohydrate). The study population is moderately obese adults, whereas the claim is general. The claim implies rapid fat loss, while the study reports mean weight loss over 2 years.",
+      "gaps": [
+        "The study does not evaluate the specific 'meat, fish, eggs, vegetables, and fruit' diet described in the claim.",
+        "The claim lacks specific population parameters and timeframes for the 'very, very quickly' fat loss."
+      ]
+    },
+    "341d277110fbd9d151922b370dbc1d02bf6893e9bc6da608378d33284883241e": {
+      "exposure": {
+        "match": "unclear",
+        "quote_ids": [
+          "Q8"
+        ]
+      },
+      "outcome": {
+        "match": "unclear",
+        "quote_ids": [
+          "Q5",
+          "Q6"
+        ]
+      },
+      "context": {
+        "match": "unclear",
+        "quote_ids": [
+          "Q1"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) and a specific outcome (rapid fat loss). The abstract is a general review of fad diets and does not specify the dietary composition or the specific outcome of fat loss for the diets listed.",
+      "gaps": [
+        "Lack of specific dietary intervention details in the abstract",
+        "Lack of specific outcome data regarding fat loss",
+        "No mention of the specific dietary protocol described in the claim"
+      ]
+    },
+    "a967406e9a1ffb69d895e55a622d4f4b545d4ba096f23f5664a1f00ded0193f3": {
+      "exposure": {
+        "match": "partial",
+        "quote_ids": [
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "partial",
+        "quote_ids": [
+          "Q10",
+          "Q11"
+        ]
+      },
+      "context": {
+        "match": "partial",
+        "quote_ids": [
+          "Q2",
+          "Q9"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) which does not align with the broad categories (Mediterranean, low-carbohydrate, low-fat) studied in the meta-analysis. The claim also specifies rapid fat loss, whereas the study focuses on weight loss and body fat reduction in overweight/obese adults.",
+      "gaps": [
+        "The specific dietary pattern described in the claim is not defined or tested in the study.",
+        "The claim implies rapid fat loss, while the study measures weight loss and body fat reduction over unspecified durations."
+      ]
+    }
+  }
+}

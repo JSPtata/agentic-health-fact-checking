@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"unclear\",\n    \"quote_ids\": [\"Q8\"]\n  },\n  \"outcome\": {\n    \"match\": \"unclear\",\n    \"quote_ids\": [\"Q5\", \"Q6\"]\n  },\n  \"context\": {\n    \"match\": \"unclear\",\n    \"quote_ids\": [\"Q1\"]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) and a specific outcome (rapid fat loss). The abstract is a general review of fad diets and does not specify the dietary composition or the specific outcome of fat loss for the diets listed.\",\n  \"gaps\": [\"Lack of specific dietary intervention details in the abstract\", \"Lack of specific outcome data regarding fat loss\", \"No mention of the specific dietary protocol described in the claim\"]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 512,
+  "eval_count": 207,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

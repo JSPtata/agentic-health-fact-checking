@@ -1,0 +1,14 @@
+{
+  "profile": "strict-exploratory-migration-v1",
+  "api_calls": 0,
+  "old_code_sha256": "2fba9aefcb34e62c6ac57eae34b6f0c14a5a9af6515505947e06cc091dbc5b9b",
+  "new_code_sha256": "ac0b13ff0792626c9345a5c83c751675704abfe382b59c2c5b145603ab0b0c28",
+  "old_runner_state_sha256": "74069fdb12a11fcc774f799bf5abaebe6045e95d22e728f33bf0e9a6fb518e08",
+  "old_retrieval_state_sha256": "e44d4a38f9ee5ce941463fc9b543f50842e58699d34a1837c2eb03d4c5a9d0e3",
+  "zero_match_evidence_sha256": "6f23a63d20a41bc686cf863e848b27a03f443891e6a6ad311e88945660192e37",
+  "archived_zero_match_evidence": "data/processed/ollama-claim-contract-v1/claims/79443ea88e6b7475/retrieval/evidence-input.zero-match-v3.json",
+  "new_queries": [
+    "(\"meat\"[tiab] OR \"fish\"[tiab] OR \"eggs\"[tiab] OR \"vegetables\"[tiab] OR \"fruit\"[tiab]) AND (\"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab])"
+  ],
+  "scope": "Exploratory component discovery only; original claim and verification requirements unchanged."
+}

@@ -1,0 +1,163 @@
+{
+  "events": [
+    {
+      "key": "40bd2b04d3fc51599d539f1cbffb161c90db3ee0f36384a94beb27689628fdeb",
+      "status": "structure_checked",
+      "prompt_sha256": "3ea86869752868a4c06d919d4b9ea13d213da0f4457f27e08f4997ee37f1e5a5",
+      "response_file": "responses/0001.json"
+    },
+    {
+      "key": "df88e1e7597bc01fa2f4272ac4ee6a194c270688b88c9744f43ee2bec2be5e82",
+      "status": "structure_checked",
+      "prompt_sha256": "71a47ab99054bc122af09ca4eb25f111bad475cd43b5e25408e1ca60a53ad4bb",
+      "response_file": "responses/0002.json"
+    },
+    {
+      "key": "5486a30c39a5e37d85530ec001ff5fe4381773cab743b2a6c2ef76eab59f7267",
+      "status": "structure_checked",
+      "prompt_sha256": "8b1a4f17c70881cb5d6192c679b34ada9be64de658d598ab17e7a3478a54583c",
+      "response_file": "responses/0003.json"
+    },
+    {
+      "key": "21a707caa25caa6dfaf698bd50074ef4598efee9e0b41a853c5a5d6974d5979d",
+      "status": "structure_checked",
+      "prompt_sha256": "4ebad6fb3036610ed15a97b5adaad2b90e45852ef80e6f0d4565ff492c2503c8",
+      "response_file": "responses/0004.json"
+    }
+  ],
+  "outputs": {
+    "40bd2b04d3fc51599d539f1cbffb161c90db3ee0f36384a94beb27689628fdeb": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q4"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q4"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, fruit, vegetables) with no carbohydrates or grains, but the abstract mentions a Mediterranean-style diet with whole grains and olive oil. The claim's intervention excludes grains and processed foods, while the abstract's context includes whole grains. The outcome (cardiovascular events) is not directly measured in the claim, as",
+      "gaps": [
+        "The claim does not specify how fat intake is managed in the intervention (e.g., saturated vs. unsaturated fats).",
+        "The abstract mentions whole grains in the Mediterranean diet, but the claim excludes grains (pasta, rice, tortillas).",
+        "The claim's outcome (rapid fat loss) is not addressed in the abstract, which focuses on cardiovascular events."
+      ]
+    },
+    "df88e1e7597bc01fa2f4272ac4ee6a194c270688b88c9744f43ee2bec2be5e82": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q9",
+          "Q10"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary protocol (meat, fish, eggs, fruit, vegetables only) as a rapid fat loss method, but the abstract focuses on GERD management with dietary triggers and substitutions. No claim context (e.g., GERD, weight loss) is mentioned in the abstract. The abstract does not discuss rapid fat loss from switching to a limited diet; it addresses reflux management with nuanced,",
+      "gaps": [
+        "No mention of rapid fat loss or weight loss as an outcome in the abstract",
+        "No reference to the specific dietary protocol (meat, fish, eggs, fruit, vegetables) as the sole food source",
+        "No context of 'switching' from processed foods to this diet in the abstract"
+      ]
+    },
+    "5486a30c39a5e37d85530ec001ff5fe4381773cab743b2a6c2ef76eab59f7267": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q6",
+          "Q7",
+          "Q8",
+          "Q9"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q6",
+          "Q7",
+          "Q8",
+          "Q9"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary switch (meat, fish, eggs, vegetables, fruit) with no processed foods, carbohydrates, or fats, but the abstract focuses on high protein intake (including processed meats and eggs) being associated with increased diabetes risk. The claim implies rapid fat loss without mentioning diabetes or health outcomes, while the abstract discusses diabetes risk. The claim'",
+      "gaps": [
+        "The claim does not mention diabetes or health outcomes, but the abstract focuses on diabetes risk.",
+        "The claim describes a dietary switch with no processed foods, carbohydrates, or fats, but the abstract examines protein intake in relation to diabetes risk, not weight loss or fat loss.",
+        "The claim states 'lose a lot of fat very, very quickly', but the abstract does not discuss weight loss or fat loss; it focuses on diabetes risk."
+      ]
+    },
+    "21a707caa25caa6dfaf698bd50074ef4598efee9e0b41a853c5a5d6974d5979d": {
+      "exposure": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "outcome": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "context": {
+        "match": "mismatch",
+        "quote_ids": [
+          "Q9"
+        ]
+      },
+      "needs_scope_clarification": true,
+      "reason": "The claim describes a specific dietary protocol (meat, fish, eggs, fruit, vegetables only) with no carbohydrates or grains, but the abstract focuses on blood pressure and cardiovascular risk, not weight loss or fat reduction. The claim's outcome (rapid fat loss) is not addressed in the abstract. The abstract mentions dietary factors affecting blood pressure, but the claim's intervention (eliminat ",
+      "gaps": [
+        "The claim's outcome (rapid fat loss) is not discussed in the abstract",
+        "The abstract does not specify how the dietary protocol in the claim affects blood pressure or cardiovascular risk",
+        "The claim's context (no carbohydrates, grains, etc.) is not explicitly addressed in the abstract"
+      ]
+    }
+  }
+}

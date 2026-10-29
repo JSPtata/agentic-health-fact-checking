@@ -1,0 +1,91 @@
+{
+  "calls": {
+    "extraction/0": {
+      "events": [
+        {
+          "status": "validated",
+          "response": {
+            "message": {
+              "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.\",\n      \"exposure\": \"switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee\",\n      \"outcome\": \"they lose a lot of fat very, very quickly\",\n      \"context\": \"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 609,
+            "eval_count": 187,
+            "transport": {
+              "backend": "gemini",
+              "requested_model": "gemini-3.1-flash-lite",
+              "returned_model": "gemini-3.1-flash-lite",
+              "finish_reason": "STOP",
+              "weights_pinned": false
+            }
+          }
+        }
+      ],
+      "output": {
+        "claims": [
+          {
+            "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+            "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+            "outcome": "they lose a lot of fat very, very quickly",
+            "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together"
+          }
+        ]
+      },
+      "identity": "f9462795320e0cc512715b5656c253135d61cd68503faf6acc2b449992d7fedf"
+    }
+  },
+  "files": {
+    "claims-draft.json": "0a8ca0e6694eedaaab49dcfb3285eec10c68fd9d9ebc306e1079ac9dc2a885a2",
+    "transcript.json": "00b4c2276cc769aaedd51e6cadb60fe21c05a89b5700007d1145af9218f64f36",
+    "claims/79443ea88e6b7475/retrieval/planner-2.json": "f7ba4ce23f9c2321ac6be252f8d4d3dbdcd14d0aa75eb8922c9655aa95984a23",
+    "claims/79443ea88e6b7475/retrieval/planner-1.json": "de7c66db8cf962957311d751c480f1b205e9375cb29723a1a31017fc14b76adb"
+  },
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "status": "review_or_retry_required",
+      "verdict": null,
+      "error": "Two planner attempts consumed; inspect saved concept plans"
+    }
+  ],
+  "binding": {
+    "profile": "local-video-workflow-v1",
+    "source_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+    "source_sha256": "af42bf7b6387139342a619bcd43f1fbfaf4fbb219100e744e1f80297eb3acda2",
+    "input_kind": "transcript",
+    "model": "gemini-3.1-flash-lite",
+    "backend": "gemini",
+    "asr_model": "base",
+    "screen_top_k": 2,
+    "verify_sources": 1,
+    "max_seconds": 300,
+    "code": {
+      "extract_claims.py": "7f25bfd0eeca82de4e49f387d5b99c90cfca1db62da2b692811c00deb252a421",
+      "retrieval_controller.py": "89783a5a39558430f16497ae27088abc22a1e23d08f633bd1ffbbac1e11d701e",
+      "rank_cached_passages.py": "1f4f8a42c62736ac45cf77e2d269a2ad2e2ba3f9a07f8f7604b9ba0a533f2eb0",
+      "screen_relevance_batch.py": "ab6eb5dfbea8f875b850a8e695f98175c86cf0aeeadeb3ce5baeb986d7cb2e53",
+      "prepare_assessment_draft.py": "684e9a382d48a4cab23761314c27ae990dc227ecd4335672708f9e0b9e34bfa1",
+      "apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "claim_workflow.py": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+      "run_video.py": "a4b943ea7a55147bc7287523bcffec3013bd633b76d7bce1776609bbb2b7ad0c",
+      "gemini_backend.py": "62920862cafb41e157865333a9e28eec3ec8c2cd32452e0078163ec925423845",
+      "verification_schemas.py": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+      "verification_tools.py": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+      "verify_claim_agent.py": "bb228ae05e7cd7e232d1bc07496a325cd50abc1fb4eb50d4bf254b5b50c84efb",
+      "local_quote_backend.py": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+      "diagnose_retrieval.py": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+      "assess_source_roles.py": "dfc47f0a9bf803297c74f2d072139824e85fbc343a41bd0f439b33b81d772279",
+      "rerank_cross_encoder.py": "beab1881c94411d97472006dd7ec0ac0da36dc2befeffc3bfee1e4b623f114e1",
+      "adjudicate_claim.py": "8bf845d20f12b5792eb7b737865dbd385ca0c9a3e5265e5e3678c14362858c79"
+    },
+    "versions": {
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2"
+    }
+  },
+  "model_digest": "gemini:remote-unpinned:gemini-3.1-flash-lite"
+}

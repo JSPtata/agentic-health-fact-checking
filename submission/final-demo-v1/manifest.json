@@ -1,0 +1,29 @@
+{
+  "source_report": "data/processed/reviewed-release-v1/final-report.md",
+  "files": {
+    "flowchart.html": "a8a6e14182c13276d9017ac6195fdfe708e8329bb466a7ae1ba530102bf51389",
+    "evaluation-report.md": "f20bec3825c8b7377d5c6a692ee8df665fad3eb7926c50b55dabad4b19fc625d",
+    "workflow-presenter-notes.md": "b3e9c641ceeaf710e29449a2a8e96de8e5b3253cf2cda8743dc8290c25f1f616",
+    "README.md": "223c4f5c36a3ac6abe2daf3d0a623c8b69c082bdac2e434c49ae298e40959f80",
+    "workflow-report.md": "733aa5bf401e4c28c9e6cce7f1af3adcda1105fd465d799cd105cb1c0e112c9d",
+    "demo.html": "0c2c8778143c075457e90c64adde5626b72b4f2e4312dfd66065b56b89b1a398",
+    "workflow.html": "a8a6e14182c13276d9017ac6195fdfe708e8329bb466a7ae1ba530102bf51389",
+    "scripts/evaluate_healthfc_v2.py": "d3ab0ee32bfc5a0de6b08fcc6df91e4627189a11b042f9e5d2000a33e2616870",
+    "scripts/appraise_sources_local.py": "b636e9877fcecc7b095342a1a4e3197d716a998f540b0b060d657c36b5eefcc6",
+    "scripts/evaluate_healthfc.py": "535e759a45263bb4872767ec4d68b35f52a7213fecbf476f03ff6c92bdc32c17",
+    "scripts/evaluate_healthfc_baseline_fresh.py": "16a72b85c518f230e3834f5fa4a83e055aace051d097adb3405c5e05371d8dc8",
+    "evaluation/metrics.json": "bc7cc20cea29ac12f0356e6ad78b998553bc1274e3402483da80eac9538b75f8",
+    "evaluation/state.json": "bb009b2c4004cae3cf6bf6db5000db6b2251878e2d62b42e68bee916900a59f3",
+    "evaluation/sample.json": "1fb5c13e9bd1e0ab45d739eeb7a4e307cfd486aafd484897eafc3e05e6e16b5f",
+    "assets/monochrome.js": "bd654f609a0135ad5e637083068a11a87eb3a53d354faa8fa081ba98f9ae8a47",
+    "assets/monochrome.css": "b472a8d6240f806f44a8478df339624038193eba744737c275186afe00eecf50",
+    "evaluation-comparison/original/metrics.json": "4bb6461be14aadda6db201160d651312debef5f8bbb0868f17281fdf707f471c",
+    "evaluation-comparison/original/state.json": "bac4af0a64eec3dcc5fd7ab63939a9aa8045c991e09a1106c887dbd309e2ba7a",
+    "evaluation-comparison/original/sample.json": "de8af378cbba44f836c2da7cd5e8adb62e0fb59b827ec16412cdeb64262bedd9",
+    "evaluation-comparison/revised/metrics.json": "9d9889c65f5fa97793b0a971c737dab82a715b9acac1b91476171da0f94f5a28",
+    "evaluation-comparison/revised/state.json": "cd83c1cbcfa61793cec16a371c256b899f94448081ec2038ed577453f1bd940f",
+    "evaluation-comparison/revised/sample.json": "8a54778c1ff95af866da8dc2068948c8780944674edd68ff0f347bca6f9155dd"
+  },
+  "demo_mode": "Saved artifacts; no live model requests; classification and workflow results are separate.",
+  "ui_theme": "Monochrome monospace; light/dark modes"
+}

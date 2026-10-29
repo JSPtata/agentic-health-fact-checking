@@ -1,0 +1,10 @@
+{
+  "source": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+  "kind": "transcript",
+  "run": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca",
+  "model": "qwen3:4b",
+  "status": "paused",
+  "log": "/Users/User/Desktop/agentic-health-fact-checking/data/ui-runtime/logs/20261027T182438-fc2445ca.log",
+  "pid": 12572,
+  "exit_code": 2
+}

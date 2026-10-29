@@ -1,0 +1,19 @@
+{
+  "workflow_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/retrieval-summary.json",
+  "workflow_sha256": "b2e1cfee205dca2bd65c1d81c4edfb708300c89f2c06547e20971498d401d9e8",
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "workflow_status": "awaiting_relevance_screening",
+      "status": "passage_and_cross_encoder_ranked",
+      "passage_report": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/bi-encoder/passage-ranking.json",
+      "passage_report_sha256": "8b28e210ece912bbff61f75fb9867a6c8cbfb88dc606790b07f604006710bd25",
+      "source_evidence_sha256": "5788691d5b5fecc0d114a5ca3ed7fd0946b2afbbcda76232c21c7a0b26741bb3",
+      "usable_abstracts": 49,
+      "cross_encoder_report": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/web-runs/20261027T182438-fc2445ca/claims/79443ea88e6b7475/ranking/79443ea88e6b7475d14dceaa774fef6ea283c0d836d30fa1dec85c7961ef3fea/cross-encoder/cross-encoder-ranking.json",
+      "cross_encoder_report_sha256": "9e3ca1f4cab7f6053cfd92158cbc22e34ad25f1265529c0f043d0d557d7878dd"
+    }
+  ],
+  "cross_encoder_requested": true,
+  "scope": "Cached source relevance ranking only; no scientific verdict or review approval."
+}

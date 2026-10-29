@@ -1,0 +1,223 @@
+{
+  "binding": {
+    "dataset_sha256": "6b832bd2a73af47f7a8d9dcd3c307defa962cff3746c26b33866170a406721c8",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "script_sha256": "535e759a45263bb4872767ec4d68b35f52a7213fecbf476f03ff6c92bdc32c17",
+    "sample_ids": [
+      "22",
+      "365",
+      "452",
+      "567",
+      "177",
+      "350",
+      "26",
+      "444",
+      "573",
+      "162",
+      "638",
+      "38",
+      "531",
+      "25",
+      "167",
+      "709",
+      "169",
+      "292",
+      "329",
+      "124",
+      "561",
+      "424",
+      "481",
+      "303",
+      "657",
+      "697",
+      "73",
+      "487",
+      "194",
+      "68"
+    ],
+    "protocol": "HealthFC evidence-provided stratified development pilot; seed42; 10/class"
+  },
+  "rows": [
+    {
+      "id": "22",
+      "gold": 0,
+      "claim": "Can regular intake of cranberry juice or cranberry extract prevent recurrent cystitis in women?",
+      "evidence": "The summarized results show that the regular intake of cranberry products could have a preventive effect. There is also only evidence that cranberry products can prevent bladder inflammation for otherwise healthy women. Overall, there is evidence of a possible preventive effect of cranberry."
+    },
+    {
+      "id": "365",
+      "gold": 2,
+      "claim": "Does taking rosehip powder for rheumatoid arthritis improve symptoms?",
+      "evidence": "In rheumatoid arthritis, the only available study finds a computational advantage for rose hip powder."
+    },
+    {
+      "id": "452",
+      "gold": 1,
+      "claim": "Does the so-called blood group diet have any health benefits?",
+      "evidence": "In theory, therefore, the blood group diet is not plausible. However, the results of the study on MNS blood groups and cholesterol levels are not reliable due to quality deficiencies and do not answer the question about the benefit of AB0 blood group diet [3]. However, the results also showed that the effects of the diet on the measured health parameters did not depend on whether the food matched the respective blood type. Thus, a health benefit of the blood group diet has not been proven to this day, although corresponding nutrition patterns have been propagated for more than 20 years. The results of the study are therefore of little relevance and do not allow for clear conclusions."
+    },
+    {
+      "id": "567",
+      "gold": 2,
+      "claim": "Are there effective alternatives to the breathing mask (CPAP) for sleep apnea?",
+      "evidence": "The authors of an overview of 2013 see such interventions as a possible alternative for those patients who reject the breathing mask: During the day of fatigue they lead to a similar improvement as standard therapy, but they are not so good at reducing breath loss [2]. However, since the breath loss has a decisive influence on subsequent diseases, standard therapy is preferable if possible. Overall, oxygen therapy is significantly less helpful than CPAP [3]. Conclusion For patients who reject standard therapy with breathing mask, there are numerous other treatment options available – but these are not as effective in the decisive symptoms as CPAP."
+    },
+    {
+      "id": "177",
+      "gold": 1,
+      "claim": "Does taking arginine benefit existing cardiovascular disease or does arginine prevent it from developing?",
+      "evidence": "After three months, the results of the two groups were compared and the study authors came to a rather sobering result: In the Arginin group, neither quality of life nor physical resilience of the participants had improved compared to the placebo group. Due to the small number of participants and the short duration of the study, the compatibility of arginine with these data cannot be assessed. From our point of view, it is also questionable how well the results of this study with heart failure sufferers are transferable to people with other types of cardiovascular disease."
+    },
+    {
+      "id": "350",
+      "gold": 1,
+      "claim": "Does an extract from the African black bean (active ingredient 5-hydroxytryptophan) help against lovesickness?",
+      "evidence": "There is no scientific evidence that the preparation can actually relieve mental pain after separation from a beloved partner."
+    },
+    {
+      "id": "26",
+      "gold": 1,
+      "claim": "Does microimmunotherapy improve symptoms of allergies, cancer, joint inflammation, autoimmune diseases, dementia or various viral infections?",
+      "evidence": "None of these studies are meaningful – because they are poorly carried out and the published data are incomplete. They cannot give any indication of the benefits of microimmune therapy. Entitled doubts Since microimmune therapy preparations are highly diluted as homeopathic agents, we have fundamental doubts about the method."
+    },
+    {
+      "id": "444",
+      "gold": 2,
+      "claim": "Does electromagnetic radiation from cell phone towers cause health problems such as headaches or sleep disorders?",
+      "evidence": "Electrosensitivity: Symptoms do not arise from cell phone masts In our extensive search in medical databases we found two overviews, which summarize the results of previously published studies on electrosensitivity sufficiently objectively. The results of the experiments suggest that the reason for headaches and sleep problems were not cell phone poles. The fact that cell phone masts are not responsible for reported concentration problems is even likely, according to the study results. Although less than 200 people took part in the studies, this reduces the expressiveness somewhat – but all three come to the same conclusion: cell phone masts are unlikely to affect the mental performance of electrosensitive people. Therefore, the fact that cell phone masts can cause headaches does not seem to be the case overall."
+    },
+    {
+      "id": "573",
+      "gold": 2,
+      "claim": "Does the active ingredient rivaroxaban (drug Xarelto) have a higher risk of dangerous bleeding than other anticoagulants?",
+      "evidence": "A summary analysis of studies published so far on rivaroxaban in particular also finds overall less fatal bleeding than in the use of vitamin K antagonists (cumarine) [4], although there has been no overall difference in the number of premature deaths. The comparison of rivaroxaban with other factor Xa inhibitors shows only very small differences: According to a recent summary of several meta-analyses, the active substance of Xarelto does not perform best, but the result is uncertain. Overall, these drugs have the same effect as the older vitamin K antagonist treatment, but with a significantly lower risk of bleeding – the risk is almost halved. According to this, the new drugs avoid strokes more effectively than the older ones, with regard to the risk of bleeding there is no difference."
+    },
+    {
+      "id": "162",
+      "gold": 0,
+      "claim": "Does therapeutic dancing help people with Parkinson's improve their movement problems?",
+      "evidence": "Small improvements – perhaps In fact, the summarized results of previous studies suggest that dancing can help with Parkinson's disease – at least a little [1]. Compared to no therapy, dancing improved movement restrictions by around 8 points on this scale. Compared to exercise therapy, dancing improved movement restrictions by around 2 points on this scale."
+    },
+    {
+      "id": "638",
+      "gold": 1,
+      "claim": "Does light freezing help with weight loss?",
+      "evidence": "Much speculation, little knowledge A scientific work taken up by many media does not help with this question [1]. Nevertheless, weight loss was not significantly higher than after the same exercise program at more pleasant temperatures."
+    },
+    {
+      "id": "38",
+      "gold": 2,
+      "claim": "Can low-level laser therapy reduce wrist osteoarthritis pain?",
+      "evidence": "There is a well-made study on wrist arthritis: it showed no difference in efficacy between low-level laser therapy and placebo treatment. This was not the case, the laser treatment could not relieve the pain better than placebo treatment."
+    },
+    {
+      "id": "531",
+      "gold": 2,
+      "claim": "Does coffee affect cancer death risk?",
+      "evidence": "Both studies concluded that coffee consumption has no effect on cancer mortality. In other words, coffee generally does not seem to favor or prevent death through cancer. For breast cancer, prostate cancer, pancreatic cancer and bladder cancer there seems to be no association with the consumption of coffee. Conclusion: Coffee consumption does not seem to affect cancer mortality. They did not detect any influence of coffee on the number of cancer deaths."
+    },
+    {
+      "id": "25",
+      "gold": 1,
+      "claim": "Does the Zisano bracelet strengthen the immune system, increase endurance and performance or reduce fatigue?",
+      "evidence": "Whether such bracelets have an effect, for example whether they can actually increase physical performance or strengthen the immune system, has apparently never been investigated. Bracelets for more performance: studies show ineffectiveness All five studies came to the same conclusion: the bracelets had no effect on the performance or well-being of the subjects. A scientifically plausible explanation as to how exactly such bracelets should develop their effect remains to be found in their suppliers. The studies in detail We could not find any studies on the Zisano bracelet or comparable bracelets with silicon chip."
+    },
+    {
+      "id": "167",
+      "gold": 0,
+      "claim": "Does induction of labor make cesarean sections less necessary than observational waiting?",
+      "evidence": "Less caesarean sections For pregnant women without special risk, an introduction probably means a slightly lower risk for a caesarean section. In figures, according to overview work [1], expressed as follows: With introduction 16.7% of women had a caesarean section Without introduction 18.6% of women had a caesarean section."
+    },
+    {
+      "id": "709",
+      "gold": 0,
+      "claim": "Does hypnosis help with chronic bowel problems?",
+      "evidence": "At first glance, numerous studies indicate that hypnosis therapy is helpful in the case of intestinal problems, even systematic overviews come to this conclusion [1] [2] [3]. A new study from Vienna [3] also demonstrates an improvement in the quality of life by hypnosis therapy after one year, but many patients no longer completed the questionnaire at the end of the study, i.e. In hypnosis (in hypnotic trance), attention is focused primarily on a particular point in which much of the other perceptions and thoughts are hidden. A slight hypnotic trance can also be experienced in everyday life, such as jogging. In hypnosis the patient is not willless, his protective mechanisms also work in trance [5]."
+    },
+    {
+      "id": "169",
+      "gold": 2,
+      "claim": "Does taking supplements with omega-3 fatty acids reduce the risk of heart attack, stroke or other sudden cardiovascular problems?  Does it lower the risk of dying prematurely?",
+      "evidence": "Individuals who had taken additional omega-3 fatty acids suffered a heart attack, stroke or similar acute illness as those who had taken a dummy preparation (placebo) in the course of the study. Omega-3 fatty acids: without effect on the heart and vessels In the summary, the studies showed that omega-3 fatty acids have no influence on the risk of premature death. Also, the intake of additional omega-3 fatty acids did not seem to be able to prolong life."
+    },
+    {
+      "id": "292",
+      "gold": 0,
+      "claim": "Does HPV vaccination reduce the risk of cervical cancer in girls?",
+      "evidence": "According to the results, HPV vaccination reduces the risk of abnormal tissue changes (\"dysplasia\") on the cervix, which may later lead to cancer. However, the results suggest that HPV vaccination will reduce the risk of cancer in the long term. Early detection useful despite vaccination HPV vaccination is likely to reduce the risk of developing cervical cancer. However, the results suggest that HPV vaccination will reduce the risk of cervical cancer."
+    },
+    {
+      "id": "329",
+      "gold": 0,
+      "claim": "Does the probability of dying from cardiovascular disease decrease in people who have already had a heart attack?",
+      "evidence": "A transition to a Mediterranean diet is therefore likely to reduce the risk of having another heart attack within the next three to four years. After about 46 months, total deaths as well as deaths from cardiovascular diseases had occurred significantly less frequently in the group with the Mediterranean diet."
+    },
+    {
+      "id": "124",
+      "gold": 2,
+      "claim": "Does hydroxychloroquine prevent covid-19 infection???",
+      "evidence": "And they are as clear as disappointing: therefore hydroxychloroquine can do nothing against the corona virus. Not suitable for prevention Even a preventive effect does not indicate anything: In studies with healthy individuals, the number of participants who regularly take hydroxychloroquine as well as those without medication [2] was similar. The preventive use of hydroxychloroquine could not protect the subjects from a Covid-19 disease."
+    },
+    {
+      "id": "561",
+      "gold": 1,
+      "claim": "Are tattoo inks harmful to health?",
+      "evidence": "Unknown danger Although it is known for many ingredients that they are carcinogenic or can cause allergies, there are virtually no studies on the long-term health consequences. Where else the dyes in the body get, and whether they are an additional health risk, is also hardly researched. A reliable test to check the allergy risk of tattoo inks is not yet available [2]. The studies in detail There are no meaningful studies on the safety of tattoo colours."
+    },
+    {
+      "id": "424",
+      "gold": 2,
+      "claim": "Does regular consumption of coffee increase the risk of heart disease such as heart attack or stroke?",
+      "evidence": "Their results show: even those who drink coffee regularly should not have an increased risk of being hit by heart attack, stroke and co [1]. It is therefore conceivable that coffee does not increase the probability of dying early due to heart problems or other reasons. Not only does coffee probably not harm the heart: the studies published so far even provide evidence that it could be healthy for the heart in moderate amounts (three to four cups a day) and may reduce the risk of cardiovascular disease. Their results suggest that moderate amounts of coffee (three to four cups) also reduce the risk of premature death from cardiovascular disease or other causes [2.3]. Neither the two systematic survey work [5.6] nor the cohort study found a statistical link between coffee consumption and the occurrence of atrial fibrillation when other factors such as smoking, alcohol consumption or advanced age were taken into account in the evaluation."
+    },
+    {
+      "id": "481",
+      "gold": 2,
+      "claim": "Is wheat lectin, which is found in high amounts especially in whole wheat, harmful to health?",
+      "evidence": "Although there is so far no evidence of the danger of wheat lecithin, which has been part of our diet for millennia, it is claimed via the Internet and the media that it could not only cause intestinal damage in humans. However, for a causal relationship to these diseases there are no tangible indications [5]. Questions to the whole grain All in all, the information from the scientific literature is therefore rather unsatisfactory: the present studies in animals (in vivo) and cells in the test tube (in vitro) [4] do not provide a basis for alarming. Our conclusion Based on the current study situation, a waiver of wheat whole grain products does not seem to make sense. At present, a risk from wheat lecithin is simply not tangible – quite in contrast to the advantages of a balanced diet that contains a lot of whole grain."
+    },
+    {
+      "id": "303",
+      "gold": 0,
+      "claim": "Does flu vaccination reduce the likelihood of getting the flu (influenza)?",
+      "evidence": "Influenza vaccination can also reduce the risk of becoming ill. Race with the virus In the influenza vaccine there are inactivated influenza viruses or parts of the virus cover. The results are sobering, a vaccination can probably only prevent 60 percent of the flu diseases. However, influenza vaccination may reduce the risk of disease by more than half. In fact, it is only poorly investigated how well the flu vaccination protects."
+    },
+    {
+      "id": "657",
+      "gold": 0,
+      "claim": "What are the advantages and disadvantages of vaccinating infants simultaneously with the usual six-dose vaccine (against diphtheria, tetanus, polio, pertussis, hepatitis B, and Haemophilus influenzae B) and a pneumococcal vaccine? (Reader inquiry)",
+      "evidence": "According to a systematic review [ 1 ], the risk of adverse reactions after a combination of six-fold vaccination plus pneumococcal vaccination increases slightly. In summary, the co-administration of pneumococcal and previous six-fold vaccination shows no reduced protection against the pathogens, while the risk of adverse reactions is slightly increased."
+    },
+    {
+      "id": "697",
+      "gold": 0,
+      "claim": "Can injections with the enzyme collagenase straighten fingers bent by Dupuytren's disease without surgery? (Reader inquiry)",
+      "evidence": "Result: Collagenase with temporary efficacy... 3 smaller [ 2, 4, 5 ] and a larger randomized-controlled study (the latter with around 300 participants [ 6 ]) demonstrate the principle efficacy of collagenase injections in advanced Dupuytren's disease. ... and very common side effects Undesirable side effects occurred in almost all patients [ 5, 6 ]."
+    },
+    {
+      "id": "73",
+      "gold": 1,
+      "claim": "Does thyme help against cough?",
+      "evidence": "We couldn't find a single clinical trial that investigated exclusively thyme for an effect against cough. Conjectures without evidence Although it is not proven that ingredients of the thyme can actually relieve cough, it is also not refuted. However, there is no scientific evidence to date that the mucus solution itself has a relieving or shortening effect on cough [7,8]. Therefore, it cannot be said directly whether thyme alone can relieve cough."
+    },
+    {
+      "id": "487",
+      "gold": 1,
+      "claim": "Is a gluten-free diet recommended for people who do not have celiac disease?",
+      "evidence": "Whether gluten itself does not actually cause digestive problems, if one does not suffer from celiac disease, has to be examined better in larger studies. Hardly surprising, there are no solid long-term studies on healthy individuals on the risks of a gluten-free diet. Currently, there are no convincing studies that argue for the absence of gluten by healthy people. So we currently do not know whether a gluten-free diet has long-term advantages. Overall, the studies conducted so far on gluten-free nutrition in people without celiac disease are not meaningful."
+    },
+    {
+      "id": "194",
+      "gold": 0,
+      "claim": "Does platelet-rich plasma therapy (autologous blood therapy) reduce pain in osteoarthritis of the knee joint?",
+      "evidence": "Less pain possible Treatment may reduce knee pain better than sham treatment, but the effect is likely to be low. Treatment can cause the function of a joint to be maintained for longer, wear can be slowed down, or pain can simply be improved."
+    },
+    {
+      "id": "68",
+      "gold": 1,
+      "claim": "Can cold showers, cold baths or cold water treading according to Kneipp prevent colds and respiratory infections in adults?",
+      "evidence": "After evaluating the best available studies, we have come to the conclusion that the question is simply not well enough to speak out for or against effectiveness. These studies, too, cannot demonstrate or exclude any effect."
+    }
+  ]
+}

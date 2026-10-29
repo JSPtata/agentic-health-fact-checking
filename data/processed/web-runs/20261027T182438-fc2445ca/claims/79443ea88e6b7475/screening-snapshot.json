@@ -1,0 +1,257 @@
+{
+  "schema_version": "checkpoint-screening-review-v1",
+  "recorded_events": [
+    {
+      "key": "8e747b09ee0c291ed728a3b9f1522a26c40dd6cd7e9ce9cf990a462d4dafac6f",
+      "status": "invalid_output",
+      "prompt_sha256": "fa046cb9c6a3e744252a0095429d4c8aa9fbb3225c85ad900b9d071c4415b5b5",
+      "response_file": "responses/0001.json",
+      "error": "Each gap must contain 1-240 characters"
+    },
+    {
+      "key": "8e747b09ee0c291ed728a3b9f1522a26c40dd6cd7e9ce9cf990a462d4dafac6f",
+      "status": "structure_checked",
+      "prompt_sha256": "8340b1b76678874f20b3676494c1f1659a309ac0f2af96065a8e9061bda7524a",
+      "response_file": "responses/0002.json"
+    },
+    {
+      "key": "3fe19a003cc3132a626b3716f560bcd52486bed944690d28b02209744258c6d0",
+      "status": "structure_checked",
+      "prompt_sha256": "60fc5118933569b5d93841d53b338ee10baa7a833683c5e0fa3fcf07c7581d6c",
+      "response_file": "responses/0003.json"
+    },
+    {
+      "key": "46f73b0d150733b0ca5c624489a1769544d6127a53c1830f735774d41506752f",
+      "status": "structure_checked",
+      "prompt_sha256": "d8845f9b8daf04ae1116741b58bd18b3e1d00fcc3e64407fd60e178c2c712df0",
+      "response_file": "responses/0004.json"
+    }
+  ],
+  "claims": [
+    {
+      "claim": {
+        "claim_text": "You can eat meat, fish, eggs, fruit, and vegetables. You're not going to eat bread, pasta, rice, tortillas, anything else. If it's not in that short list, water, coffee, or tea are fine. What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+        "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit",
+        "outcome": "lose a lot of fat",
+        "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+        "claim_id": "nutrition-01-c001"
+      },
+      "sources": [
+        {
+          "source_id": "S7511c6261360dff3",
+          "source": {
+            "text": "PURPOSE: To review current research and recommendations on weight loss and weight control and provide suggestions for health care providers who furnish weight management counseling.\n\nDATA SOURCES: Scientific publications, clinical guidelines, and government sources.\n\nCONCLUSIONS: Research reaffirms the long-held understanding that weight loss can be accomplished only through a reduction in the number of calories consumed and an increase in exercise. Weight maintenance requires life-long behavioral change combining moderate exercise, lower fat intake, increased fruit and vegetable consumption, as well as social support. Fad diets and medications are not the answer to long-term weight maintenance.\n\nIMPLICATIONS FOR PRACTICE: The essential components of a weight loss or weight management program include: calorie reduction of 300-500 calories per day, appropriate exercise, variety in food choices, increased consumption of grains, fruits, and vegetables, and reduction of fat to no more than 30% of daily calories. Clients should be referred to dietitian and exercise consultants as needed.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "11930391",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/11930391/",
+              "title": "A review of current weight management: research and recommendations.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Review"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2001 Jan"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-27T12:55:44.375497+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                2
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "7eb67b28d75de6d7c41eebdf753334ed7e1f32a943d1efffede0413fe17b3774",
+              "ranking_positions": {
+                "bi_encoder": 11,
+                "cross_encoder": 1
+              },
+              "id": "S7511c6261360dff3",
+              "text_sha256": "7eb67b28d75de6d7c41eebdf753334ed7e1f32a943d1efffede0413fe17b3774"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated",
+          "screening_assessment": {
+            "exposure": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4"
+              ]
+            },
+            "outcome": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q5",
+                "Q6",
+                "Q7"
+              ]
+            },
+            "context": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary protocol (meat, fish, eggs, fruit, vegetables only) with no carbohydrates or grains. The abstract mentions calorie reduction, exercise, and grains/fruits/vegetables but does not specify a strict elimination of grains or carbohydrates. The claim's 'no bread, pasta, rice, tortillas' is not addressed in the abstract. The abstract does not discuss rapid fat loss,",
+            "gaps": [
+              "Abstract does not specify elimination of grains or carbohydrates as in claim",
+              "Abstract does not mention rapid fat loss as claimed",
+              "Abstract does not address the claim's specific dietary restrictions (no bread, pasta, rice, tortillas)"
+            ]
+          }
+        },
+        {
+          "source_id": "S24b24152f60595e6",
+          "source": {
+            "text": "Background: The energy content of whole, fresh fruit derives primarily from simple sugars, which are currently under heightened scrutiny for their potential contribution to obesity and chronic disease risk. Yet fruit also has a relatively low energy density, moderate palatability/reward value, and high fiber content, which together may limit energy intake. Although reasoned arguments can be made that fruit is fattening or slimming, the question is best resolved empirically. Methods: Methods were preregistered with PROSPERO (CRD42018111830). The primary outcome is the impact of whole, fresh fruit consumption on measures of adiposity including body weight in randomized controlled trials (RCTs). Secondary outcomes are the impact of whole, fresh fruit consumption on energy intake in RCTs, and the association between whole, fresh fruit consumption and changes in measures of adiposity in prospective observational studies. CENTRAL and PubMed databases were searched through October 2018. Cochrane risk of bias tool was used to assess risk of bias in RCTs, and the GRADE method was used to judge and convey the certainty of conclusions. Reporting follows PRISMA guidelines. Results: RCTs, and particularly those of higher quality, suggest that increasing whole, fresh fruit consumption promotes weight maintenance or modest weight loss over periods of 3-24 weeks (moderate certainty), with limited evidence suggesting that a high intake of fruit favors weight loss among people with overweight or obesity. Consistent with this, single-meal RCTs suggest that consuming whole, fresh fruit tends to decrease energy intake, particularly when consumed prior to a meal or when displacing more energy-dense foods (moderate certainty). Prospective observational studies suggest that habitually higher fruit intake is not associated with weight change, or is associated with modest protection against weight gain, over five or more years. Conclusions: Current evidence suggests that whole, fresh fruit consumption is unlikely to contribute to excess energy intake and adiposity, but rather has little effect on these outcomes or constrains them modestly. Single-meal RCTs, RCTs lasting 3-24 weeks, and long-term observational studies are relatively consistent in supporting this conclusion. Whole, fresh fruit probably does not contribute to obesity and may have a place in the prevention and management of excess adiposity.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "31139631",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31139631/",
+              "title": "Impact of Whole, Fresh Fruit Consumption on Energy Intake and Adiposity: A Systematic Review.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Systematic Review",
+                "Journal Article"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2019"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-27T12:55:44.375497+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                2
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "03a4e039fea3e533777ee31afda5a79ffff9d8b82e36a9ce1f94a9f6662c34a3",
+              "ranking_positions": {
+                "bi_encoder": 1,
+                "cross_encoder": 2
+              },
+              "id": "S24b24152f60595e6",
+              "text_sha256": "03a4e039fea3e533777ee31afda5a79ffff9d8b82e36a9ce1f94a9f6662c34a3"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated",
+          "screening_assessment": {
+            "exposure": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4"
+              ]
+            },
+            "outcome": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+              ]
+            },
+            "context": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary intervention (exclusively meat, fish, eggs, fruit, vegetables, water, coffee, tea) with no mention of processed foods, carbohydrates, or fats. The abstract focuses on whole, fresh fruit consumption and its impact on weight, energy intake, and adiposity in RCTs and observational studies. The claim's intervention is not explicitly covered by the abstract, which",
+            "gaps": [
+              "The abstract does not address the specific dietary intervention described in the claim (exclusively meat, fish, eggs, fruit, vegetables, water, coffee, tea).",
+              "The claim mentions 'switching' from processed foods and excess carbohydrates/fats, but the abstract does not discuss dietary transitions or comparisons with such interventions.",
+              "The claim states 'lose a lot of fat very quickly', but the abstract does not provide evidence for rapid fat loss (e.g., within days or weeks) as the claim suggests."
+            ]
+          }
+        },
+        {
+          "source_id": "Sc1bf0151014957d5",
+          "source": {
+            "text": "BACKGROUND/OBJECTIVES: Direct evidence for the effects of vegetable intake on weight loss is qualified. The study aimed to assess the effect of higher vegetable consumption on weight loss.\n\nSUBJECTS/METHODS: A single blind parallel controlled trial was conducted with 120 overweight adults (mean body mass index=29.98 kg/m(2)) randomised to two energy deficit healthy diet advice groups differing only by doubling the serving (portion) sizes of vegetables in the comparator group. Data were analysed as intention-to-treat using a linear mixed model. Spearmans rho bivariate was used to explore relationships between percentage energy from vegetables and weight loss.\n\nRESULTS: After 12 months, the study sample lost 6.5±5.2 kg (P<0.001 time) with no difference between groups (P>0.05 interaction). Both groups increased vegetable intake and lost weight in the first 3 months, and the change in weight was significantly correlated with higher proportions of energy consumed as vegetables (rho=-0.217, P=0.024). Fasting glucose, insulin and triglyceride levels decreased (P<0.001 time) and high-density lipoprotein cholesterol levels increased (P<0.001 time), with no difference between groups. Weight loss was sustained for 12 months by both groups, but the comparator group reported greater hunger satisfaction (P=0.005).\n\nCONCLUSIONS: Advice to consume a healthy low-energy diet leads to sustained weight loss, with reductions in cardiovascular disease risk factors regardless of an emphasis on more vegetables. In the short term, consuming a higher proportion of the dietary energy as vegetables may support a greater weight loss and the dietary pattern appears sustainable.",
+            "metadata": {
+              "kind": "pubmed_abstract",
+              "pmid": "24667750",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/24667750/",
+              "title": "Weight loss effects from vegetable intake: a 12-month randomised controlled trial.",
+              "organization": "PubMed record",
+              "publication_types": [
+                "Journal Article",
+                "Randomized Controlled Trial",
+                "Research Support, Non-U.S. Gov't"
+              ],
+              "dates_as_reported": {
+                "journal_pubdate": "2014 Jul"
+              },
+              "correction_notices": [],
+              "retrieved_at": "2026-10-27T12:55:44.375497+00:00",
+              "text_scope": "abstract_only",
+              "matched_queries": [
+                2
+              ],
+              "abstract_available": true,
+              "abstract_sha256": "db0cb12205c70dfc2bfe40f7ce99a6103ef6143adefb87524be0d8afc85232cf",
+              "ranking_positions": {
+                "bi_encoder": 4,
+                "cross_encoder": 3
+              },
+              "id": "Sc1bf0151014957d5",
+              "text_sha256": "db0cb12205c70dfc2bfe40f7ce99a6103ef6143adefb87524be0d8afc85232cf"
+            }
+          },
+          "status": "provisional_model_screen",
+          "label": "likely_unrelated",
+          "screening_assessment": {
+            "exposure": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q2",
+                "Q3",
+                "Q4"
+              ]
+            },
+            "outcome": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q5",
+                "Q6",
+                "Q7",
+                "Q8"
+              ]
+            },
+            "context": {
+              "match": "mismatch",
+              "quote_ids": [
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5"
+              ]
+            },
+            "needs_scope_clarification": true,
+            "reason": "The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) with no processed foods, carbohydrates, or fats, but the abstract focuses on increasing vegetable intake within a healthy low-energy diet without excluding other food groups. The claim's 'no processed foods' and 'no carbohydrates/fats' are not reflected in the study's context (Q2: 120 overweight adults with a",
+            "gaps": [
+              "The claim does not specify the exclusion of processed foods, carbohydrates, or fats, which are central to the claim's intervention.",
+              "The abstract does not restrict the intervention to only meat, fish, eggs, vegetables, and fruit; it includes a healthy low-energy diet with increased vegetable portions."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

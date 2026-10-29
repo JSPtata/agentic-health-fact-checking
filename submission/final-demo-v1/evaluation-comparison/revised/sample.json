@@ -1,0 +1,223 @@
+{
+  "binding": {
+    "dataset_sha256": "6b832bd2a73af47f7a8d9dcd3c307defa962cff3746c26b33866170a406721c8",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "script_sha256": "d3ab0ee32bfc5a0de6b08fcc6df91e4627189a11b042f9e5d2000a33e2616870",
+    "sample_ids": [
+      "24",
+      "401",
+      "466",
+      "616",
+      "184",
+      "361",
+      "29",
+      "489",
+      "633",
+      "168",
+      "656",
+      "41",
+      "585",
+      "28",
+      "173",
+      "744",
+      "176",
+      "305",
+      "370",
+      "161",
+      "579",
+      "462",
+      "548",
+      "320",
+      "673",
+      "741",
+      "80",
+      "500",
+      "206",
+      "74"
+    ],
+    "protocol": "HealthFC evidence-provided stratified development pilot; seed42; 10/class"
+  },
+  "rows": [
+    {
+      "id": "24",
+      "gold": 0,
+      "claim": "Can extract from St. John's wort relieve the symptoms of depression? Is it similarly effective as drugs against depression (antidepressants)?",
+      "evidence": "St John's wort: effective in mild to moderate depression Probably yes. In mild to moderate depression, St John's wort preparations probably work better than placebo. St John's wort preparations are probably as good as antidepressants. St. John's wort and antidepressants can relieve the discomfort, but the depression can probably not cure for good."
+    },
+    {
+      "id": "401",
+      "gold": 2,
+      "claim": "Does taking DHEA have an anti-aging effect by increasing the physical and mental well-being of older people?",
+      "evidence": "Many knowledge gaps Our conclusion: for none of these promises there is scientific evidence. They do not suggest an advantage by taking DHEA. In most studies, it made no difference whether participants took DHEA or a dummy medication. No study could have a positive effect on the quality of life compared to a sham drug [3,4]. In the event that DHEA should actually have a positive effect: it is not very likely that the hormone will bring a big difference, which will have a significant impact on the daily life of older people."
+    },
+    {
+      "id": "466",
+      "gold": 1,
+      "claim": "Do other xylitol-containing products (e.g. chewing gums, sweets, mouth rinses) reduce the risk of caries in addition to normal dental care?",
+      "evidence": "Tooth-friendly sweetness with xylite In addition to good oral hygiene, the use of fluoride in tooth creams, for example, can help to strengthen the enamel and thus make it more resistant to caries. Xylite is said to have a direct \"anti-karies effect\" as it inhibits the growth of caries bacteria. Theoretically, it is plausible that xylite makes the teeth more resistant to caries bacteria. It is therefore important to ask whether xylite not only theoretically, but also in practical use in addition to normal dental care leads to fewer caries. Poor study situation on birch sugar A systematic review of studies on the long-term use of xylite-containing products in children and adults has resulted in a sobering result [1]: According to this, many studies have more or less strong methodological deficiencies, which restricts their significance."
+    },
+    {
+      "id": "616",
+      "gold": 2,
+      "claim": "Does less than 7h of sleep daily increase mental performance?",
+      "evidence": "Already six hours of sleep reduce brain performance The results of a small randomized-controlled study [1] clearly contradict the claim of performance-enhancing sleep loss. After only a few nights it became apparent: the shorter the participants could sleep at night, the worse they did in the tests compared to the group with eight hours of sleep. The performance of the sleep deficit group was significantly worse after five days compared to the control group, although the impact is limited by the small size of the control group. This shows that lack of sleep actually seemed to be the cause of the worse mental performance. Overall, if you sleep only six or less hours per night, you will hardly be wiser, but it seems to impair your mental performance."
+    },
+    {
+      "id": "184",
+      "gold": 1,
+      "claim": "Can Neuro-Socks relieve pain or improve balance and stability?",
+      "evidence": "Thus, how the neuro-socks should relieve pain or promote stability and strength through touch stimuli on the sole of the foot was not comprehensible to us on the usual research path. However, when we look more closely, it quickly becomes clear from our point of view that these studies have no significance. However, the evaluation is incomplete and does not allow any conclusions. Since essential information on the course of the study is missing, this result is neither comprehensible nor trustworthy."
+    },
+    {
+      "id": "361",
+      "gold": 1,
+      "claim": "Does curcumin protect healthy people from mental impairment or even from developing dementia?",
+      "evidence": "Studies with turmeric lack of meaningfulness Impressive evidence for effectiveness or at least promising evidence we could not find in any study. In the studies on the prevention of dementia [1-3], the results were contradictory. Contradictory prevention results Two studies [1,2] found positive effects of turmeric only in some, but not in all tests. The only conclusion that can be drawn here on the subject of dementia prevention: contradictory."
+    },
+    {
+      "id": "29",
+      "gold": 1,
+      "claim": "Do spermidine supplements or a spermidine-rich diet reduce the risk of Alzheimer's disease and other forms of dementia? Do they help with existing dementia?",
+      "evidence": "Spermidin studies: not enough as evidence of efficacy Even if both studies had come to overwhelmingly positive results, we would still have concerns about their significance. Spermidine, which is additionally absorbed by food, is not sufficiently researched at the present time. The number of participants is low and the risk is high that the results are not transferable to reality. We do not consider the study to be meaningful. Results: Both the spermidine group and the comparator group had fewer dementia symptoms and better mental performance at the end of the study."
+    },
+    {
+      "id": "489",
+      "gold": 2,
+      "claim": "Does consumption of dairy products in middle and advanced age protect against bone fractures?",
+      "evidence": "Milk and dairy products no protection against broken bones Healthy bones need calcium, and milk contains a lot of it. But the consumption of calcium-rich dairy products alone is not enough for strong bones. An analysis of all relevant studies up to 2010 speaks more clearly: The results indicate that dairy products have no influence on the probability of developing a fracture of the thigh neck at an age of over 40 years [1] A summary of those studies published until 2015 also comes to the same conclusion [1a].Nevertheless, it is still too early to provide clear evidence. However, it also indicates that dairy products are ineffective in preventing bone fractures [2]. Effect at a young age unclear Whether the consumption of dairy products in youth can influence the probability of bone fractures in old age is not sufficiently investigated at present."
+    },
+    {
+      "id": "633",
+      "gold": 2,
+      "claim": "Do air ions cause an improvement of asthma??",
+      "evidence": "Compared to asthma patients who were exposed to dummy treatment, actual therapy with air ionization devices did not show any improvement in asthma symptoms or lung function."
+    },
+    {
+      "id": "168",
+      "gold": 0,
+      "claim": "Does the number of deliveries with a vacuum cup and forceps remain similar with induction and observational waiting???",
+      "evidence": "Due to the artificial triggering of the birth a little less stays in an intensive care unit are necessary for the newborns."
+    },
+    {
+      "id": "656",
+      "gold": 1,
+      "claim": "Do braces treatments have preventive medical benefits in addition to aesthetic ones?",
+      "evidence": "At present, it is not yet possible to assess all the health consequences of dental regulation, neither the positive nor the negative. The result was somewhat devastating for orthodontics: no studies were found to investigate long-term efficacy, nor any that dealt with general oral health: \"Whether remedying tooth defects is an effective prerequisite for maintaining natural toothing cannot be answered,\" says the summary. It is not clear when there is a need for regulation at all (\"research is almost completely lacking\"), nor how the risk of caries or the breakdown of the tooth root are affected. Adverse reactions and long-term consequences are therefore far too little researched. There is no indication of a risk from regulation, nor that dental regulation can prevent or treat diseases of the jaw joints [7] [8]."
+    },
+    {
+      "id": "41",
+      "gold": 2,
+      "claim": "Does CBD (cannabidiol) relieve symptoms of mild to moderate covid-19 disease?",
+      "evidence": "We can't say with absolute certainty that CBD is ineffective at Covid-19, but we think it is reasonably probable. In addition, there is evidence from other studies that CBD may even increase the susceptibility to infection [4]. Although she appears in some media reports, the report is simply wrong that the researchers had demonstrated an anti-corona effect of CBD in their study: According to the research team, CBD had no effect on the corona virus in the experiments. No benefit from CBD After 28 days, the study team took stock: Overall, the participants of the CBD group felt no better than those of the placebo group."
+    },
+    {
+      "id": "585",
+      "gold": 2,
+      "claim": "Can dowsers find harmful soil zones or water veins?",
+      "evidence": "Of three known studies in this direction, however, no supporting results are available. One of these three studies was carried out according to strict scientific guidelines – it finds no connection between harmful zones and an influence on skin resistance [3]. In the three studies found [6] [7] [8], dowsing rodents could not find artificially laid water veins more frequently than chance allows.The results of the studies are more similar to those of a statistical random experiment – according to the motto: Every blind chicken finds a grain. Furthermore, there were no large concordances of the randomly found water veins within or between the studies."
+    },
+    {
+      "id": "28",
+      "gold": 1,
+      "claim": "Does pine wood improve sleep?",
+      "evidence": "So there is no indication that the pine wood improves sleep. The importance of these laboratory measurements for the sleep of the participants is unclear – even if the researchers interpret them as positive effects of the circling bed. Whether a pine bed actually improves sleep would have to study more rigorous studies carried out according to scientific criteria on significantly more subjects in the future.The studies in detail [1,2] Grote et al."
+    },
+    {
+      "id": "173",
+      "gold": 0,
+      "claim": "Do preparations with unsaponifiable components of avocado and soybean oils (ASU) help against limitations and pain in osteoarthritis of the knee joint?",
+      "evidence": "The study team reports that in some of the subjects the pain and movement restrictions improved a little – in those with a knee arthritis and only a maximum of 6 months observation period. In case of osteoarthritis in the knee, preparations with avocado and soya oil can probably alleviate the discomfort – at least in the short term. Participants with knee arthrosis were likely to benefit from the therapy – and to a noticeable extent."
+    },
+    {
+      "id": "744",
+      "gold": 0,
+      "claim": "Do milk or dairy products promote prostate cancer?",
+      "evidence": "Intestinal cancer and bladder cancer risk reduced For some types of cancer, the consumption of large amounts of milk and dairy products seems to be able to reduce the risk of cancer. Men who claimed to have consumed a great deal of milk and dairy products have, over the years, been less likely to have these types of cancer than men who had little milk-containing food. At least for cancer in the colon and the rectum, the results show a direct connection with the amount of milk product: the more milk and dairy products the study participants consumed, the greater the protection effect. A potentially increased prostate risk due to very high milk and dairy consumption is thus opposed to a likely reduction in the risk of colorectal cancer. There is also the possibility that dairy products will reduce the likelihood of bladder cancer."
+    },
+    {
+      "id": "176",
+      "gold": 2,
+      "claim": "Can taking chondroitin relieve osteoarthritis pain or improve mobility in the long term?",
+      "evidence": "However, studies so far probably do not indicate that chondroitin can help people with osteoarthritis. The combined research results [1-9] show that chondroitin intake probably does not improve pain or mobility. However, the summarized results of previous studies show that also the combination of chondroitin and glucosamine may not relieve symptoms of osteoarthritis [1,4,6,7,9]. The result is similar in all nine cases: a noticeable improvement of the symptoms due to chondroitin is unlikely."
+    },
+    {
+      "id": "305",
+      "gold": 0,
+      "claim": "Does frankincense help with painful joint wear (osteoarthritis)?",
+      "evidence": "Their results are cautiously optimistic: Incense could relieve pain in worn joints and possibly improve restrictions in everyday life. Similar results, but a lot of criticism The results of the four studies show all in the direction of pain relief and improvement of the restriction in everyday life."
+    },
+    {
+      "id": "370",
+      "gold": 0,
+      "claim": "Does ointment with comfrey help against back pain and knee pain better than a placebo?",
+      "evidence": "In case of back pain [1] and knee arthrosis [2] the plant extract obtained from legwell seems to help better than a sham medication (placebo). With the legwell ointment, the pain intensity decreased more than with placebo."
+    },
+    {
+      "id": "161",
+      "gold": 2,
+      "claim": "Do people with blood group AB have a higher risk of developing dementia?",
+      "evidence": "The result: None of the four known blood groups were remarkably common among people with dementia. The four blood groups A, B, AB and 0 were similarly distributed among dementia patients as among the healthy average population. Blood type AB: no panic However, bad results in thinking and memory tasks do not automatically mean that dementia begins. The study therefore provides no indication that the blood type was directly responsible for the mental impairments. The direct conclusion that blood type AB increases the risk of mental impairment is not confirmed by the results."
+    },
+    {
+      "id": "579",
+      "gold": 1,
+      "claim": "Does alpha lipoic acid help prevent or treat Alzheimer's disease?",
+      "evidence": "Thus, we do not know whether alpha lipoic acid can mitigate the disease or even protect it from Alzheimer's disease [1]. Due to the few existing observational studies, they could not draw any conclusions or even make recommendations for the intake of alpha lipoic acid. So we have no indication whether the intake of alpha lipoic acid by healthy people (from food, as a dietary supplement) can prevent Alzheimer's from breaking out at all."
+    },
+    {
+      "id": "462",
+      "gold": 2,
+      "claim": "Can washing hands with antibacterial soaps or wash lotions containing triclosan or triclocarban prevent the risk of contracting diseases in the household?",
+      "evidence": "Antibacterial soaps: no better than normal soap However, washing with normal soap is quite enough. Even if manufacturers want us to believe it, many hand soaps or washing lotions marketed as \"antibacterial\" do not, as has been proven, reduce the risk of contagion with diseases in the normal population better than ordinary soaps. There is no scientific evidence that antibacterial soaps help better against the spread of diseases than normal soap. In neither of the two studies, the use of antibacterial soap resulted in more contagious diseases than conventional soaps. For the average household, however, it is very likely that antibacterial soaps do not better protect against diseases than ordinary hand soaps."
+    },
+    {
+      "id": "548",
+      "gold": 2,
+      "claim": "Does the risk of food allergy decrease if babies are fed potentially allergenic foods (cow's milk, peanuts, chicken egg) as late as possible for the first time?",
+      "evidence": "The early feeding of baby-appropriately prepared peanuts seems to have reduced the risk of allergy. If children in a study already received these foods at the age of three months, they did not have a higher risk of food allergy than children who were only fed at the age of six months [3]. If a woman tries to avoid theoretically allergic foods during pregnancy or breast-feeding, this does not seem to reduce her child's allergy risk [6]. Whether the risk of allergies even decreases if babies are fed appropriate foods as early as possible is unclear for most foods. According to another review, three further studies show that early contact with cow's milk is unlikely to make infants more susceptible to milk allergy [5]."
+    },
+    {
+      "id": "320",
+      "gold": 0,
+      "claim": "Can Botox injections prevent migraine attacks?",
+      "evidence": "Botox – no great help According to studies carried out so far, syringe treatment with Botox is likely to help. This means that with Botox the migraine is not left out, the number of seizures is only reduced a little. Overall, Botox seems to be able to reduce the number of monthly migraine days by an average of two days."
+    },
+    {
+      "id": "673",
+      "gold": 0,
+      "claim": "Can stress promote dementia?",
+      "evidence": "However, according to the Internet magazine Vorarlberg Online, stress is also the most common reason for the emergence of dementia. However, studies suggest that permanent performance pressure as one of many factors could be partly responsible for the development of age dementia [1] [2] [3] [4]. This suggests that the subjectively perceived stress level is more decisive for the risk of dementia than the actual workload. Diabetes, depression, elevated cholesterol levels and smoking are among the factors that could also favour Alzheimer's disease [6]."
+    },
+    {
+      "id": "741",
+      "gold": 0,
+      "claim": "Can oral vein products containing herbal active ingredients such as rutosides, hidrosmin, diosmin, extracts of horse chestnut seed and pine bark, Centella asiatica or grape seed extract or the synthetic substances calcium dobesilate or aminaftone relieve symptoms such as itching, restless or swollen legs, pain and cramps in people suffering from varicose veins or chronic venous insufficiency?",
+      "evidence": "But unfortunately, there is currently no sound scientific evidence that the externally applicable means could alleviate venous ailments [1]. Despite the positive trend that emerges in the corresponding studies, it is currently completely unclear whether the venous agents can affect the progression of chronic venous weakness. Whether varicose veins-contaminated legs help a therapy with cyanoacrylate – a kind of superglue intended to seal the affected vein – is currently unclear, as Medizin-transparent.at has already illuminated in its own article. After most studies focused on symptoms such as itching or tension in the legs, we cannot assess whether the venous products for swallowing could slow the progression of chronic vein weakness."
+    },
+    {
+      "id": "80",
+      "gold": 1,
+      "claim": "Do saline nasal rinses and nasal sprays or inhaling with steam from saline solution help with colds?",
+      "evidence": "It is still unclear whether they have a positive effect on colds. Whether salt water – whether as a rinsing, inhalation or spray – can relieve the discomfort of colds or shorten the disease remains unclear. So whether salt water helps the nose with colds, we can't say."
+    },
+    {
+      "id": "500",
+      "gold": 1,
+      "claim": "Do apples help with smoking cessation?",
+      "evidence": "However, it is open which ingredients of apples should take the pleasure of tormenting – scientific evidence for this claim is missing. However, apples do not appear in this context and in evidence-based recommendations [a], at least not as an aid. However, the effects are small, and whether the apple taste is responsible can only be speculated. On the other hand, it is not researched whether the apple really takes the appetite for the cigarette."
+    },
+    {
+      "id": "206",
+      "gold": 0,
+      "claim": "Does EMDR work similarly to exposure therapy, another well-studied form of psychotherapy for the symptoms of post-traumatic stress disorder???",
+      "evidence": "Perhaps as effective as established therapy We have also researched how well EMDR therapy works compared to well-established exposure therapy – a common form of psychotherapy for people with post-traumatic stress disorder. There is evidence that EMDR works similarly well as established exposure therapy, i.e. The comparison of EMDR and cognitive behavioral therapy suggests that both forms of therapy help similarly well."
+    },
+    {
+      "id": "74",
+      "gold": 1,
+      "claim": "Does coenzyme Q10 relieve muscle discomfort during treatment with statins?",
+      "evidence": "In seven studies, the coenzyme Q10 group was no better than the placebo group. When the research team removed this study from the overall evaluation, the remaining studies came together to a relatively similar result: Coenzyme Q10 does not help better than a sham medication."
+    }
+  ]
+}

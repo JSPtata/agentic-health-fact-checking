@@ -1,0 +1,17 @@
+{
+  "claims": [
+    {
+      "claim_id": "nutrition-01-c001",
+      "claim": {
+        "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+        "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+        "outcome": "they lose a lot of fat very, very quickly",
+        "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+        "claim_id": "nutrition-01-c001"
+      },
+      "candidate_reports": [
+        "/Users/User/Desktop/agentic-health-fact-checking/data/processed/gemini-validated-planner-v1/claims/79443ea88e6b7475/assessment-reviewed.json"
+      ]
+    }
+  ]
+}

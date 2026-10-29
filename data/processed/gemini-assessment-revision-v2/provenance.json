@@ -1,0 +1,73 @@
+{
+  "profile": "claim-criteria-draft-v1",
+  "claim_id": "nutrition-01-c001",
+  "assessment_sha256": "f0da3d2d215ca6966802234b11b736901d2ae992a444c7a214d0dbfb60019d16",
+  "snapshot_sha256": "51442337adc64825162b124a61364cd2b8cfb35e668f078241d68d37a6f2eae6",
+  "historical_screening_attempts": 2,
+  "verification_attempts": 1,
+  "source_snapshots": {
+    "PMID:16916310": {
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    }
+  },
+  "source_metadata": {
+    "PMID:16916310": {
+      "kind": "pubmed_abstract",
+      "pmid": "16916310",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16916310/",
+      "title": "Health promotion when the 'vaccine' does not work.",
+      "organization": "PubMed record",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article",
+        "Review"
+      ],
+      "dates_as_reported": {
+        "journal_pubdate": "2006 Aug"
+      },
+      "correction_notices": [],
+      "retrieved_at": "2026-10-26T07:20:28.793522+00:00",
+      "text_scope": "abstract_only",
+      "matched_queries": [
+        1
+      ],
+      "abstract_available": true,
+      "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+      "ranking_positions": {
+        "bi_encoder": 6,
+        "cross_encoder": 2
+      },
+      "id": "S8acb806431d3cd51",
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    }
+  },
+  "proposed_source_facts": {
+    "16916310": {
+      "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+      "rationale": "{\"design\": \"Review and case history analysis\", \"population\": \"General population with obesity, metabolic syndrome, and type 2 diabetes; specific mention of Aboriginal people\", \"intervention_comparator\": \"Low-carbohydrate diet vs. traditional low-fat diet and exercise\", \"outcomes\": \"Weight loss, appetite, markers for metabolic syndrome and type 2 diabetes\", \"results\": \"Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes\", \"limitations\": \"The source is a review/commentary rather than a primary clinical trial; lacks specific dietary protocol details (e.g., meat/fish/eggs/vegetables/fruit) and quantitative data on the rate of fat loss\", \"quote_ids\": [\"D1-Q8\"]}",
+      "facts": {
+        "design": "Review and case history analysis",
+        "population": "General population with obesity, metabolic syndrome, and type 2 diabetes; specific mention of Aboriginal people",
+        "intervention_comparator": "Low-carbohydrate diet vs. traditional low-fat diet and exercise",
+        "outcomes": "Weight loss, appetite, markers for metabolic syndrome and type 2 diabetes",
+        "results": "Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes",
+        "limitations": "The source is a review/commentary rather than a primary clinical trial; lacks specific dietary protocol details (e.g., meat/fish/eggs/vegetables/fruit) and quantitative data on the rate of fat loss",
+        "quote_ids": [
+          "D1-Q8"
+        ]
+      },
+      "quotations": [
+        {
+          "pmid": "16916310",
+          "quote": " Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        }
+      ],
+      "status": "model_proposed_requires_review"
+    }
+  },
+  "coverage": "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+  "independently_reviewed": false,
+  "expert_validated": false,
+  "revision_method": "model",
+  "rejected_assessment_sha256": "aaf6b2dd8c384674e328b8817365de065051feddb17b969655c1cd3c54b7ea00"
+}

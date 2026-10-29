@@ -1,0 +1,92 @@
+{
+  "calls": {
+    "extraction/0": {
+      "events": [
+        {
+          "status": "invalid_output",
+          "response": {
+            "model": "qwen3:4b",
+            "created_at": "2026-10-26T05:42:47.58417Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"You can eat meat, fish, eggs, fruit, and vegetables.\",\n      \"exposure\": \"meat, fish, eggs, fruit, and vegetables\",\n      \"outcome\": \"You can eat\",\n      \"context\": \"You're not going to eat bread, pasta, rice, tortillas, anything else.\"\n    },\n    {\n      \"claim_text\": \"You're not going to eat bread, pasta, rice, tortillas, anything else.\",\n      \"exposure\": \"bread, pasta, rice, tortillas\",\n      \"outcome\": \"You're not going to eat\",\n      \"context\": \"You can eat meat, fish, eggs, fruit, and vegetables.\"\n    },\n    {\n      \"claim_text\": \"If it's not in that short list, water, coffee, or tea are fine.\",\n      \"exposure\": \"water, coffee, or tea\",\n      \"outcome\": \"If it's not in that short list\",\n      \"context\": \"You can eat meat, fish, eggs, fruit, and vegetables.\"\n    },\n    {\n      \"claim_text\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee.\",\n      \"exposure\": \"processed foods and excess carbohydrates and fats\",\n      \"outcome\": \"people who've been eating a lot of processed foods and excess carbohydrates and fats\",\n      \"context\": \"when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee.\"\n    },\n    {\n      \"claim_text\": \"No, you're not drinking alcohol.\",\n      \"exposure\": \"alcohol\",\n      \"outcome\": \"you're not drinking\",\n      \"context\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee.\"\n    },\n    {\n      \"claim_text\": \"No, you're not drinking milk.\",\n      \"exposure\": \"milk\",\n      \"outcome\": \"you're not drinking\",\n      \"context\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee.\"\n    },\n    {\n      \"claim_text\": \"What you find is they lose a lot of fat very, very quickly.\",\n      \"exposure\": \"they\",\n      \"outcome\": \"lose a lot of fat very, very quickly\",\n      \"context\": \"people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee.\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 95916066916,
+            "load_duration": 27296500,
+            "prompt_eval_count": 350,
+            "prompt_eval_cached_count": 3,
+            "prompt_eval_duration": 3647017000,
+            "eval_count": 653,
+            "eval_duration": 91969619000
+          },
+          "error": "context must quote the claim or be null"
+        },
+        {
+          "status": "invalid_output",
+          "response": {
+            "model": "qwen3:4b",
+            "created_at": "2026-10-26T05:43:54.030247Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"You can eat meat, fish, eggs, fruit, and vegetables.\",\n      \"exposure\": \"meat, fish, eggs, fruit, and vegetables\",\n      \"outcome\": \"You can eat\",\n      \"context\": \"You're not going to eat bread, pasta, rice, tortillas, anything else.\"\n    },\n    {\n      \"claim_text\": \"You're not going to eat bread, pasta, rice, tortillas, anything else.\",\n      \"exposure\": \"bread, pasta, rice, tortillas\",\n      \"outcome\": \"You're not going to eat\",\n      \"context\": \"If it's not in that short list, water, coffee, or tea are fine.\"\n    },\n    {\n      \"claim_text\": \"If it's not in that short list, water, coffee, or tea are fine.\",\n      \"exposure\": \"water, coffee, or tea\",\n      \"outcome\": \"If it's not in that short list\",\n      \"context\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk.\"\n    },\n    {\n      \"claim_text\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk.\",\n      \"exposure\": \"meat, fish, eggs, vegetables, and fruit\",\n      \"outcome\": \"What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating\",\n      \"context\": \"They lose a lot of fat very, very quickly.\"\n    },\n    {\n      \"claim_text\": \"They lose a lot of fat very, very quickly.\",\n      \"exposure\": \"They\",\n      \"outcome\": \"lose a lot of fat very, very quickly\",\n      \"context\": \"You can eat meat, fish, eggs, fruit, and vegetables.\"\n    }\n  ]\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 66299093125,
+            "load_duration": 26297542,
+            "prompt_eval_count": 363,
+            "prompt_eval_cached_count": 343,
+            "prompt_eval_duration": 292127000,
+            "eval_count": 499,
+            "eval_duration": 65783613000
+          },
+          "error": "context must quote the claim or be null"
+        }
+      ],
+      "output": null,
+      "identity": "03e258c5d7670e45b327b39b5c7b43a71933488a760c5a3057d32b9412fef930"
+    }
+  },
+  "files": {
+    "transcript.json": "00b4c2276cc769aaedd51e6cadb60fe21c05a89b5700007d1145af9218f64f36"
+  },
+  "claims": [],
+  "binding": {
+    "profile": "local-video-workflow-v1",
+    "source_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/transcripts/nutrition-01.json",
+    "source_sha256": "af42bf7b6387139342a619bcd43f1fbfaf4fbb219100e744e1f80297eb3acda2",
+    "input_kind": "transcript",
+    "model": "qwen3:4b",
+    "asr_model": "base",
+    "screen_top_k": 2,
+    "verify_sources": 1,
+    "max_seconds": 300,
+    "code": {
+      "extract_claims.py": "7620a94bb4b9fdb8fdda34aa6b850b175495d18855d7b0d12280a8d5cf3cf244",
+      "retrieval_controller.py": "65d664e7c5b14d99d2cc0fb09e4e2d16d5ed03cf47df3ced03faa8c788f11d68",
+      "rank_cached_passages.py": "1f4f8a42c62736ac45cf77e2d269a2ad2e2ba3f9a07f8f7604b9ba0a533f2eb0",
+      "screen_relevance_batch.py": "0d100a0e77bb9baed6de7d98c868bf8c24abf4a8530a904f8433265a47a58399",
+      "prepare_assessment_draft.py": "d666a51fc87a0e70449ac7ceb4e2df323c9f5a29e045ec2edc2b164b28999f37",
+      "apply_assessment_review.py": "d3ee3ed4cbfb4746a9ad13ba00d2deec0882f64c71691d2ddb1eafdd4e439c43",
+      "adjudicate_batch.py": "6bc1a50e07c7277ea7e8f6c0b4ca80a96aa09fdff612082ea51c3db68e5f3c14",
+      "claim_workflow.py": "de171f57cc643d39a463715b184e889b323ba6fd03c50b2d62bdfb3c9a1144aa",
+      "run_video.py": "1d74c9d15dc8040097deea26e46805817382761e7ed04f482e05f6cfe6785034",
+      "verification_schemas.py": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+      "verification_tools.py": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+      "verify_claim_agent.py": "bb228ae05e7cd7e232d1bc07496a325cd50abc1fb4eb50d4bf254b5b50c84efb",
+      "local_quote_backend.py": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+      "diagnose_retrieval.py": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+      "assess_source_roles.py": "dfc47f0a9bf803297c74f2d072139824e85fbc343a41bd0f439b33b81d772279",
+      "rerank_cross_encoder.py": "beab1881c94411d97472006dd7ec0ac0da36dc2befeffc3bfee1e4b623f114e1",
+      "adjudicate_claim.py": "8bf845d20f12b5792eb7b737865dbd385ca0c9a3e5265e5e3678c14362858c79"
+    },
+    "versions": {
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.17",
+      "langgraph-checkpoint-sqlite": "3.1.2"
+    }
+  },
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+}

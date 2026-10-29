@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q2\", \"Q5\", \"Q7\"]\n  },\n  \"outcome\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q5\"]\n  },\n  \"context\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q2\", \"Q7\"]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) and rapid fat loss. The abstract discusses low-carbohydrate diets generally in the context of diabetes and metabolic syndrome. The specific food list in the claim is not explicitly defined as the intervention in the abstract, and the outcome of 'rapid fat loss' is only partially addressed by the mention of weight loss.\",\n  \"gaps\": [\"Specific dietary composition of meat, fish, eggs, vegetables, and fruit\", \"Rate of fat loss\", \"Exclusion of alcohol and milk\"]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 579,
+  "eval_count": 233,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q4\"]\n  },\n  \"outcome\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q10\", \"Q11\"]\n  },\n  \"context\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q2\", \"Q9\"]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary intervention (meat, fish, eggs, vegetables, fruit) which does not align with the broad categories (Mediterranean, low-carbohydrate, low-fat) studied in the meta-analysis. The claim also specifies rapid fat loss, whereas the study focuses on weight loss and body fat reduction in overweight/obese adults.\",\n  \"gaps\": [\"The specific dietary pattern described in the claim is not defined or tested in the study.\", \"The claim implies rapid fat loss, while the study measures weight loss and body fat reduction over unspecified durations.\"]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 793,
+  "eval_count": 233,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

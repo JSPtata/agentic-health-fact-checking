@@ -1,0 +1,52 @@
+{
+  "schema_version": "adjudication-ready-v1",
+  "workflow_status": "incomplete",
+  "claim": {
+    "claim_id": "nutrition-01-c001",
+    "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly."
+  },
+  "criteria": [
+    {
+      "wording": "Carbohydrate restriction leads to weight loss",
+      "role": "core",
+      "conclusion": "supported",
+      "applicability": "direct",
+      "evidence_strength": "sufficient",
+      "rationale": "The source cites recent studies demonstrating that carbohydrate restriction leads to weight loss and improvements in metabolic markers.",
+      "citations": [
+        {
+          "source_id": "PMID:16916310",
+          "quote": " Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        }
+      ],
+      "criterion_id": "C1"
+    }
+  ],
+  "sources": {
+    "PMID:16916310": {
+      "text": "The epidemics of obesity, metabolic syndrome and type 2 diabetes have worsened over the past decades. During this time our preventive and therapeutic approach (the 'vaccine'), consisting of a low-fat diet and exercise, has remained fundamentally unchanged. A case is made that these conditions are inter-related and may be caused by a single underlying factor related to the carbohydrate content of diet. The validity of the present approach is challenged when those most knowledgeable in its application succumb to diseases it is meant to prevent. Others argue against the status quo that a low-carbohydrate diet may be more beneficial. A strong belief in the present approach discouraged research into low-carbohydrate diets until recently. Several studies have now demonstrated their benefits and are refuting old claims that they cause harm. Aboriginal people suffer more acutely from the epidemics in question and their dietary history suggests that a sudden increase in carbohydrates is to blame. Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome and type 2 diabetes. The growing evidence in support of low-carbohydrate diets will encounter resistance from economic interests threatened by changes in consumption patterns.",
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    }
+  },
+  "summary": "The provided text argues that carbohydrate restriction is effective for weight loss and improving metabolic health, contrasting this with the traditional low-fat dietary approach.",
+  "evidence_gaps": [
+    "Lack of specific study protocols or participant demographics",
+    "No quantitative data on the rate of weight loss",
+    "Absence of long-term follow-up data",
+    "Bounded assessment of 1/2 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+  ],
+  "proposed_verdict": null,
+  "review": {
+    "decision": "revise",
+    "reviewer": "local-model-draft",
+    "method": "model",
+    "claim_requirements_complete": false,
+    "assessment_sha256": "aaf6b2dd8c384674e328b8817365de065051feddb17b969655c1cd3c54b7ea00",
+    "unresolved_objections": [
+      {
+        "severity": "major",
+        "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits."
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "binding": {
+    "snapshot_sha256": "6658e5dec5f1f39fb3ef04e7a0d1ab78b79a7446d173ee2ce3873ae0aa19231a",
+    "claim": {
+      "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee",
+      "outcome": "they lose a lot of fat very, very quickly",
+      "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+      "claim_id": "nutrition-01-c001"
+    },
+    "model": "gemini-3.1-flash-lite",
+    "model_digest": "gemini:remote-unpinned:gemini-3.1-flash-lite",
+    "source_limit": 3,
+    "attempt_limit": 2,
+    "anchors_sha256": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+    "schema_sha256": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+    "script_sha256": "5e9bd62caecf1e8fe42a2d275125ca6da39eced1f7a22b0ca24e00296ac1e3e7"
+  },
+  "events": [
+    {
+      "status": "draft_saved_requires_review",
+      "prompt_sha256": "af8160bbd1daa6a6f1837f601650a72ba8eaee5328995c20a4a379c779a93cf8",
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "prior_input_tokens": null,
+      "response_file": "responses/1.json"
+    }
+  ],
+  "draft": true,
+  "output_hashes": {
+    "assessment-draft.json": "580da0466a44e35268451ef524df6e7e1c5e20c893da94250d30d14489b99e56",
+    "provenance.json": "c3575f83fa0d37359f020ce5bd812693b7b60fb5a063697b30d75bdaf78fb84c",
+    "source-selection.json": "627dbe2e834b4b1fc951161d2dbbd007e1f6d6798ecadba4ef07447e191e392d"
+  }
+}

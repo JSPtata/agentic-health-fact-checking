@@ -1,0 +1,71 @@
+{
+  "profile": "code-owned-anchor-migration-v3",
+  "api_calls": 0,
+  "old_code_sha256": "e63749d03446af894bad5f720694bcfa4304a2f8dcac515ff774f819e6e26d64",
+  "new_code_sha256": "2fba9aefcb34e62c6ac57eae34b6f0c14a5a9af6515505947e06cc091dbc5b9b",
+  "old_runner_state_sha256": "e5b99544db55227940b6cc71cdb9e5a51185973241d83834e6fb837f569b03a9",
+  "old_retrieval_state_sha256": "f517abcbe67afefe1204d6c40f24d8fd10f8ecc8bb3fd2144219c60075275c02",
+  "offline_replays": [
+    {
+      "attempt": 1,
+      "queries": [
+        "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab]) AND (\"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"[tiab] OR \"processed foods\"[tiab] OR \"excess carbohydrates\"[tiab] OR \"excess fats\"[tiab] OR \"high carbohydrate intake\"[tiab] OR \"high fat intake\"[tiab])",
+        "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab] OR \"body fat loss\"[tiab])"
+      ],
+      "terms": {
+        "exposure_terms": [
+          "meat",
+          "fish",
+          "eggs",
+          "vegetables",
+          "fruit"
+        ],
+        "outcome_terms": [
+          "fat loss",
+          "weight reduction",
+          "body fat decrease",
+          "fat reduction",
+          "body fat loss"
+        ],
+        "context_terms": [
+          "processed foods",
+          "excess carbohydrates",
+          "excess fats",
+          "high carbohydrate intake",
+          "high fat intake"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "queries": [
+        "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab]) AND (\"people who've been eating a lot of processed foods and excess carbohydrates and fats together\"[tiab] OR \"highly processed foods\"[tiab] OR \"processed food intake\"[tiab] OR \"excess carbohydrates\"[tiab] OR \"excess fats\"[tiab] OR \"carbohydrate and fat excess\"[tiab])",
+        "(\"switch to eating meat fish eggs vegetables and fruit\"[tiab] OR (\"meat\"[tiab] AND \"fish\"[tiab] AND \"eggs\"[tiab] AND \"vegetables\"[tiab] AND \"fruit\"[tiab])) AND (\"lose a lot of fat\"[tiab] OR \"fat loss\"[tiab] OR \"weight reduction\"[tiab] OR \"body fat decrease\"[tiab] OR \"fat reduction\"[tiab])"
+      ],
+      "terms": {
+        "exposure_terms": [
+          "meat",
+          "fish",
+          "eggs",
+          "vegetables",
+          "fruit"
+        ],
+        "outcome_terms": [
+          "fat loss",
+          "weight reduction",
+          "body fat decrease",
+          "fat reduction"
+        ],
+        "context_terms": [
+          "highly processed foods",
+          "processed food intake",
+          "excess carbohydrates",
+          "excess fats",
+          "carbohydrate and fat excess"
+        ]
+      }
+    }
+  ],
+  "selected_original_attempt": 1,
+  "limits": "Discovery only. Expansion probes do not establish equivalence or scientific support."
+}

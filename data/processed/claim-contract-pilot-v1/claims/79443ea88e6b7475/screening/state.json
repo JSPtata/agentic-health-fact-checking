@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "transport_error",
+      "prompt_sha256": "c2a721d9434b5793a0eb6937e046ae75a447801706426db5ac07f09fe4a42efc",
+      "error": "Gemini request failed (503); check quota, model access or service status. Saved attempt retained."
+    },
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "transport_error",
+      "prompt_sha256": "c2a721d9434b5793a0eb6937e046ae75a447801706426db5ac07f09fe4a42efc",
+      "error": "Gemini request failed (503); check quota, model access or service status. Saved attempt retained."
+    },
+    {
+      "key": "2098e17e6fdab512eea8ad7a9bec9e05d2c39659b4ab84a13999b16dcb257c7c",
+      "status": "transport_error",
+      "prompt_sha256": "c2a721d9434b5793a0eb6937e046ae75a447801706426db5ac07f09fe4a42efc",
+      "error": "Gemini request failed (503); check quota, model access or service status. Saved attempt retained.",
+      "retry_after": 1793030015.167794
+    }
+  ],
+  "outputs": {}
+}

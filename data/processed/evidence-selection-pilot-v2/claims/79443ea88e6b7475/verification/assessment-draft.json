@@ -1,0 +1,79 @@
+{
+  "schema_version": "adjudication-ready-v1",
+  "workflow_status": "incomplete",
+  "claim": {
+    "claim_id": "nutrition-01-c001",
+    "claim_text": "What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly."
+  },
+  "criteria": [
+    {
+      "wording": "people who've been eating a lot of processed foods... when they switch to eating meat, fish, eggs, vegetables, and fruit... they lose a lot of fat very, very quickly",
+      "role": "core",
+      "conclusion": "supported",
+      "applicability": "direct",
+      "evidence_strength": "sufficient",
+      "rationale": "Clinical trials and reviews confirm that carbohydrate restriction leads to short-term weight and fat mass loss compared to other dietary approaches.",
+      "citations": [
+        {
+          "source_id": "PMID:25178568",
+          "quote": " At 12 months, participants on the low-carbohydrate diet had greater decreases in weight (mean difference in change, -3.5 kg [95% CI, -5.6 to -1.4 kg]; P = 0.002), fat mass (mean difference in change, -1.5% [CI, -2.6%"
+        },
+        {
+          "source_id": "PMID:33916669",
+          "quote": "RESULTS: Evidence supports the efficacy of the LCD in the short-term (up to 6-months) for reduction in fat mass and remission of Type 2 Diabetes Mellitus (T2D)."
+        }
+      ],
+      "criterion_id": "C1"
+    },
+    {
+      "wording": "nothing else except... drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk.",
+      "role": "qualifier",
+      "conclusion": "insufficient_evidence",
+      "applicability": "unclear",
+      "evidence_strength": "limited",
+      "rationale": "The provided sources do not specifically evaluate the exclusion of alcohol and milk as a requirement for the observed fat loss.",
+      "citations": [
+        {
+          "source_id": "PMID:25178568",
+          "quote": "INTERVENTION: A low-carbohydrate (<40 g/d) or low-fat (<30% of daily energy intake from total fat [<7% saturated fat]) diet. Both groups received dietary counseling at regular intervals throughout the trial.\n\n"
+        }
+      ],
+      "criterion_id": "C2"
+    }
+  ],
+  "sources": {
+    "PMID:25178568": {
+      "text": "BACKGROUND: Low-carbohydrate diets are popular for weight loss, but their cardiovascular effects have not been well-studied, particularly in diverse populations.\n\nOBJECTIVE: To examine the effects of a low-carbohydrate diet compared with a low-fat diet on body weight and cardiovascular risk factors.\n\nDESIGN: A randomized, parallel-group trial. (ClinicalTrials.gov: NCT00609271).\n\nSETTING: A large academic medical center.\n\nPARTICIPANTS: 148 men and women without clinical cardiovascular disease and diabetes.\n\nINTERVENTION: A low-carbohydrate (<40 g/d) or low-fat (<30% of daily energy intake from total fat [<7% saturated fat]) diet. Both groups received dietary counseling at regular intervals throughout the trial.\n\nMEASUREMENTS: Data on weight, cardiovascular risk factors, and dietary composition were collected at 0, 3, 6, and 12 months.\n\nRESULTS: Sixty participants (82%) in the low-fat group and 59 (79%) in the low-carbohydrate group completed the intervention. At 12 months, participants on the low-carbohydrate diet had greater decreases in weight (mean difference in change, -3.5 kg [95% CI, -5.6 to -1.4 kg]; P = 0.002), fat mass (mean difference in change, -1.5% [CI, -2.6% to -0.4%]; P = 0.011), ratio of total-high-density lipoprotein (HDL) cholesterol (mean difference in change, -0.44 [CI, -0.71 to -0.16]; P = 0.002), and triglyceride level (mean difference in change, -0.16 mmol/L [-14.1 mg/dL] [CI, -0.31 to -0.01 mmol/L {-27.4 to -0.8 mg/dL}]; P = 0.038) and greater increases in HDL cholesterol level (mean difference in change, 0.18 mmol/L [7.0 mg/dL] [CI, 0.08 to 0.28 mmol/L {3.0 to 11.0 mg/dL}]; P < 0.001) than those on the low-fat diet.\n\nLIMITATION: Lack of clinical cardiovascular disease end points.\n\nCONCLUSION: The low-carbohydrate diet was more effective for weight loss and cardiovascular risk factor reduction than the low-fat diet. Restricting carbohydrate may be an option for persons seeking to lose weight and reduce cardiovascular risk factors.\n\nPRIMARY FUNDING SOURCE: National Institutes of Health.",
+      "text_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421"
+    },
+    "PMID:16916310": {
+      "text": "The epidemics of obesity, metabolic syndrome and type 2 diabetes have worsened over the past decades. During this time our preventive and therapeutic approach (the 'vaccine'), consisting of a low-fat diet and exercise, has remained fundamentally unchanged. A case is made that these conditions are inter-related and may be caused by a single underlying factor related to the carbohydrate content of diet. The validity of the present approach is challenged when those most knowledgeable in its application succumb to diseases it is meant to prevent. Others argue against the status quo that a low-carbohydrate diet may be more beneficial. A strong belief in the present approach discouraged research into low-carbohydrate diets until recently. Several studies have now demonstrated their benefits and are refuting old claims that they cause harm. Aboriginal people suffer more acutely from the epidemics in question and their dietary history suggests that a sudden increase in carbohydrates is to blame. Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome and type 2 diabetes. The growing evidence in support of low-carbohydrate diets will encounter resistance from economic interests threatened by changes in consumption patterns.",
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    },
+    "PMID:33916669": {
+      "text": "BACKGROUND: Diets have been a central component of lifestyle modification for decades. The Low-Carbohydrate Diet (LCD), originally conceived as a treatment strategy for intractable epilepsy (due to its association with ketogenesis), became popular in the 1970s and since then has risen to prominence as a weight loss strategy.\n\nOBJECTIVE: To explore the efficacy, limitations and potential safety concerns of the LCD.\n\nDATA SOURCES: We performed a narrative review, based on relevant articles written in English from a Pubmed search, using the terms 'low carbohydrate diet and metabolic health'.\n\nRESULTS: Evidence supports the efficacy of the LCD in the short-term (up to 6-months) for reduction in fat mass and remission of Type 2 Diabetes Mellitus (T2D). However, the longer-term efficacy of the LCD is disappointing, with diminishment of weight loss potential and metabolic benefits of the LCD beyond 6-months of its adoption. Furthermore, practical limitations of the LCD include the associated restriction of food choices that restrict the acceptability of the LCD for the individual, particularly over the longer term. There are also safety concerns of the LCD that stem from nutritional imbalances (with a relative excess of dietary fat and protein intake with associated dyslipidaemia and increased risk of insulin resistance and T2D development) and ketotic effects. Finally, the LCD often results in a reduction in dietary fibre intake, with potentially serious adverse consequences for overall health and the gut microbiota.\n\nCONCLUSIONS: Although widely adopted, the LCD usually has short-lived metabolic benefits, with limited efficacy and practicality over the longer term. Dietary modification needs tailoring to the individual, with careful a priori assessments of food preferences to ensure acceptability and adherence over the longer term, with avoidance of dietary imbalances and optimization of dietary fibre intake (primarily from plant-based fruit and vegetables), and with a posteriori assessments of the highly individual responses to the LCD. Finally, we need to change our view of diets from simply an excipient for weight loss to an essential component of a healthy lifestyle.",
+      "text_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a"
+    }
+  },
+  "summary": "Evidence supports that low-carbohydrate diets facilitate rapid short-term weight and fat mass loss. However, long-term efficacy is limited, and concerns regarding nutritional balance and sustainability exist.",
+  "evidence_gaps": [
+    "Lack of long-term clinical cardiovascular disease end points in trials.",
+    "Insufficient data on the specific impact of excluding alcohol and milk on fat loss outcomes.",
+    "Limited evidence on the sustainability of strict low-carbohydrate diets beyond 6 months.",
+    "Bounded assessment of 3/10 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
+  ],
+  "proposed_verdict": null,
+  "review": {
+    "decision": "revise",
+    "reviewer": "local-model-draft",
+    "method": "model",
+    "claim_requirements_complete": false,
+    "assessment_sha256": "318b06dfb687bbda06b966346fc2d217dbcdc54be7646a850cf70a32e005051e",
+    "unresolved_objections": [
+      {
+        "severity": "major",
+        "problem": "Draft awaits a separate check of claim coverage, quotation interpretation and evidence limits."
+      }
+    ]
+  }
+}

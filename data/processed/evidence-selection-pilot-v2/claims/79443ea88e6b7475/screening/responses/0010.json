@@ -1,0 +1,16 @@
+{
+  "message": {
+    "content": "{\n  \"exposure\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q3\", \"Q5\"]\n  },\n  \"outcome\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q7\", \"Q8\"]\n  },\n  \"context\": {\n    \"match\": \"partial\",\n    \"quote_ids\": [\"Q2\"]\n  },\n  \"needs_scope_clarification\": true,\n  \"reason\": \"The claim describes a specific dietary pattern (meat, fish, eggs, vegetables, fruit) which does not match the specific diets studied (low-fat, Mediterranean, low-carbohydrate). The study population is moderately obese adults, whereas the claim is general. The claim implies rapid fat loss, while the study reports mean weight loss over 2 years.\",\n  \"gaps\": [\"The study does not evaluate the specific 'meat, fish, eggs, vegetables, and fruit' diet described in the claim.\", \"The claim lacks specific population parameters and timeframes for the 'very, very quickly' fat loss.\"]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 860,
+  "eval_count": 238,
+  "transport": {
+    "backend": "gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model": "gemini-3.1-flash-lite",
+    "finish_reason": "STOP",
+    "weights_pinned": false
+  }
+}

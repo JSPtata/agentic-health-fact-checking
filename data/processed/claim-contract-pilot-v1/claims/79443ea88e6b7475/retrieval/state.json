@@ -1,0 +1,101 @@
+{
+  "binding": {
+    "profile": "compiled-concept-retrieval-v2",
+    "claim": {
+      "claim_text": "people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit",
+      "outcome": "they lose a lot of fat very, very quickly",
+      "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+      "claim_id": "nutrition-01-c001"
+    },
+    "model": "gemini-3.1-flash-lite",
+    "controller_sha256": "e63749d03446af894bad5f720694bcfa4304a2f8dcac515ff774f819e6e26d64",
+    "pubmed_client_sha256": "d3f484efb74e80b16265757ff410d6b82778c9819e31766fa0bbaa08cf24aca8",
+    "parser_sha256": "2130838f9a6772d24d1f925c54d8262004c6c1c53f9747177b6cbf04877eb135",
+    "limits": {
+      "planner_attempts": 2,
+      "queries_per_plan": 2,
+      "max_queries_total": 4,
+      "results_per_query": 50,
+      "http_attempts_per_request": 2
+    }
+  },
+  "cache": {
+    "360f5d61a9a7ff20442228e3bbd72cca8b843b8cf5d8a08fd5319b9a6290b295": {
+      "file": "pubmed-cache/360f5d61a9a7ff20442228e3bbd72cca8b843b8cf5d8a08fd5319b9a6290b295.json",
+      "sha256": "219329b0728b25499861cf79f90ed5a017db700035ee3af2e07ed9e431a784b0",
+      "retrieved_at": "2026-10-26T15:39:59.144151+00:00"
+    },
+    "7cdb618b943b5809b13fd2ce3fc0664942efbeecfe44738b951e59b85e5fb782": {
+      "file": "pubmed-cache/7cdb618b943b5809b13fd2ce3fc0664942efbeecfe44738b951e59b85e5fb782.xml",
+      "sha256": "aca83043b046955f654b0158b4c33ff958110fe7fd8407fac0258905df61ead9",
+      "retrieved_at": "2026-10-26T15:40:01.616582+00:00"
+    }
+  },
+  "events": [
+    {
+      "key": "360f5d61a9a7ff20442228e3bbd72cca8b843b8cf5d8a08fd5319b9a6290b295",
+      "endpoint": "esearch.fcgi",
+      "status": "cached"
+    },
+    {
+      "key": "7cdb618b943b5809b13fd2ce3fc0664942efbeecfe44738b951e59b85e5fb782",
+      "endpoint": "efetch.fcgi",
+      "status": "cached"
+    }
+  ],
+  "planner_attempts": [
+    {
+      "status": "validated",
+      "prompt_sha256": "8aaa6ba2ef313c73f0543cdf19beb1e7739ddc47c4b89ccd061cf787fd56fb6e",
+      "response_file": "planner-1.json"
+    }
+  ],
+  "status": "awaiting_relevance_screening",
+  "concept_plan": {
+    "exposure_anchor": "eating meat, fish, eggs, vegetables, and fruit",
+    "exposure_terms": [
+      "whole foods diet",
+      "animal-based diet",
+      "paleolithic diet",
+      "low carbohydrate diet",
+      "unprocessed food"
+    ],
+    "outcome_anchor": "lose a lot of fat",
+    "outcome_terms": [
+      "weight loss",
+      "fat loss",
+      "adipose tissue reduction",
+      "body composition change",
+      "body mass reduction"
+    ],
+    "context_anchor": null,
+    "context_terms": []
+  },
+  "queries": [
+    "(\"animal-based diet\"[tiab] OR \"eating meat, fish, eggs, vegetables, and fruit\"[tiab] OR \"low carbohydrate diet\"[tiab] OR \"paleolithic diet\"[tiab] OR \"unprocessed food\"[tiab] OR \"whole foods diet\"[tiab]) AND (\"adipose tissue reduction\"[tiab] OR \"body composition change\"[tiab] OR \"body mass reduction\"[tiab] OR \"fat loss\"[tiab] OR \"lose a lot of fat\"[tiab] OR \"weight loss\"[tiab])"
+  ],
+  "query_compiler": "concept-blocks-v2",
+  "result": {
+    "status": "awaiting_relevance_screening",
+    "evidence_path": "/Users/User/Desktop/agentic-health-fact-checking/data/processed/claim-contract-pilot-v1/claims/79443ea88e6b7475/retrieval/evidence-input.json",
+    "evidence_sha256": "c106ab5ba694ba9bb8304afa288b5a96089cb97fcc3199ded7c1b46cacbf4bce",
+    "candidate_pmids": 50,
+    "usable_abstracts": 45,
+    "unresolved_pmids": [
+      "29494064",
+      "30725769"
+    ],
+    "empty_abstract_pmids": [
+      "12770829",
+      "17308015",
+      "40734597"
+    ],
+    "queries": [
+      "(\"animal-based diet\"[tiab] OR \"eating meat, fish, eggs, vegetables, and fruit\"[tiab] OR \"low carbohydrate diet\"[tiab] OR \"paleolithic diet\"[tiab] OR \"unprocessed food\"[tiab] OR \"whole foods diet\"[tiab]) AND (\"adipose tissue reduction\"[tiab] OR \"body composition change\"[tiab] OR \"body mass reduction\"[tiab] OR \"fat loss\"[tiab] OR \"lose a lot of fat\"[tiab] OR \"weight loss\"[tiab])"
+    ]
+  },
+  "output": {
+    "sha256": "c106ab5ba694ba9bb8304afa288b5a96089cb97fcc3199ded7c1b46cacbf4bce"
+  }
+}

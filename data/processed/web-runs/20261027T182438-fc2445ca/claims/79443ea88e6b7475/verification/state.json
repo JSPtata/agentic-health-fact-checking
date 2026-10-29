@@ -1,0 +1,21 @@
+{
+  "binding": {
+    "snapshot_sha256": "482dfa81ae9206a78611ee66b50ad8cfcc8c51ab2e3d1836de9962a3e0a5c84c",
+    "claim": {
+      "claim_text": "You can eat meat, fish, eggs, fruit, and vegetables. You're not going to eat bread, pasta, rice, tortillas, anything else. If it's not in that short list, water, coffee, or tea are fine. What you find is that people who've been eating a lot of processed foods and excess carbohydrates and fats together, when they switch to eating meat, fish, eggs, vegetables, and fruit, and nothing else except, of course, drinking enough water, coffee. No, you're not drinking alcohol. No, you're not drinking milk. What you find is they lose a lot of fat very, very quickly.",
+      "exposure": "switch to eating meat, fish, eggs, vegetables, and fruit",
+      "outcome": "lose a lot of fat",
+      "context": "people who've been eating a lot of processed foods and excess carbohydrates and fats together",
+      "claim_id": "nutrition-01-c001"
+    },
+    "model": "qwen3:4b",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "source_limit": 2,
+    "attempt_limit": 2,
+    "anchors_sha256": "19729ee585dc949cdeb1794c30c325f69a9ae2a8d6097075cee0c7e428ecf84e",
+    "schema_sha256": "4e10bb834df497562fa5549e99a234807af56a3dc044c7ea459959a7438baf8c",
+    "script_sha256": "1e68d34724c2d8df16086857c1641244280089c98fcd20f4047c92c904b3b7c0"
+  },
+  "events": [],
+  "draft": null
+}

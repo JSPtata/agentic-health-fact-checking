@@ -199,6 +199,178 @@ def snapshot_claims(path):
     return rows, sha(raw), len(data["recorded_events"])
 
 
+# Evidence selection v2: appraisal heuristics, not truth scores.
+def _appraisal_limits():
+    import os
+    if os.environ.get("HEALTH_MODEL_BACKEND") == "gemini":
+        return 16384, 3072
+    return 8192, 1536
+
+
+def _evidence_priority(card):
+    meta = card["source"]["metadata"]
+
+    fit = {
+        "candidate_match": 0,
+        "partial_match": 1,
+        "unclear": 2,
+        "likely_unrelated": 3,
+    }.get(card.get("label"), 2)
+
+    assessment = card.get("screening_assessment") or {}
+    axes = {
+        "match": 0,
+        "not_applicable": 0,
+        "partial": 1,
+        "unclear": 2,
+        "mismatch": 3,
+    }
+
+    def axis(name):
+        return axes.get(
+            assessment.get(name, {}).get("match"), 2
+        )
+
+    types = meta.get("publication_types") or []
+    types = (
+        {str(t).casefold() for t in types}
+        if isinstance(types, list)
+        else set()
+    )
+
+    # Design breaks fit ties; it does not establish certainty.
+    if types & {
+        "randomized controlled trial",
+        "controlled clinical trial",
+        "clinical trial",
+    }:
+        design = 0
+    elif types & {"systematic review", "meta-analysis"}:
+        design = 1
+    elif types & {"observational study", "comparative study"}:
+        design = 2
+    elif types & {"editorial", "comment", "letter"}:
+        design = 4
+    else:
+        design = 3
+
+    ranks = meta.get("ranking_positions") or {}
+
+    def position(name):
+        value = ranks.get(name)
+        return (
+            value
+            if type(value) is int and value > 0
+            else 10**9
+        )
+
+    return (
+        fit,
+        axis("outcome"),
+        axis("exposure"),
+        axis("context"),
+        design,
+        position("cross_encoder"),
+        position("bi_encoder"),
+        str(meta["pmid"]),
+    )
+
+
+# Claim requirement contract v1: conservative checklist, not semantic proof.
+def claim_requirements(claim):
+    import re
+
+    text = claim["claim_text"]
+    rows = [{
+        "requirement_id": "R1",
+        "role": "core",
+        "kind": "whole_claim",
+        "wording": "Assess the complete claim exactly as stated: " + text,
+        "source_quote": text,
+    }]
+
+    def add(kind, quote, wording):
+        if len(rows) >= 8:
+            raise ValueError(
+                "Too many requirements; split or clarify this claim"
+            )
+        rows.append({
+            "requirement_id": "R" + str(len(rows) + 1),
+            "role": "qualifier",
+            "kind": kind,
+            "wording": wording,
+            "source_quote": quote,
+        })
+
+    context = claim.get("context")
+    if context:
+        if " ".join(context.split()) not in " ".join(text.split()):
+            raise ValueError("Context is not grounded in the claim")
+        add(
+            "context",
+            context,
+            "Assess applicability to the stated context/population: "
+            + context,
+        )
+
+    patterns = [
+        (
+            "magnitude",
+            r"\b(?:a lot|large amounts?|substantial(?:ly)?|dramatic(?:ally)?)\b",
+            "Assess the stated amount or magnitude, without inventing "
+            "a numerical threshold: ",
+        ),
+        (
+            "timing",
+            r"\b(?:very[,\s]+)*(?:quickly|rapidly|fast)\b|\b(?:within|in|after|before)\s+\d+\s+(?:hours?|days?|weeks?|months?|years?)\b",
+            "Assess the stated speed/time window, without inventing "
+            "an interval: ",
+        ),
+        (
+            "generality",
+            r"\b(?:always|never|everyone|everybody|all adults)\b",
+            "Assess the stated recommendation strength or generality: ",
+        ),
+    ]
+
+    for kind, pattern, prefix in patterns:
+        seen = set()
+        for match in re.finditer(pattern, text, re.I):
+            quote = match.group()
+            if quote.casefold() not in seen:
+                add(kind, quote, prefix + quote)
+                seen.add(quote.casefold())
+
+    return rows
+
+
+def _validate_requirement_coverage(value, claim):
+    requirements = claim_requirements(claim)
+    expected = {
+        r["requirement_id"]: r for r in requirements
+    }
+    ids = [
+        r.get("requirement_id") for r in value["criteria"]
+    ]
+
+    if len(ids) != len(set(ids)) or set(ids) != set(expected):
+        raise ValueError(
+            "Assess every checklist requirement exactly once"
+        )
+
+    fields = {
+        "requirement_id", "conclusion", "applicability",
+        "evidence_strength", "rationale", "quote_ids",
+    }
+
+    if any(set(item) != fields for item in value["criteria"]):
+        raise ValueError(
+            "Return only requirement ID and assessment fields"
+        )
+
+    return requirements
+
+
 def bounded_request(claim, cards, maximum):
     from local_quote_backend import quote_anchors
     prompt = (
@@ -209,14 +381,9 @@ def bounded_request(claim, cards, maximum):
         "Preserve study arms. Define a core criterion and material wording qualifiers. Missing details and proxies are gaps; "
         "never invent outcomes. Each facts card cites its own Dn- quote IDs. No overall verdict or approval.\n"
     )
-    rank = lambda c: min(c["source"]["metadata"].get("ranking_positions", {"unknown": 10**9}).values())
-    def priority(c):
-        reviewed = c.get("reviewed_source_interpretation", {})
-        lane = (0 if reviewed.get("role") in ("effect_evidence", "indirect_evidence", "critical_guidance")
-                else 1 if reviewed else 2 if c.get("label") in ("candidate_match", "partial_match")
-                else 3 if c.get("label") != "likely_unrelated" else 4)
-        return lane, rank(c), c["source"]["metadata"]["pmid"]
+    priority = _evidence_priority
 
+    requirements = claim_requirements(claim)
     def make(chosen):
         docs, refs, aliases = {}, {}, {}
         for index, card in enumerate(chosen, 1):
@@ -237,26 +404,30 @@ def bounded_request(claim, cards, maximum):
         fact["required"].append("quote_ids")
         enum = lambda *choices: {"type": "string", "enum": list(choices)}
         criterion = obj({
-            "wording": string, "role": enum("core", "qualifier"),
+            "requirement_id": enum(*[r["requirement_id"] for r in requirements]),
+            # Compact requirement responses v1: wording and role are code-owned.
             "conclusion": enum("supported", "refuted", "mixed", "insufficient_evidence"),
             "applicability": enum("direct", "indirect", "unclear"),
             "evidence_strength": enum("sufficient", "limited"), "rationale": string,
             "quote_ids": {"type": "array", "items": {"$ref": "#/$defs/Q"}, "maxItems": 3},
         })
         schema = obj({"facts": obj({a: {"$ref": "#/$defs/F"} for a in aliases}),
-                      "criteria": {"type": "array", "items": {"$ref": "#/$defs/C"}, "minItems": 1, "maxItems": 5},
+                      "criteria": {"type": "array", "items": {"$ref": "#/$defs/C"}, "minItems": len(requirements), "maxItems": len(requirements)},
                       "summary": string, "evidence_gaps": {"type": "array", "items": string, "maxItems": 5}})
         schema["$defs"] = {"F": fact, "C": criterion, "Q": enum(*refs)}
-        actual = prompt + json.dumps({"claim": claim["claim_text"], "sources": docs}, ensure_ascii=False, separators=(",", ":"))
+        actual = prompt + " Assess every supplied requirement exactly once, returning its ID and evidence assessment only; code attaches the fixed wording and role. The whole-claim criterion includes ALL restrictions and qualifiers. Related-diet or different-timescale evidence is not direct support for the full claim. Keep weight and fat distinct; do not force any verdict. Review can flag requirements missed by this conservative checklist. " + json.dumps({"requirements": [{k: v for k, v in r.items() if k != "source_quote"} for r in requirements], "sources": docs}, ensure_ascii=False, separators=(",", ":"))
         return actual, schema, refs, aliases
 
+    context_limit, output_limit = _appraisal_limits()
     chosen = []
     for card in sorted(cards, key=priority):
+        if card.get("label") == "likely_unrelated":
+            continue
         if len(chosen) >= maximum:
             break
         candidate = make(chosen + [card])
         size = len(candidate[0].encode()) + len(json.dumps(candidate[1], separators=(",", ":")).encode())
-        if size + 1536 + 512 <= 8192:
+        if size + output_limit + 512 <= context_limit:
             chosen.append(card)
     if not chosen:
         raise ValueError("No complete abstract fits the bounded local request; no source truncated")
@@ -290,9 +461,12 @@ def decode_bounded(value, claim, refs, aliases, coverage):
                               "rationale": json.dumps(fact, ensure_ascii=False),
                               "facts": fact, "quotations": evidence,
                               "status": "model_proposed_requires_review"}
+    requirements = {r["requirement_id"]: r for r in _validate_requirement_coverage(value, claim)}
     criteria = []
     for index, raw in enumerate(value["criteria"], 1):
         item = dict(raw)
+        requirement = requirements[item.pop("requirement_id")]
+        item.update(wording=requirement["wording"], role=requirement["role"])
         item["citations"] = quoted(item.pop("quote_ids"))
         item["criterion_id"] = "C" + str(index)
         check = {**item, "citations": [{"source_id": "PMID:" + c["pmid"], "quote": c["quote"]} for c in item["citations"]]}
@@ -345,16 +519,20 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
             return {"status": "verification_service_paused", "retryable": True}
         if settings["remaining"][0] <= 0:
             return {"status": "verification_budget_pending", "retryable": True}
+        dump(folder / "claim-requirements.json", {"claim": claim, "requirements": claim_requirements(claim), "limits": "Conservative checklist; reviewer must still assess complete claim coverage."})
         prompt, schema, refs, aliases = bounded_request(claim, row["sources"], settings["source_limit"])
         selected = {c["source_id"] for c in aliases.values()}
         selection = [{"source_id": c["source_id"], "pmid": c["source"]["metadata"]["pmid"],
                       "title": c["source"]["metadata"]["title"],
                       "verification_scope": "selected_complete_abstract" if c["source_id"] in selected else "not_assessed_in_this_draft",
-                      "original_screen_status": c["status"]} for c in row["sources"]]
+                      "original_screen_status": c["status"], "screen_label": c.get("label"),
+                      "publication_types": c["source"]["metadata"].get("publication_types", []),
+                      "selection_priority": list(_evidence_priority(c))} for c in row["sources"]]
         coverage = f"Bounded assessment of {len(selected)}/{len(selection)} available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal."
-        dump(folder / "source-selection.json", {"sources": selection, "coverage": coverage})
+        dump(folder / "source-selection.json", {"policy": "evidence-selection-v2", "requested_maximum": settings["source_limit"], "sources": selection, "coverage": coverage})
         # Adaptive output allowance v2; the prior attempt remains consumed.
-        output_limit = 1536
+        context_limit, initial_output_limit = _appraisal_limits()
+        output_limit = initial_output_limit
         prior_tokens = None
         previous = state["events"][-1] if state["events"] else None
         if previous and previous.get("response_file"):
@@ -365,12 +543,12 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
                 prior_tokens = prior.get("prompt_eval_count")
                 if type(prior_tokens) is not int or prior_tokens <= 0:
                     raise ValueError("Missing reliable prior input-token count")
-                output_limit = min(4096, 8192 - prior_tokens - 512)
-                if output_limit <= 1536:
+                output_limit = min(4096, context_limit - prior_tokens - 512)
+                if output_limit <= initial_output_limit:
                     raise ValueError("No context room to extend output; source scope needs review")
         settings["remaining"][0] -= 1
         event = {"status": "started", "prompt_sha256": sha(prompt.encode()),
-                 "num_ctx": 8192, "num_predict": output_limit,
+                 "num_ctx": context_limit, "num_predict": output_limit,
                  "prior_input_tokens": prior_tokens}
         state["events"].append(event)
         dump(state_path, state)
@@ -378,16 +556,16 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
         try:
             payload = {"model": settings["model"], "stream": False, "think": False,
                        "format": schema, "messages": [{"role": "user", "content": prompt}],
-                       "options": {"temperature": 0, "num_ctx": 8192, "num_predict": output_limit}}
+                       "options": {"temperature": 0, "num_ctx": context_limit, "num_predict": output_limit}}
             request = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(request, timeout=240) as response:
+            with __import__("gemini_backend").open_chat(payload, timeout=240) as response:
                 raw = json.load(response)
             filename = "responses/" + str(len(state["events"])) + ".json"
             dump(folder / filename, raw)
             event["response_file"] = filename
             count = raw.get("prompt_eval_count")
             if (raw.get("done") is not True or raw.get("done_reason") != "stop"
-                    or not isinstance(count, int) or count <= 0 or count + output_limit + 512 > 8192):
+                    or not isinstance(count, int) or count <= 0 or count + output_limit + 512 > context_limit):
                 raise ValueError("Incomplete or oversized local response")
             draft, facts = decode_bounded(json.loads(raw["message"]["content"]), claim, refs, aliases, coverage)
             provenance = {"profile": "claim-criteria-draft-v1", "claim_id": claim["claim_id"],
@@ -395,7 +573,7 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
                           "historical_screening_attempts": historical, "verification_attempts": len(state["events"]),
                           "source_snapshots": {sid: {"text_sha256": s["text_sha256"]} for sid, s in draft["sources"].items()},
                           "source_metadata": {"PMID:"+c["source"]["metadata"]["pmid"]: c["source"]["metadata"] for c in aliases.values()},
-                          "proposed_source_facts": facts, "coverage": coverage,
+                          "proposed_source_facts": facts, "claim_requirements": claim_requirements(claim), "coverage": coverage,
                           "independently_reviewed": False, "expert_validated": False}
             dump(folder / "assessment-draft.json", draft)
             dump(folder / "provenance.json", provenance)

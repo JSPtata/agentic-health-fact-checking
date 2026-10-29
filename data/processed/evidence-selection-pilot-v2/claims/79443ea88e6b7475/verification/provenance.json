@@ -1,0 +1,241 @@
+{
+  "profile": "claim-criteria-draft-v1",
+  "claim_id": "nutrition-01-c001",
+  "assessment_sha256": "318b06dfb687bbda06b966346fc2d217dbcdc54be7646a850cf70a32e005051e",
+  "snapshot_sha256": "6658e5dec5f1f39fb3ef04e7a0d1ab78b79a7446d173ee2ce3873ae0aa19231a",
+  "historical_screening_attempts": 12,
+  "verification_attempts": 1,
+  "source_snapshots": {
+    "PMID:25178568": {
+      "text_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421"
+    },
+    "PMID:16916310": {
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    },
+    "PMID:33916669": {
+      "text_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a"
+    }
+  },
+  "source_metadata": {
+    "PMID:25178568": {
+      "kind": "pubmed_abstract",
+      "pmid": "25178568",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25178568/",
+      "title": "Effects of low-carbohydrate and low-fat diets: a randomized trial.",
+      "organization": "PubMed record",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "dates_as_reported": {
+        "journal_pubdate": "2014 Sep 02"
+      },
+      "correction_notices": [
+        {
+          "type": "SummaryForPatientsIn",
+          "pmid": "25178581"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25732286"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25732287"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25732288"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25732289"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25732291"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25751921"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "25802358"
+        },
+        {
+          "type": "CommentIn",
+          "pmid": "28754086"
+        }
+      ],
+      "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+      "text_scope": "abstract_only",
+      "matched_queries": [
+        1
+      ],
+      "abstract_available": true,
+      "abstract_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421",
+      "ranking_positions": {
+        "bi_encoder": 6,
+        "cross_encoder": 5
+      },
+      "id": "S1b4b0131684d3743",
+      "text_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421"
+    },
+    "PMID:16916310": {
+      "kind": "pubmed_abstract",
+      "pmid": "16916310",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16916310/",
+      "title": "Health promotion when the 'vaccine' does not work.",
+      "organization": "PubMed record",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article",
+        "Review"
+      ],
+      "dates_as_reported": {
+        "journal_pubdate": "2006 Aug"
+      },
+      "correction_notices": [],
+      "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+      "text_scope": "abstract_only",
+      "matched_queries": [
+        1
+      ],
+      "abstract_available": true,
+      "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+      "ranking_positions": {
+        "bi_encoder": 8,
+        "cross_encoder": 1
+      },
+      "id": "S8acb806431d3cd51",
+      "text_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb"
+    },
+    "PMID:33916669": {
+      "kind": "pubmed_abstract",
+      "pmid": "33916669",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33916669/",
+      "title": "The Low-Carbohydrate Diet: Short-Term Metabolic Efficacy Versus Longer-Term Limitations.",
+      "organization": "PubMed record",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "dates_as_reported": {
+        "journal_pubdate": "2021 Apr 03"
+      },
+      "correction_notices": [],
+      "retrieved_at": "2026-10-26T08:09:07.782256+00:00",
+      "text_scope": "abstract_only",
+      "matched_queries": [
+        1
+      ],
+      "abstract_available": true,
+      "abstract_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a",
+      "ranking_positions": {
+        "bi_encoder": 17,
+        "cross_encoder": 3
+      },
+      "id": "S9cd65138f13e3191",
+      "text_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a"
+    }
+  },
+  "proposed_source_facts": {
+    "25178568": {
+      "abstract_sha256": "1ec6d10bee74eb93d2ee86d01b046f5c3ea536aff2c54d3647ae7c4918f2e421",
+      "rationale": "{\"design\": \"Randomized, parallel-group trial\", \"population\": \"148 men and women without clinical cardiovascular disease and diabetes\", \"intervention_comparator\": \"Low-carbohydrate (<40 g/d) vs. low-fat (<30% energy from fat) diet\", \"outcomes\": \"Weight, fat mass, cardiovascular risk factors (HDL, triglycerides)\", \"results\": \"At 12 months, low-carbohydrate group had greater decreases in weight (-3.5 kg), fat mass (-1.5%), and triglycerides, and greater increases in HDL cholesterol\", \"limitations\": \"Lack of clinical cardiovascular disease end points\", \"quote_ids\": [\"D1-Q2\", \"D1-Q3\", \"D1-Q4\"]}",
+      "facts": {
+        "design": "Randomized, parallel-group trial",
+        "population": "148 men and women without clinical cardiovascular disease and diabetes",
+        "intervention_comparator": "Low-carbohydrate (<40 g/d) vs. low-fat (<30% energy from fat) diet",
+        "outcomes": "Weight, fat mass, cardiovascular risk factors (HDL, triglycerides)",
+        "results": "At 12 months, low-carbohydrate group had greater decreases in weight (-3.5 kg), fat mass (-1.5%), and triglycerides, and greater increases in HDL cholesterol",
+        "limitations": "Lack of clinical cardiovascular disease end points",
+        "quote_ids": [
+          "D1-Q2",
+          "D1-Q3",
+          "D1-Q4"
+        ]
+      },
+      "quotations": [
+        {
+          "pmid": "25178568",
+          "quote": "OBJECTIVE: To examine the effects of a low-carbohydrate diet compared with a low-fat diet on body weight and cardiovascular risk factors.\n\nDESIGN: A randomized, parallel-group trial. (ClinicalTrials.gov: NCT00609271).\n\n"
+        },
+        {
+          "pmid": "25178568",
+          "quote": "SETTING: A large academic medical center.\n\nPARTICIPANTS: 148 men and women without clinical cardiovascular disease and diabetes.\n\n"
+        },
+        {
+          "pmid": "25178568",
+          "quote": "INTERVENTION: A low-carbohydrate (<40 g/d) or low-fat (<30% of daily energy intake from total fat [<7% saturated fat]) diet. Both groups received dietary counseling at regular intervals throughout the trial.\n\n"
+        }
+      ],
+      "status": "model_proposed_requires_review"
+    },
+    "16916310": {
+      "abstract_sha256": "eb600b3e1b57c1233f36d6679f249ce2207a428b068439ae5eae9cf67bca76fb",
+      "rationale": "{\"design\": \"Narrative discussion/commentary\", \"population\": \"General population, specifically mentioning Aboriginal people\", \"intervention_comparator\": \"Low-carbohydrate diet vs. low-fat diet\", \"outcomes\": \"Weight loss, markers for metabolic syndrome and type 2 diabetes\", \"results\": \"Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes\", \"limitations\": \"Not a primary clinical trial; relies on synthesis of existing studies and case history\", \"quote_ids\": [\"D2-Q3\", \"D2-Q8\"]}",
+      "facts": {
+        "design": "Narrative discussion/commentary",
+        "population": "General population, specifically mentioning Aboriginal people",
+        "intervention_comparator": "Low-carbohydrate diet vs. low-fat diet",
+        "outcomes": "Weight loss, markers for metabolic syndrome and type 2 diabetes",
+        "results": "Carbohydrate restriction leads to weight loss and improvement in markers for metabolic syndrome and type 2 diabetes",
+        "limitations": "Not a primary clinical trial; relies on synthesis of existing studies and case history",
+        "quote_ids": [
+          "D2-Q3",
+          "D2-Q8"
+        ]
+      },
+      "quotations": [
+        {
+          "pmid": "16916310",
+          "quote": " A case is made that these conditions are inter-related and may be caused by a single underlying factor related to the carbohydrate content of diet."
+        },
+        {
+          "pmid": "16916310",
+          "quote": " Recent studies and a case history demonstrate that carbohydrate consumption can drive appetite and over-eating while carbohydrate restriction leads to weight loss and improvement in the markers for metabolic syndrome"
+        }
+      ],
+      "status": "model_proposed_requires_review"
+    },
+    "33916669": {
+      "abstract_sha256": "7bb63db75f60467cf294621d0d7886a7d64f685ae235580df8c011316bbe585a",
+      "rationale": "{\"design\": \"Narrative review\", \"population\": \"General population\", \"intervention_comparator\": \"Low-carbohydrate diet\", \"outcomes\": \"Fat mass, remission of Type 2 Diabetes, long-term efficacy, safety\", \"results\": \"Short-term (up to 6 months) efficacy for fat mass reduction and T2D remission; long-term efficacy is disappointing with diminished benefits beyond 6 months\", \"limitations\": \"Narrative review; potential for nutritional imbalances, dyslipidaemia, and reduced fiber intake\", \"quote_ids\": [\"D3-Q4\", \"D3-Q5\", \"D3-Q6\"]}",
+      "facts": {
+        "design": "Narrative review",
+        "population": "General population",
+        "intervention_comparator": "Low-carbohydrate diet",
+        "outcomes": "Fat mass, remission of Type 2 Diabetes, long-term efficacy, safety",
+        "results": "Short-term (up to 6 months) efficacy for fat mass reduction and T2D remission; long-term efficacy is disappointing with diminished benefits beyond 6 months",
+        "limitations": "Narrative review; potential for nutritional imbalances, dyslipidaemia, and reduced fiber intake",
+        "quote_ids": [
+          "D3-Q4",
+          "D3-Q5",
+          "D3-Q6"
+        ]
+      },
+      "quotations": [
+        {
+          "pmid": "33916669",
+          "quote": "DATA SOURCES: We performed a narrative review, based on relevant articles written in English from a Pubmed search, using the terms 'low carbohydrate diet and metabolic health'.\n\n"
+        },
+        {
+          "pmid": "33916669",
+          "quote": "RESULTS: Evidence supports the efficacy of the LCD in the short-term (up to 6-months) for reduction in fat mass and remission of Type 2 Diabetes Mellitus (T2D)."
+        },
+        {
+          "pmid": "33916669",
+          "quote": " However, the longer-term efficacy of the LCD is disappointing, with diminishment of weight loss potential and metabolic benefits of the LCD beyond 6-months of its adoption."
+        }
+      ],
+      "status": "model_proposed_requires_review"
+    }
+  },
+  "coverage": "Bounded assessment of 3/10 available abstracts; all other sources remain unassessed in this draft. No full-text or exhaustive-search appraisal.",
+  "independently_reviewed": false,
+  "expert_validated": false
+}
