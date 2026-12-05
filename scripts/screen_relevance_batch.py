@@ -103,8 +103,6 @@ def label(value, claim):
     ]
 
     if "mismatch" in axes[:2]:
-        if "partial" in axes[:2]:
-            return "partial_match"
         return "likely_unrelated"
 
     if "unclear" in axes[:2]:
