@@ -1,15 +1,15 @@
-# Scientific Revision v5 — evidence-aware verifier correction
+# Scientific Revision v5.1 — evidence-aware verifier correction and replay
 
-**Purpose:** Produce a new, source-grounded, **unapproved** assessment candidate from the successful three-source verification output and the independent second model's critical review. Preserve original source texts, original output directories, research provenance, and the adjudication approval boundary.
+Produces a source-grounded, **unapproved** assessment candidate from a verification draft and a separate critical review. It preserves the original source texts and run history. The critical review supplies objections for appraisal and does not represent independent expert review.
 
-This is an incremental repository-local research workflow. It does **not** replace the scientific verifier or automatically revise the main production orchestrator. It uses the existing `scripts/local_quote_backend.py`, `scripts/verification_schemas.py`, and `scripts/adjudicate_batch.py`. No new dependencies are installed. The only model endpoint used is local Ollama `http://127.0.0.1:11434` with `qwen3:4b` by default. This version has **not** been run on your Mac's real abstracts yet.
+This workflow uses the existing quote anchoring, verifier schema, and adjudication gate. A fresh model call uses local Ollama at `http://127.0.0.1:11434` with `qwen3:4b` by default. A saved response can be replayed offline.
 
 ## What changes
 
 | Previous behavior | New workflow |
 | --- | --- |
 | Model summarizes three papers directly into claim criteria, possibly omitting narrower positive endpoints | Explicit **per-PMID evidence ledger** with measured endpoint, context, timing, outcome relation, quotation IDs, and limitations |
-| Valid JSON / quoted sources can still support wrong inferences | Checks source hashes, original anchors, full source coverage, criterion identity, complete sentence rationales, and lexical contradiction risks |
+| Valid JSON and exact quotations can carry wrong inferences | Checks source and criterion identities, flags quoted findings supported only by introductory text, and calls attention to unanchored durations and quantified vascular results labeled as mechanisms |
 | Reviewer can flag issues while saying `no_material_concerns_detected` | Contradiction is retained as an input defect; review findings are treated as objections, not scientific truth |
 | Missing timing/universality gets collapsed into `insufficient_evidence` | Generates separately flagged **proposed targeted retrieval intents** with criterion IDs |
 | A follow-up model might accidentally appear approved | All revised outputs remain `workflow_status=incomplete`, `review.decision=revise`, `adjudication_allowed=false`; existing adjudicator must reject them |
@@ -49,11 +49,174 @@ A successful revision creates **new** files under the specified output directory
 - `revision-audit.json` — input defects, changed criteria, audit warnings, trace hashes, adjudication disabled.
 - `revision-model-response.json` and `binding.json` — model trace and run binding.
 
+## Replay a saved response
+
+Pass `--replay-run /path/to/failed-v5-run` with the original verification and
+review directories and a fresh `--out-dir`. Replay verifies the prior binding
+and copies the saved response byte for byte. Complete reported findings can
+omit final punctuation. Appraisal warnings in `revision-audit.json` identify
+passages for source review.
+
+After inspecting the abstracts, optionally pass `--correction-file /path/to/correction.json`
+in another fresh run. The JSON object contains `original_response_sha256`
+(the SHA-256 of the saved `revision-model-response.json` bytes), `author`,
+`reason`, and `candidate` (a complete replacement for the decoded
+`message.content` object). Retain the source and criterion IDs and cite
+original quote anchors. The run records the correction separately from the
+original response and validates the replacement against the same source,
+criterion, and review gates. The resulting draft still requires scientific
+review before adjudication.
+
 ## Evidence interpretation example
 
 PMID:41666573 reports improved femoral blood flow under a specified stretching intervention/population. That does **not** establish a unique benefit from stretching immediately after waking, or the universal advice "always". PMID:38028788 studies blood-pressure outcomes (not direct blood-flow measurements). PMID:38918221 studies sleep outcomes and proposes a circulation mechanism, which should not be treated as direct circulation evidence.
 
-**No expert assessment is implied by the revision.** The next milestone is to test the model's actual revised candidate, perform a fresh separate scientific review, and evaluate on independently labeled unseen claims. Retrieval intents can then be mapped to the existing adaptive query planner; they are not yet executed by this command.
+**No expert assessment is implied by the revision.** Inspect the actual revised candidate, perform a fresh scientific review, and evaluate on independently labeled unseen claims.
+
+## Run one targeted PubMed follow-up
+
+For a successful revision that requests `targeted_retrieval`, map one or two
+of its criterion gaps to a JSON search specification. The exposure and outcome
+anchors must come from the unchanged claim. Supply neutral synonyms for the
+same concepts. For a timing, population, or comparator gap, use a context
+phrase present in both the claim and the targeted criterion. This example
+uses `C2` for the timing gap. Use the ID from your own `retrieval-plan.json`.
+
+```json
+{
+  "exposure": "stretch your body",
+  "outcome": "circulation",
+  "targets": [
+    {
+      "criterion_id": "C2",
+      "gap_type": "timing",
+      "context": "after waking up",
+      "exposure_terms": ["stretching"],
+      "outcome_terms": ["blood flow"],
+      "context_terms": ["upon waking"]
+    }
+  ]
+}
+```
+
+From the repository root, validate the plan offline first. Replace the example
+paths with the revision, search specification, and prior evidence artifacts for
+the same claim. Repeat `--prior-evidence` for each available earlier round.
+
+```bash
+python scripts/retrieve_evidence_gaps.py \
+  --revision-dir /path/to/revision \
+  --claims-file data/processed/claims/fitness-02.json \
+  --search-spec /path/to/search-spec.json \
+  --prior-evidence /path/to/evidence-input.json \
+  --dry-run
+```
+
+For live retrieval, set `NCBI_EMAIL` to your PubMed contact email and replace
+`--dry-run` with `--out-dir /path/to/new-round`. The command caps the round
+at two searches with up to 20 results each. Rerun with the same arguments to
+resume from the checkpoint. The output `evidence-input.json` contains new
+candidates for relevance screening, and `state.json` records query targets,
+hashes, and PubMed request history.
+
+## Record abstract screening for the targeted round
+
+Print the review packet with the complete abstract anchors and a notes template.
+Assess the intervention, measured outcome, and context for **each** criterion
+that retrieved an available abstract.
+
+```bash
+python scripts/screen_evidence_gaps.py --evidence /path/to/round/evidence-input.json
+```
+
+Save the packet's `notes_template` as a separate JSON file. Keep its
+`evidence_sha256`, fill in the reviewer and method (`human` or `assisted`), and
+add one decision per criterion and PMID. A decision uses the shared relevance
+screening schema. This example uses placeholder identifiers and quote IDs.
+
+```json
+{
+  "criterion_id": "C2",
+  "pmid": "123",
+  "assessment": {
+    "exposure": {"match": "match", "quote_ids": ["Q2"]},
+    "outcome": {"match": "match", "quote_ids": ["Q3"]},
+    "context": {"match": "partial", "quote_ids": ["Q2"]},
+    "needs_scope_clarification": false,
+    "reason": "The trial reports a morning intervention and vascular measurements.",
+    "gaps": ["The abstract does not specify time since waking."]
+  }
+}
+```
+
+```bash
+python scripts/screen_evidence_gaps.py \
+  --evidence /path/to/round/evidence-input.json \
+  --notes /path/to/screening-notes.json \
+  --out-dir /path/to/new-screening-run
+```
+
+The report preserves each screen, the supporting quotations, the input hashes,
+and the next action for each criterion. A directly matching abstract becomes a
+candidate for appraisal alongside the prior evidence. Indirect or unrelated
+abstracts with no direct match leave that criterion unresolved. An unavailable
+abstract is recorded separately. This step stays at abstract-level relevance
+and leaves scientific verification and adjudication to their existing steps.
+
+## Checkpoint the screening handoff in LangGraph
+
+Use a one-claim worklist with the exact claim object from the targeted evidence
+file and no reviewed assessment attached. Create a JSON manifest next to the
+files it names, or use absolute paths:
+
+```json
+{
+  "evidence": "evidence-input.json",
+  "notes": "screening-notes.json",
+  "screening": "targeted-screening.json",
+  "assessment": "assessment-draft.json"
+}
+```
+
+The assessment is the earlier, unapproved assessment that supplied the targeted
+criteria. Run the controller with a new output directory:
+
+```bash
+python scripts/claim_workflow.py \
+  --worklist /path/to/one-claim-worklist.json \
+  --targeted-handoff /path/to/handoff.json \
+  --run-dir /path/to/new-workflow-run
+```
+
+The controller checks the report against the source abstracts and screening notes,
+matches criterion IDs and wording against the earlier assessment, and saves the
+decision in its SQLite checkpoint. With no candidates it records
+`targeted_criterion_review_required`. With candidates it records
+`targeted_appraisal_required` and exports `targeted-appraisal-bundle.json` with
+the candidate and prior abstracts, then pauses for appraisal notes.
+
+The notes use the same inputs as `prepare_assessment_draft.py --notes`:
+`claim_id`, `claim_text_sha256`, `reviewer`, `source_reviews`, `criteria`,
+`summary`, and `evidence_gaps`. Add `bundle_sha256` with the SHA-256 of the
+exact `targeted-appraisal-bundle.json` file. Each source review supplies the
+abstract hash and rationale. Preserve the bundle's criterion IDs, wording,
+and roles. Cite each supporting abstract by PMID and exact quotation.
+
+Resume the same checkpoint by adding `--appraisal-notes`:
+
+```bash
+python scripts/claim_workflow.py \
+  --worklist /path/to/one-claim-worklist.json \
+  --targeted-handoff /path/to/handoff.json \
+  --run-dir /path/to/new-workflow-run \
+  --appraisal-notes /path/to/appraisal-notes.json
+```
+
+Successful appraisal saves `targeted-assessment-draft.json` with status
+`targeted_draft_requires_review`. An invalid submission leaves the waiting
+checkpoint available for a corrected submission. Rerunning the same accepted
+submission reuses the draft. This handoff makes no model calls and issues no
+verdict. The draft requires critical review.
 
 ## Limitations
 

@@ -33,6 +33,10 @@ def read_json(path: Path):
 
 def write_once(path: Path, value):
     raw=(json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2)+'\n').encode()
+    write_bytes_once(path, raw)
+
+
+def write_bytes_once(path: Path, raw: bytes):
     if path.exists():
         if path.read_bytes()!=raw:
             raise ValueError('Refusing to overwrite different artifact: ' + str(path))
@@ -75,6 +79,10 @@ def run(args):
         if (output==protected or output.is_relative_to(protected)
                 or protected.is_relative_to(output)):
             raise ValueError('Output must be separate from BOTH original input directories')
+    if args.replay_run and args.offline_response:
+        raise ValueError('Choose --replay-run OR --offline-response, not both')
+    if args.correction_file and not args.replay_run:
+        raise ValueError('--correction-file requires --replay-run')
     if output.exists() and any(output.iterdir()) and not args.dry_run:
         raise ValueError('Output directory is nonempty: use a new one to preserve history')
     draft,db=read_json(source_dir/'assessment-draft.json')
@@ -126,7 +134,68 @@ def run(args):
         print('STATUS: dry_run_ok; original artifacts unchanged; no files or model calls')
         return 0
 
-    model_digest='offline_test_response' if args.offline_response else identity(args.model)
+    # Replay the saved response from a FAILED local model run. Hash-match the
+    # exact original source inputs and prompt before trusting a saved payload.
+    # This does not fabricate a response or permit a bypass of adjudication.
+    replay_metadata = None
+    correction = None
+    correction_metadata = None
+    if args.replay_run:
+        previous = args.replay_run.expanduser().resolve()
+        if previous == output or previous.is_relative_to(output) or output.is_relative_to(previous):
+            raise ValueError('Replay output must be separate from original model run')
+        prior_binding, prior_binding_bytes = read_json(previous/'binding.json')
+        prior_response, prior_response_bytes = read_json(previous/'revision-model-response.json')
+        expected = {
+            'source_draft_sha256': digest(db),
+            'source_selection_sha256': digest(sb),
+            'review_report_sha256': digest(rb),
+            'prompt_sha256': digest(prompt.encode()),
+            'schema_sha256': digest(json.dumps(schema,sort_keys=True).encode()),
+        }
+        for name, fingerprint in expected.items():
+            if prior_binding.get(name) != fingerprint:
+                raise ValueError('Replay binding mismatch: '+name)
+        original_code = prior_binding.get('code_sha256') or {}
+        if original_code != {
+            'contracts.py':'ee98b994bc6be12d84d80ad2867d3ce8004b7897a56a9ae841034c0ead201a83',
+            'revise_existing_draft.py':'5f37e1df2136801e416b749d4d41f0317cba71a8f276d75d556c56b4d7e38b75',
+        }:
+            raise ValueError('Replay source code differs from original v5; refusing unknown provenance')
+        if (prior_binding.get('schema_version') != 'scientific-revision-binding-v5'
+                or prior_binding.get('model') != args.model
+                or not prior_binding.get('model_digest')):
+            raise ValueError('Replay model identity missing or changed')
+        observed = prior_response.get('prompt_eval_count')
+        if (prior_response.get('done') is not True or prior_response.get('done_reason') != 'stop'
+                or type(observed) is not int or observed <= 0
+                or observed + output_cap + 512 > ctx):
+            raise ValueError('Replay requires a complete, context-safe original model response')
+        if not isinstance((prior_response.get('message') or {}).get('content'),str):
+            raise ValueError('Replay model response missing content')
+        replay_metadata = {'previous_binding_sha256':digest(prior_binding_bytes),
+                           'previous_response_sha256':digest(prior_response_bytes),
+                           'previous_run':str(previous)}
+        if args.correction_file:
+            correction_path = args.correction_file.expanduser().resolve()
+            if correction_path.is_relative_to(output):
+                raise ValueError('Keep the correction file separate from replay output')
+            correction, correction_bytes = read_json(correction_path)
+            if (not isinstance(correction, dict)
+                    or set(correction) != {'original_response_sha256', 'author', 'reason', 'candidate'}
+                    or correction['original_response_sha256'] != digest(prior_response_bytes)
+                    or not isinstance(correction['candidate'], dict)
+                    or not all(isinstance(correction[k], str) and correction[k].strip()
+                               for k in ('author', 'reason'))):
+                raise ValueError('Expected a correction with author, reason and the exact saved response hash')
+            correction_metadata = {'file_sha256': digest(correction_bytes),
+                                   'author': correction['author'], 'reason': correction['reason']}
+
+    model_digest = (prior_binding['model_digest'] if args.replay_run else
+                    'offline_test_response' if args.offline_response else identity(args.model))
+    execution_mode = ('corrected_replay' if correction else
+                      'validated_replay' if args.replay_run else
+                      'offline_test_response' if args.offline_response else 'new_model_call')
     binding={
         'schema_version':'scientific-revision-binding-v5',
         'source_draft_sha256':digest(db),
@@ -136,6 +205,9 @@ def run(args):
                        ('contracts.py','revise_existing_draft.py')},
         'model':args.model if not args.offline_response else None,
         'model_digest':model_digest,
+        'execution_mode':execution_mode,
+        'replay_provenance':replay_metadata,
+        'correction_provenance':correction_metadata,
         'prompt_sha256':digest(prompt.encode()),
         'schema_sha256':digest(json.dumps(schema,sort_keys=True).encode()),
         'reviewer_defects':defects,
@@ -145,13 +217,20 @@ def run(args):
     write_once(output/'binding.json',binding)
 
     try:
-        if args.offline_response:
+        if args.replay_run:
+            raw=prior_response
+        elif args.offline_response:
             candidate,_=read_json(args.offline_response)
             raw={'done':True,'done_reason':'stop','message':{'content':json.dumps(candidate)},
                  'source':'offline_test_response','prompt_eval_count':None}
         else:
             raw=llm_call(prompt,schema,args.model,ctx,output_cap)
-        write_once(output/'revision-model-response.json',raw)
+        if args.replay_run:
+            write_bytes_once(output/'revision-model-response.json', prior_response_bytes)
+        else:
+            write_once(output/'revision-model-response.json',raw)
+        if correction:
+            write_bytes_once(output/'replay-correction.json', correction_bytes)
         print('GENERATION:',{k:raw.get(k) for k in ('done_reason','prompt_eval_count','eval_count')})
         if raw.get('done') is not True or raw.get('done_reason')!='stop':
             raise ValueError('Incomplete model generation; no draft saved')
@@ -159,8 +238,11 @@ def run(args):
             used=raw.get('prompt_eval_count')
             if type(used) is not int or used<1 or used+output_cap+512>ctx:
                 raise ValueError('Missing/unsafe observed input tokens; no draft saved')
-        candidate=json.loads(raw['message']['content'])
+        candidate = correction['candidate'] if correction else json.loads(raw['message']['content'])
         revised,ledger,plan,deltas=decode_revision(candidate,draft,refs)
+        if correction:
+            revised['review']['reviewer'] = 'v5-corrected-replay-unapproved'
+            ledger['scope'] = 'Source appraisals from a separately documented correction. Requires scientific review.'
         revised['review']['assessment_sha256']=assessment_hash(revised)
         ReadyReport.model_validate(revised)
         from verification_schemas import sha
@@ -180,6 +262,8 @@ def run(args):
             'status':'candidate_requires_new_review',
             'adjudication_allowed':False,
             'claim_id':draft['claim']['claim_id'],
+            'execution_mode':execution_mode,
+            'correction_provenance':correction_metadata,
             'input_reviewer_defects':defects,
             'scientific_warnings':risks,
             'original_draft_sha256':digest(db),
@@ -220,6 +304,9 @@ def main():
     p.add_argument('--output-tokens',type=int,default=3072)
     p.add_argument('--dry-run',action='store_true')
     p.add_argument('--offline-response',type=Path,help='Development fixture: never marks review complete')
+    p.add_argument('--replay-run',type=Path,help='Reuse original completed Ollama response from a failed v5 run with input and model provenance checks; no model call')
+    p.add_argument('--correction-file', type=Path,
+                   help='Use a documented replacement candidate bound to the saved response; requires --replay-run')
     args=p.parse_args()
     if args.num_ctx<4096 or args.output_tokens<1024 or args.output_tokens>=args.num_ctx:
         p.error('Unsafe context/output budget')

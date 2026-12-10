@@ -281,4 +281,146 @@ class ReadyReport:
         self.assertNotEqual(r.returncode,0)
         self.assertEqual((self.output/'keep.txt').read_text(),'do not touch')
 
+
+class PeriodlessAndReplayTests(unittest.TestCase):
+    def setUp(self):
+        self.draft,self.raw,self.selection,self.reviewer=fixture()
+        self.prompt,self.schema,self.refs=build_request(self.draft,self.reviewer,anchors)
+
+    def test_three_actual_periodless_source_findings_are_accepted(self):
+        v=candidate(self.draft)
+        texts={
+            'PMID:38028788':'systolic and diastolic blood pressure improved in groups that trained (FT, MT, FTSAH, MTSAH) compared to control groups',
+            'PMID:38918221':'Stretching exercises showed positive trends in sleep quality improvement (trivial to very large magnitudes) in individuals with sleep disorders',
+            'PMID:41666573':'Passive stretching for 40 min acutely lowered blood glucose by 24-28 mg/dL, chronically improves femoral blood flow by 30% and flow-mediated dilation by 25%',
+        }
+        for c in v['source_appraisals']:
+            c['reported_finding']=texts[c['source_id']]
+        result,ledger,plan,delta=decode_revision(v,self.draft,self.refs)
+        self.assertEqual(len(ledger['source_appraisals']),3)
+        self.assertFalse(plan['adjudication_allowed'])
+        self.assertEqual(result['workflow_status'],'incomplete')
+        self.assertEqual(self.draft['criteria'][0]['rationale'],
+                         'The paper reports glucose reduction but not morning timing.')
+
+    def test_dangling_fragments_still_rejected(self):
+        for ending in ('but not the','compared with','reported by','after the','post-wak'):
+            v=candidate(self.draft)
+            v['source_appraisals'][0]['reported_finding']='This study found changes in blood pressure '+ending
+            with self.subTest(ending=ending),self.assertRaisesRegex(ValueError,'possibly truncated'):
+                decode_revision(v,self.draft,self.refs)
+
+    def test_flags_results_citation_timing_and_measured_flow_mismatches(self):
+        pressure = 'BACKGROUND: The study examined blood pressure.'
+        sleep = 'RESULTS: The review reports modest changes in sleep quality.'
+        flow = 'RESULTS: The review reports improved femoral blood flow by 30%.'
+        examples = [
+            ('PMID:38028788', pressure + ' RESULTS: Blood pressure varied.', pressure,
+             'Timing unspecified', 'proxy_measured'),
+            ('PMID:38918221', sleep, sleep, 'Acute effects after 40 minutes', 'mechanism_proposed'),
+            ('PMID:41666573', flow + ' The intervention lasted 40 min.', flow,
+             'After 40 minutes', 'mechanism_proposed'),
+        ]
+        revised, ledger, _, _ = decode_revision(candidate(self.draft), self.draft, self.refs)
+        for card, (source_id, text, quote, timing, relation) in zip(ledger['source_appraisals'], examples):
+            self.assertEqual(card['source_id'], source_id)
+            revised['sources'][source_id]['text'] = text
+            card.update(timing=timing, outcome_relation=relation,
+                        citations=[{'source_id':source_id, 'quote':quote}])
+
+        issues = {(item['source_id'], item['code']) for item in risk_flags(revised, ledger)}
+        self.assertEqual(issues, {
+            ('PMID:38028788', 'RESULTS_CITATION_NEEDED'),
+            ('PMID:38918221', 'DURATION_NOT_FOUND_IN_SOURCE'),
+            ('PMID:41666573', 'QUANTIFIED_VASCULAR_RESULT_REQUIRES_CHECK'),
+        })
+
+class ReplayCLITests(CLIIntegrationTests):
+    def setUp(self):
+        super().setUp()
+        from contracts import digest
+        self.previous=self.root/'previous_failed_v5'
+        self.previous.mkdir()
+        prompt,schema,refs=build_request(self.draft,self.reviewer,anchors)
+        binding={
+            'schema_version':'scientific-revision-binding-v5',
+            'source_draft_sha256':digest(self.raw),
+            'source_selection_sha256':digest((self.verification/'source-selection.json').read_bytes()),
+            'review_report_sha256':digest((self.review/'review-report.json').read_bytes()),
+            'prompt_sha256':digest(prompt.encode()),
+            'schema_sha256':digest(json.dumps(schema,sort_keys=True).encode()),
+            'model':'qwen3:4b','model_digest':'sha-test-only',
+            'code_sha256':{
+              'contracts.py':'ee98b994bc6be12d84d80ad2867d3ce8004b7897a56a9ae841034c0ead201a83',
+              'revise_existing_draft.py':'5f37e1df2136801e416b749d4d41f0317cba71a8f276d75d556c56b4d7e38b75',
+            }
+        }
+        (self.previous/'binding.json').write_text(json.dumps(binding))
+        value=candidate(self.draft)
+        for card in value['source_appraisals']:
+            card['reported_finding']='The paper reports a context-specific finding without a terminal period'
+        response={'done':True,'done_reason':'stop','prompt_eval_count':3021,
+                  'eval_count':1259,'message':{'content':json.dumps(value)}}
+        (self.previous/'revision-model-response.json').write_text(json.dumps(response))
+
+    def test_replay_saved_model_response_without_ollama(self):
+        r=self.cli('--replay-run',str(self.previous))
+        self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+        self.assertIn('candidate_requires_new_review',r.stdout)
+        self.assertFalse(json.loads((self.output/'revision-audit.json').read_text())['adjudication_allowed'])
+        b=json.loads((self.output/'binding.json').read_text())
+        self.assertEqual(b['execution_mode'],'validated_replay')
+        self.assertEqual(b['model_digest'],'sha-test-only')
+        self.assertEqual(b['replay_provenance']['previous_run'],str(self.previous.resolve()))
+
+    def test_replay_refuses_changed_prompt_or_draft(self):
+        prior=self.previous/'binding.json'
+        b=json.loads(prior.read_text());b['source_draft_sha256']='0'*64
+        prior.write_text(json.dumps(b))
+        r=self.cli('--replay-run',str(self.previous))
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn('Replay binding mismatch',r.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_replay_rejects_incomplete_generation(self):
+        file=self.previous/'revision-model-response.json'
+        value=json.loads(file.read_text());value['done_reason']='length'
+        file.write_text(json.dumps(value))
+        r=self.cli('--replay-run',str(self.previous))
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn('complete, context-safe',r.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_corrected_replay_preserves_original_bytes_and_review_boundary(self):
+        response = (self.previous/'revision-model-response.json').read_bytes()
+        replacement = candidate(self.draft)
+        replacement['summary'] = 'A separately documented source appraisal remains unapproved.'
+        correction = self.root/'correction.json'
+        correction.write_text(json.dumps({
+            'author':'test source reviewer', 'reason':'Correct source interpretation.',
+            'original_response_sha256':digest(response), 'candidate':replacement,
+        }))
+        result = self.cli('--replay-run',str(self.previous),'--correction-file',str(correction))
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertEqual((self.output/'revision-model-response.json').read_bytes(),response)
+        self.assertEqual((self.output/'replay-correction.json').read_bytes(),correction.read_bytes())
+        draft = json.loads((self.output/'assessment-draft.json').read_bytes())
+        self.assertEqual(draft['summary'],replacement['summary'])
+        self.assertEqual(draft['review']['decision'],'revise')
+        self.assertIsNone(draft['proposed_verdict'])
+        audit = json.loads((self.output/'revision-audit.json').read_bytes())
+        self.assertEqual(audit['execution_mode'],'corrected_replay')
+        self.assertFalse(audit['adjudication_allowed'])
+
+    def test_correction_bound_to_wrong_response_is_rejected(self):
+        correction = self.root/'correction.json'
+        correction.write_text(json.dumps({
+            'author':'test source reviewer', 'reason':'Correct source interpretation.',
+            'original_response_sha256':'0'*64, 'candidate':candidate(self.draft),
+        }))
+        result = self.cli('--replay-run',str(self.previous),'--correction-file',str(correction))
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('exact saved response hash',result.stderr)
+        self.assertFalse(self.output.exists())
+
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -1,4 +1,4 @@
-"""Persistent claim controller: reviewed assessment -> validated adjudication."""
+"""Persistent claim controller for evidence review and validated adjudication."""
 
 import argparse
 from importlib.metadata import version
@@ -29,6 +29,9 @@ class ClaimState(TypedDict):
     retrieval: dict | None
     screening: dict | None
     verification: dict | None
+    targeted_handoff: dict
+    targeted_screening: dict
+    targeted_appraisal: dict
     retrieval_allowed: bool
     input_hash: str
     status: str
@@ -68,6 +71,9 @@ def append_event(state, action, **details):
 
 def plan(state, retrieval_settings=None, verification_settings=None):
     # Readiness routing; scientific planning is a separate component.
+    if state.get("targeted_handoff"):
+        return {"status": "checking_targeted_screening"}
+
     if state["submissions"] >= state["max_submissions"]:
         return {
             "status": "blocked_submission_limit",
@@ -96,6 +102,9 @@ def plan(state, retrieval_settings=None, verification_settings=None):
 
 
 def route(state):
+    if state["status"] == "checking_targeted_screening":
+        return "apply_targeted_screening"
+
     if state["status"] == "blocked_submission_limit":
         return END
 
@@ -309,10 +318,91 @@ def retrieval_node(state, settings):
     }
 
 
-def make_graph(checkpointer, retrieval_settings=None, verification_settings=None):
+def apply_targeted_screening(state, output):
+    from targeted_screening_handoff import load_handoff
+
+    expected = state["targeted_handoff"]
+    claim, screening, bundle = load_handoff(expected["manifest"]["path"])
+    if screening["inputs"] != expected or claim != state["claim_spec"]:
+        raise ValueError("Targeted screening inputs changed before checkpointing")
+
+    status = "targeted_criterion_review_required"
+    action = "review_unresolved_targeted_criteria"
+    if bundle is not None:
+        path = output / "targeted-appraisal-bundle.json"
+        if path.exists() and json.loads(path.read_bytes()) != bundle:
+            raise ValueError("Existing targeted appraisal bundle differs")
+        if not path.exists():
+            dump(path, bundle)
+        screening["appraisal_bundle"] = artifact_ref(path)
+        status = "targeted_appraisal_required"
+        action = "appraise_candidates_alongside_prior_evidence"
+
+    return {
+        "targeted_screening": screening,
+        "status": status,
+        "pending_action": action,
+        "history": append_event(
+            state, "targeted_screening_recorded", sha256=expected["screening"]["sha256"],
+        ),
+    }
+
+
+def await_targeted_appraisal(state, output):
+    from targeted_screening_handoff import draft_from_notes
+
+    bundle = state["targeted_screening"]["appraisal_bundle"]
+    notes = interrupt({
+        "claim_id": state["claim_id"],
+        "appraisal_bundle": bundle,
+        "required": "Appraisal notes for the exact bundle (--appraisal-notes).",
+    })
+    draft = draft_from_notes(bundle, notes)
+    path = output / "targeted-assessment-draft.json"
+    if path.exists() and json.loads(path.read_bytes()) != draft:
+        raise ValueError("Existing targeted assessment draft differs")
+    if not path.exists():
+        dump(path, draft)
+
+    return {
+        "targeted_appraisal": {"notes": notes, "draft": artifact_ref(path)},
+        "status": "targeted_draft_requires_review",
+        "pending_action": "critically_review_targeted_assessment",
+        "history": append_event(state, "targeted_draft_saved", notes_sha256=notes["sha256"]),
+    }
+
+
+def after_targeted_screening(state):
+    return "await_targeted_appraisal" if state["targeted_screening"].get("appraisal_bundle") else END
+
+
+def resume_targeted_appraisal(graph, config, notes_path):
+    from targeted_screening_handoff import draft_from_notes
+
+    snapshot = graph.get_state(config)
+    notes = artifact_ref(notes_path)
+    if completed := snapshot.values.get("targeted_appraisal"):
+        if notes != completed["notes"]:
+            raise ValueError("Appraisal already recorded; preserve this workflow run")
+        return
+    if snapshot.next != ("await_targeted_appraisal",) or not any(
+        task.interrupts for task in snapshot.tasks
+    ):
+        raise ValueError("Claim is not waiting for targeted appraisal notes")
+    bundle = snapshot.values["targeted_screening"]["appraisal_bundle"]
+    draft_from_notes(bundle, notes)
+    graph.invoke(Command(resume=notes), config)
+
+
+def make_graph(checkpointer, retrieval_settings=None, verification_settings=None, targeted_output=None):
     graph = StateGraph(ClaimState)
 
     graph.add_node("plan", lambda state: plan(state, retrieval_settings, verification_settings))
+    if targeted_output is not None:
+        graph.add_node("apply_targeted_screening", lambda state: apply_targeted_screening(state, targeted_output))
+        graph.add_node("await_targeted_appraisal", lambda state: await_targeted_appraisal(state, targeted_output))
+        graph.add_conditional_edges("apply_targeted_screening", after_targeted_screening)
+        graph.add_edge("await_targeted_appraisal", END)
     if verification_settings:
         graph.add_node("verify", lambda state: verification_node(state, verification_settings))
         graph.add_edge("verify", "await_assessment")
@@ -498,6 +588,10 @@ def export_state(folder, state, interrupted):
         "history": state["history"],
         "adjudication": result,
     }
+    if state.get("targeted_screening"):
+        row["targeted_screening"] = state["targeted_screening"]
+    if state.get("targeted_appraisal"):
+        row["targeted_appraisal"] = state["targeted_appraisal"]
 
     filename = (
         sha(state["claim_id"].encode())[:16]
@@ -509,9 +603,36 @@ def export_state(folder, state, interrupted):
 
 
 def run(args):
+    targeted_path = getattr(args, "targeted_handoff", None)
+    appraisal_notes = getattr(args, "appraisal_notes", None)
+    if appraisal_notes and not targeted_path:
+        raise ValueError("--appraisal-notes requires --targeted-handoff")
     snapshot_path = getattr(args, "screening_review", None)
     screening = artifact_ref(snapshot_path) if snapshot_path else None
     initial = seeds(args.worklist, args.source_review, screening)
+    folder = Path(args.run_dir).resolve()
+    if appraisal_notes and Path(appraisal_notes).resolve().is_relative_to(folder):
+        raise ValueError("Keep appraisal notes separate from the workflow run")
+    if targeted_path:
+        import targeted_screening_handoff
+
+        if snapshot_path or getattr(args, "retrieve", False) or args.resume or args.assessment:
+            raise ValueError("Use targeted screening as a separate checkpointed handoff")
+        claim, report, _ = targeted_screening_handoff.load_handoff(targeted_path)
+        if len(initial) != 1 or initial[0]["claim_spec"] != claim:
+            raise ValueError("Targeted screening claim differs from the worklist")
+        if initial[0]["assessment"]:
+            raise ValueError("Use a worklist without a reviewed assessment for targeted screening")
+        refs = report["inputs"]
+        inputs = [Path(args.worklist).resolve(), *(Path(ref["path"]) for ref in refs.values())]
+        if any(path.is_relative_to(folder) for path in inputs):
+            raise ValueError("Keep targeted screening inputs outside the workflow run")
+        initial[0]["targeted_handoff"] = refs
+        initial[0]["input_hash"] = digest_json({
+            "worklist": initial[0]["input_hash"],
+            "targeted_handoff": refs,
+            "handoff_code_sha256": sha(Path(targeted_screening_handoff.__file__).read_bytes()),
+        })
     if screening:
         snapshot_rows, _, _ = draft_preparer.snapshot_claims(snapshot_path)
         known = {s["claim_id"] for s in initial}
@@ -524,7 +645,6 @@ def run(args):
             if not row:
                 state["screening"] = None
 
-    folder = Path(args.run_dir).resolve()
     retrieval_settings = (
         {
             "root": str(folder / "retrieval"),
@@ -612,7 +732,13 @@ def run(args):
         with SqliteSaver.from_conn_string(
             checkpoint_path
         ) as saver:
-            graph = make_graph(saver, retrieval_settings, verification_settings)
+            graph = make_graph(saver, retrieval_settings, verification_settings, folder if targeted_path else None)
+
+            if appraisal_notes:
+                resume_targeted_appraisal(graph, {
+                    "configurable": {"thread_id": initial[0]["claim_id"]},
+                    "recursion_limit": 30,
+                }, appraisal_notes)
 
             if args.resume:
                 config = {
@@ -623,7 +749,6 @@ def run(args):
                 }
 
                 snapshot = graph.get_state(config)
-
                 if (
                     not snapshot.values
                     or not any(
@@ -674,6 +799,12 @@ def run(args):
 
                 snapshot = graph.get_state(config)
                 saved = dict(snapshot.values)
+                appraisal = (saved.get("targeted_screening") or {}).get("appraisal_bundle")
+                if appraisal and artifact_ref(appraisal["path"]) != appraisal:
+                    raise ValueError("Saved targeted appraisal bundle changed")
+                draft = (saved.get("targeted_appraisal") or {}).get("draft")
+                if draft and artifact_ref(draft["path"]) != draft:
+                    raise ValueError("Saved targeted assessment draft changed")
 
                 if paused is not None:
                     saved.update(
@@ -867,6 +998,8 @@ if __name__ == "__main__":
     )
 
     parser.add_argument("--screening-review", help="Saved screening-review checkpoint export")
+    parser.add_argument("--targeted-handoff", help="Manifest for one completed targeted screening round")
+    parser.add_argument("--appraisal-notes", help="Appraisal notes for a waiting targeted handoff")
     parser.add_argument("--verification-model", default="qwen3:4b")
     parser.add_argument("--max-verify-sources", type=int, choices=(1, 2, 3), default=2)
     parser.add_argument("--max-new-calls", type=int, default=3)

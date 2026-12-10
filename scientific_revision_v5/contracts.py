@@ -24,6 +24,24 @@ HEX64 = re.compile(r'^[a-f0-9]{64}$')
 END_SENTENCE = re.compile(r'[.!?][\"\'\u2019\u201d)]?\s*$')
 
 
+# A missing period alone does not imply truncation in structured LLM text.
+# These common trailing fragments *can* indicate an incomplete sentence.
+DANGLING_ENDING = re.compile(
+    r'(?:\b(?:a|an|the|and|or|but|of|for|to|in|with|from|by|at|on|after|'
+    r'before|if|than|as|that|which|while|not|because|between|including|'
+    r'under|use|uses|using|post-wak)\b|[-,:;/\[(])\s*$', re.I
+)
+RESULTS_HEADING = re.compile(r'\b(?:results|findings)\s*:', re.I)
+DURATION = re.compile(
+    r'\b(\d+(?:\.\d+)?)\s*[-–]?\s*(min(?:ute)?s?|hours?|days?|weeks?|months?|years?)\b',
+    re.I,
+)
+QUANTIFIED_FLOW = re.compile(
+    r'\b(?:blood flow|flow[-– ]mediated dilation)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%',
+    re.I,
+)
+
+
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -207,9 +225,15 @@ def build_request(draft: dict, reviewer: dict, anchor_fn: Callable[[str], dict])
 def _complete_sentence(text: object, description: str) -> str:
     _need(isinstance(text, str) and len(text.strip()) >= 18,
           description + ' missing or too short')
-    _need(bool(END_SENTENCE.search(text.strip())),
-          description + ' ends without sentence punctuation (possibly truncated)')
-    return text.strip()
+    clean = text.strip()
+    # Complete evidence descriptions commonly omit a terminal full stop in JSON.
+    # Neither auto-append punctuation nor silently repair the source statement.
+    # Look instead for clear dangling phrases, leaving semantic completeness for
+    # scientific review; this cannot prove a statement is not truncated.
+    if not END_SENTENCE.search(clean):
+        _need(not DANGLING_ENDING.search(clean),
+              description + ' has a dangling ending (possibly truncated)')
+    return clean
 
 
 def decode_revision(value: dict, original: dict, refs: dict) -> tuple[dict, dict, dict, list]:
@@ -310,12 +334,42 @@ def decode_revision(value: dict, original: dict, refs: dict) -> tuple[dict, dict
     return revised, ledger, plan, deltas
 
 
+def _durations(text: str) -> set[tuple[str, str]]:
+    return {(amount, unit.casefold().rstrip('s')[:3]) for amount, unit in DURATION.findall(text)}
+
+
+def _appraisal_flags(card: dict, source: str, circulation_claim: bool) -> list[dict]:
+    quotes = [norm(item['quote']) for item in card['citations']]
+    source = norm(source)
+    heading = RESULTS_HEADING.search(source)
+    issues = []
+
+    def flag(code, detail):
+        issues.append({'code': code, 'severity': 'review', 'source_id': card['source_id'],
+                       'detail': detail})
+
+    if heading and all(quote in source[:heading.start()] for quote in quotes):
+        flag('RESULTS_CITATION_NEEDED',
+             'All selected quotations precede the abstract results. Cite the passages reporting the finding.')
+
+    if _durations(card['timing']) - _durations(source):
+        flag('DURATION_NOT_FOUND_IN_SOURCE',
+             'At least one stated duration has no literal match in this abstract. Verify its attribution.')
+
+    if (circulation_claim and card['outcome_relation'] == 'mechanism_proposed'
+            and any(QUANTIFIED_FLOW.search(quote) for quote in quotes)):
+        flag('QUANTIFIED_VASCULAR_RESULT_REQUIRES_CHECK',
+             'The quotation reports a quantified vascular result. Distinguish the measured endpoint from proposed mechanisms.')
+    return issues
+
+
 def risk_flags(revised: dict, ledger: dict) -> list[dict]:
     """Non-semantic red flags only; evidence direction remains a human judgement."""
     issues=[]
     claim=revised['claim']['claim_text'].casefold()
     core = [c for c in revised['criteria'] if c['role']=='core']
-    if 'circulation' in claim or 'blood flow' in claim:
+    circulation_claim = 'circulation' in claim or 'blood flow' in claim
+    if circulation_claim:
         flow = [card for card in ledger['source_appraisals']
                 if re.search(r'\b(?:blood flow|femoral blood flow|flow-mediated dilation)\b',
                              ' '.join(c['quote'] for c in card['citations']), re.I)]
@@ -330,6 +384,9 @@ def risk_flags(revised: dict, ledger: dict) -> list[dict]:
                                'severity':'major','criterion_id':criterion['criterion_id'],
                                'detail':'Check blanket no-evidence statement against narrower blood-flow result.'})
     for card in ledger['source_appraisals']:
+        issues.extend(_appraisal_flags(
+            card, revised['sources'][card['source_id']]['text'], circulation_claim,
+        ))
         citations_text=' '.join(c['quote'] for c in card['citations']).casefold()
         if (card['outcome_relation']=='target_measured' and
                 not bool(re.search(r'\b(?:measured|result|reduced|improved|increased|blood flow|circulation|blood pressure)\b', citations_text))):
