@@ -15,6 +15,8 @@ import sys
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 
+import select_screening_sources
+
 sys.dont_write_bytecode = True
 
 
@@ -73,7 +75,7 @@ class Runner:
             if sha((self.folder / name).read_bytes()) != digest:
                 raise ValueError("Saved artifact changed: " + name)
         files = [Path(m.__file__) for m in (extraction, retrieval, ranking, screening, preparer, reviews, adjudicator, workflow)]
-        files += [Path(__file__), Path(__file__).with_name("gemini_backend.py")] + [Path(extraction.__file__).with_name(n + ".py") for n in
+        files += [Path(__file__), Path(select_screening_sources.__file__), Path(__file__).with_name("gemini_backend.py")] + [Path(extraction.__file__).with_name(n + ".py") for n in
                   ("verification_schemas", "verification_tools", "verify_claim_agent", "local_quote_backend",
                    "diagnose_retrieval", "assess_source_roles", "rerank_cross_encoder", "adjudicate_claim")]
         binding = {"profile": "local-video-workflow-v1", "source_path": str(self.source),
@@ -265,11 +267,10 @@ class Runner:
         if not ready():
             raise Pending("Ranking did not complete; inspect ranking-summary.json")
         jobs, _ = self.sc.ranked_screen_jobs(str(summary), [])
-        jobs.sort(key=lambda j: (j["source"]["metadata"]["ranking_positions"].get("cross_encoder", 10**9),
-                                 j["source"]["metadata"]["ranking_positions"].get("bi_encoder", 10**9)))
         if not jobs:
             raise Pending("No ranked abstracts available; inspect ranking output")
-        return jobs[:self.a.screen_top_k], len(jobs)
+        shortlist = select_screening_sources.screen_shortlist(claim, jobs, self.a.screen_top_k)
+        return shortlist, len(jobs)
 
     def draft(self, claim, jobs, available, directory):
         screen_dir = directory / "screening"
@@ -303,7 +304,7 @@ class Runner:
             raise Pending(result.get("status", "Verification pending") + ": " + result.get("error", ""))
         draft = read(Path(result["draft_path"]))
         provenance = read(Path(result["draft_path"]).with_name("provenance.json"))
-        return draft, provenance, f"Top {len(jobs)}/{available} ranked abstracts screened; " + provenance["coverage"]
+        return draft, provenance, f"{len(jobs)}/{available} ranked abstracts screened; " + provenance["coverage"]
 
     def review(self, claim, transcript, draft, provenance, coverage):
         if self.a.review_mode == "pause":

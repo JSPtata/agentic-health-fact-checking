@@ -218,6 +218,43 @@ checkpoint available for a corrected submission. Rerunning the same accepted
 submission reuses the draft. This handoff makes no model calls and issues no
 verdict. The draft requires critical review.
 
+## Compare screening shortlists
+
+For body-fat claims, the video runner can reserve one screening slot for an
+abstract whose methods or results report body-fat measurement or change. It
+keeps the screening budget fixed. The ordinary relevance screen still checks
+the exposure, outcome, and context. When screened sources have equal relevance
+and outcome fit, the verifier prefers a source with the recorded cue.
+
+To compare the two shortlists on an existing ranking, without retrieval or a
+model call, run:
+
+```bash
+python scripts/select_screening_sources.py \
+  --ranking-summary /path/to/ranking-summary.json \
+  --screen-top-k 3
+```
+
+This initial rule covers structured abstracts and body-fat outcomes. The cue
+does not determine intervention fit, follow-up timing, or evidence strength.
+
+### Keep the claimed quantities separate
+
+The verification checklist uses the verbatim context, exposure, and outcome
+phrases to identify what an amount describes. A claim containing both
+“eating a lot of processed foods” and “lose a lot of fat” gets separate
+requirements for the starting diet and the size of the outcome. The
+appraisal must assess both requirements and the original timing language
+without inventing thresholds. New drafts use the checklist order for
+criterion IDs. Use a fresh output directory when applying this change to a
+previously saved run.
+
+For a selected body-fat source with a recorded outcome cue, the verifier also
+retains a matching quotation from the abstract's results or findings section
+in the whole-claim criterion and its citations. The provenance records the
+retained passage. This preserves the source's wording alongside the model's
+assessment and leaves the claim judgment for review.
+
 ## Limitations
 
 Quotation matching proves only that text exists in the supplied abstract, not that it scientifically supports the model's interpretation. The simple risk checks are deliberately conservative and can miss errors or flag correct statements. The second review used the same local model and is not an independent medical expert assessment. The four final verdicts (`supported`, `refuted`, `misleading`, `insufficient_evidence`) remain defined by the existing adjudicator; this package emits **none** of them. The complete benchmark folder stays untouched. Do not commit raw videos, large processed data, transcripts or secrets.
