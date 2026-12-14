@@ -17,6 +17,7 @@ from langgraph.types import Command, interrupt
 
 import adjudicate_batch
 import retrieval_controller
+import select_screening_sources
 import prepare_assessment_draft as draft_preparer
 from adjudicate_batch import decide, sha
 from verify_claim_agent import dump, exclusive_run
@@ -654,6 +655,9 @@ def run(args):
             "controller_sha256": sha(
                 Path(retrieval_controller.__file__).read_bytes()
             ),
+            "outcome_cues_sha256": sha(
+                Path(select_screening_sources.__file__).read_bytes()
+            ),
         }
         if getattr(args, "retrieve", False)
         else None
@@ -669,6 +673,7 @@ def run(args):
             "model": args.verification_model, "model_digest": model_digest(args.verification_model),
             "source_limit": args.max_verify_sources,
             "helper_sha256": sha(Path(draft_preparer.__file__).read_bytes()),
+            "outcome_cues_sha256": sha(Path(select_screening_sources.__file__).read_bytes()),
             "anchors_sha256": sha(Path(local_quote_backend.__file__).read_bytes()),
             "schema_sha256": sha(Path(verification_schemas.__file__).read_bytes()),
             "remaining": [args.max_new_calls],

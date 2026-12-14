@@ -256,6 +256,7 @@ def _evidence_priority(card):
         design = 3
 
     ranks = meta.get("ranking_positions") or {}
+    cue = meta.get("reported_outcome_cue") or {}
 
     def position(name):
         value = ranks.get(name)
@@ -268,10 +269,11 @@ def _evidence_priority(card):
     return (
         fit,
         axis("outcome"),
-        0 if meta.get("reported_outcome_cue") and axis("outcome") <= 1 else 1,
+        0 if cue and axis("outcome") <= 1 else 1,
         axis("exposure"),
         axis("context"),
         design,
+        0 if cue.get("amount_cue") and axis("outcome") <= 1 else 1,
         position("cross_encoder"),
         position("bi_encoder"),
         str(meta["pmid"]),
@@ -318,7 +320,7 @@ def claim_requirements(claim):
     patterns = [
         (
             "magnitude",
-            r"\b(?:a lot|large amounts?|substantial(?:ly)?|dramatic(?:ally)?)\b",
+            select_screening_sources.MAGNITUDE_PATTERN,
             "Assess the stated amount or magnitude, without inventing "
             "a numerical threshold: ",
         ),
@@ -434,6 +436,8 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         "state the scope and why it may not establish this particular claim. "
         "If fat mass decreased but the abstract gives only kilograms of body-weight change, "
         "report the fat-mass finding and leave its amount unspecified. "
+        "Keep between-group differences separate from within-group changes. "
+        "Preserve units and distinguish relative percentages from kilograms. "
         "Distinguish the follow-up duration from how quickly the change began. "
         "Limit all stated evidence gaps to the supplied abstracts. "
         "Avoid incomplete words and clipped sentences. Screening labels are not proof. "
@@ -532,7 +536,9 @@ def decode_bounded(value, claim, refs, aliases, coverage):
                               "status": "model_proposed_requires_review"}
         cue = meta.get("reported_outcome_cue") or {}
         if cue.get("outcome") == "body_fat":
-            finding = select_screening_sources.reported_body_fat(source["text"], results_only=True)
+            finding = select_screening_sources.reported_body_fat(
+                source["text"], results_only=True, prefer_amount=bool(cue.get("amount_cue")),
+            )
             if finding:
                 outcome_results.append({"pmid": pmid, "quote": finding["quote"]})
                 source_notes[pmid]["retained_outcome_result"] = finding

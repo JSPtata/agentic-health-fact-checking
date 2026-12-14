@@ -427,11 +427,11 @@ def call(folder, state, job, model, remaining=None):
 
 
 # Ranked screening queue v1: preserve the full available abstract pool.
-def ranked_screen_jobs(ranking_summary, reviewed_paths):
+def ranked_screen_jobs(ranking_summary, reviewed_paths, *, relocated=False):
     import assess_source_roles as assessor
     import apply_assessment_review as importer
 
-    ranked, inputs = assessor.ranking_jobs(ranking_summary, None, 0)
+    ranked, inputs = assessor.ranking_jobs(ranking_summary, None, 0, relocated=relocated)
     for module in (assessor, importer):
         path = Path(module.__file__).resolve()
         inputs[str(path)] = sha(path.read_bytes())

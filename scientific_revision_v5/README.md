@@ -218,6 +218,20 @@ checkpoint available for a corrected submission. Rerunning the same accepted
 submission reuses the draft. This handoff makes no model calls and issues no
 verdict. The draft requires critical review.
 
+## Search for body-fat measurements
+
+The first PubMed query keeps the original claim anchors and planner expansions.
+For a body-fat outcome, the exploratory query looks for “fat mass” or “body fat”
+regardless of the direction of change. For a comma-separated food list that
+includes both animal foods and produce, the query pairs a food from each group.
+It also allows dietary patterns proposed by the planner. These patterns are
+discovery terms. Check the actual foods and exclusions during screening.
+
+Each plan still allows up to two queries of 50 records each. The controller
+can replan once after zero results within its two planner attempts. Start a
+fresh run directory when testing changed retrieval code. Previous retrieval
+snapshots retain their original queries and results.
+
 ## Compare screening shortlists
 
 For body-fat claims, the video runner can reserve one screening slot for an
@@ -235,8 +249,40 @@ python scripts/select_screening_sources.py \
   --screen-top-k 3
 ```
 
-This initial rule covers structured abstracts and body-fat outcomes. The cue
-does not determine intervention fit, follow-up timing, or evidence strength.
+When the outcome specifies magnitude, such as “lose a lot of fat”, the
+reserved slot first looks for a numerical change attached to fat mass or
+body fat in a structured Results or Findings section. If none is found, the
+existing measurement rule applies. An amount describing the starting diet
+alone does not activate this preference. A numerical cue can break ties
+between screened sources with the same relevance, endpoint fit, exposure
+fit, context fit and design priority.
+
+The pattern accepts increases and zero changes. It can miss unstructured
+abstracts or unfamiliar wording. Review the exact quote for units, comparison
+groups, population, intervention and follow-up. A cue cannot establish how
+much counts as “a lot” or how soon counts as “quickly”.
+
+### Replay the saved nutrition example
+
+From the repository root with the project environment active, run
+
+```bash
+python scripts/select_screening_sources.py --relocated --screen-top-k 3 \
+  --ranking-summary data/processed/claim-contract-pilot-v1/claims/*/ranking/ranking-summary.json
+```
+
+Use `--relocated` for an intact copy of a saved run. Keep the ranking and
+retrieval folders together under the original layout. The loader resolves
+paths relative to the copied run and verifies the stored hashes.
+
+On this 45-abstract development example the first two papers stay in place.
+The third slot changes from [PMID 33916669](https://pubmed.ncbi.nlm.nih.gov/33916669/)
+to [PMID 25178568](https://pubmed.ncbi.nlm.nih.gov/25178568/), originally sixth.
+The trial reports a between-group difference in fat-mass change of −1.5%
+at 12 months. The −3.5 kg figure concerns body weight. The trial compared
+low-carbohydrate and low-fat diets. It leaves the exact food list and rapid
+onset unresolved. This replay checks shortlist selection on existing records.
+It cannot measure the new search query’s retrieval performance.
 
 ### Keep the claimed quantities separate
 

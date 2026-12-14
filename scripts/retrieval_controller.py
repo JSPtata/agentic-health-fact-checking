@@ -5,6 +5,7 @@ from pathlib import Path
 
 import requests
 import diagnose_retrieval
+import select_screening_sources
 import verification_tools
 from diagnose_retrieval import NCBI, collect
 from verify_claim_agent import dump, exclusive_run
@@ -122,7 +123,24 @@ def _plan_terms(claim, plan):
     return result
 
 
-# Strict discovery plus exploratory fallback v1
+def _body_fat_discovery(exposure, probes, default_exposure):
+    """Look for endpoint measurements regardless of the direction of change."""
+    words = set(re.findall(r"\w+", exposure.casefold()))
+    protein = sorted(words.intersection({"meat", "fish", "egg", "eggs", "poultry"}))
+    produce = sorted(words.intersection({"fruit", "fruits", "vegetables"}))
+    exposure_block = default_exposure
+    if protein and produce and "," in exposure:
+        # A lone food consumption study is a poor probe for a mixed diet.
+        # Retain diet-pattern expansions as exploratory alternatives.
+        def either(items):
+            return "(" + " OR ".join(_source_phrase(item) for item in items) + ")"
+
+        patterns = [term for term in probes if re.search(r"\b(?:diets?|dietary)\b", term, re.I)]
+        mixed = f"({either(protein)} AND {either(produce)})"
+        exposure_block = f"({mixed} OR {either(patterns)})" if patterns else mixed
+    return exposure_block + ' AND ("fat mass"[tiab] OR "body fat"[tiab])'
+
+
 def compile_plan(claim, plan):
     terms = _plan_terms(claim, plan)
     blocks = {}
@@ -188,6 +206,12 @@ def compile_plan(claim, plan):
         if blocks["context"] else broad
     )
 
+    if select_screening_sources.body_fat_outcome(claim):
+        exploratory = _body_fat_discovery(
+            claim["exposure"], terms["exposure_terms"], relaxed_exposure or blocks["exposure"],
+        )
+        return list(dict.fromkeys([focused, exploratory]))
+
     if relaxed_exposure:
         outcome_terms = terms["outcome_terms"]
         discovery_outcome = (
@@ -233,7 +257,9 @@ def query_plan(claim, folder, state, model):
         "Return exposure_terms, outcome_terms, context_terms "
         "with at most five neutral plain-text terms each. "
         "Prefer whole-intervention concepts, not isolated components. "
-        "Related outcomes are exploratory probes, not equivalent "
+        "For lists of foods prefer applicable dietary patterns over "
+        "separate terms for consumption of each food. Related diets and "
+        "outcomes are exploratory probes, not equivalent "
         "evidence. No query syntax, tags, verdicts or benefit wording. "
         "Context terms must be empty if no context is stated. "
         "CLAIM: " + json.dumps(claim, ensure_ascii=False)
@@ -328,7 +354,7 @@ def query_plan(claim, folder, state, model):
             state.update(
                 concept_plan=concepts,
                 queries=queries,
-                query_compiler="strict-exploratory-v3.1",
+                query_compiler="strict-exploratory-v3.2",
             )
             event["status"] = "validated"
             return queries
@@ -377,6 +403,7 @@ def retrieve(claim, directory, model, email):
         "claim": claim,
         "model": model,
         "controller_sha256": sha256(Path(__file__).read_bytes()),
+        "outcome_cues_sha256": sha256(Path(select_screening_sources.__file__).read_bytes()),
         "pubmed_client_sha256": sha256(
             Path(diagnose_retrieval.__file__).read_bytes()
         ),
