@@ -117,6 +117,24 @@ class SourceSelectionTests(unittest.TestCase):
         )
         self.assertEqual(chosen["D1"]["source_id"], "source-1")
 
+    def test_unresolved_outcome_does_not_fill_open_verification_slot(self):
+        unclear = {
+            **self.weight, "label": "unclear", "status": "provisional_model_screen",
+            "screening_assessment": {"outcome": {"match": "unclear"}},
+        }
+        partial = {
+            **self.fat, "label": "partial_match", "status": "provisional_model_screen",
+            "screening_assessment": {"outcome": {"match": "partial"}},
+        }
+        _, _, _, chosen = bounded_request(self.claim, [partial, unclear], 2)
+        self.assertEqual(list(chosen.values()), [partial])
+        with self.assertRaisesRegex(ValueError, "No sources passed outcome screening"):
+            bounded_request(self.claim, [unclear], 2)
+        _, _, _, chosen = bounded_request(
+            self.claim, [unclear], 1, include_screened_out=True,
+        )
+        self.assertEqual(list(chosen.values()), [unclear])
+
     def test_amount_in_outcome_can_upgrade_one_slot_only(self):
         claim = {**self.claim, "outcome": "lose a lot of fat"}
         text = ("METHODS: Body fat was measured. RESULTS: Both groups reduced fat mass. "

@@ -319,6 +319,12 @@ def claim_requirements(claim):
 
     patterns = [
         (
+            "intervention_pace",
+            r"\bbrisk(?:ly)?\s+walk(?:ing|s|ed)?\b|\bwalk(?:ing|s|ed)?\s+briskly\b",
+            "Check whether the intervention specified brisk walking or a comparable pace "
+            "with explicit evidence. Steps and minutes alone do not establish pace: ",
+        ),
+        (
             "magnitude",
             select_screening_sources.MAGNITUDE_PATTERN,
             "Assess the stated amount or magnitude, without inventing "
@@ -434,14 +440,20 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         "intervention, timing, or generality matches the EXACT claim. When a source "
         "reports an outcome, do not say there is no evidence for that outcome; "
         "state the scope and why it may not establish this particular claim. "
-        "If fat mass decreased but the abstract gives only kilograms of body-weight change, "
-        "report the fat-mass finding and leave its amount unspecified. "
         "Keep between-group differences separate from within-group changes. "
         "Preserve units and distinguish relative percentages from kilograms. "
+        "Keep each number with its own study, study arm and follow-up. "
+        "Before summarizing, check every number against its source. "
+        "Report only gaps relevant to this claim and its stated criteria. "
         "Distinguish the follow-up duration from how quickly the change began. "
         "Limit all stated evidence gaps to the supplied abstracts. "
         "Avoid incomplete words and clipped sentences. Screening labels are not proof. "
     )
+    if select_screening_sources.body_fat_outcome(claim):
+        prompt += (
+            "If fat mass decreased but the abstract gives only kilograms of body-weight change, "
+            "report the fat-mass finding and leave its amount unspecified. "
+        )
     priority = _evidence_priority
 
     requirements = claim_requirements(claim)
@@ -483,10 +495,22 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         return actual, schema, refs, aliases
 
     context_limit, output_limit = _appraisal_limits()
-    chosen = []
-    for card in sorted(cards, key=priority):
-        if card.get("label") == "likely_unrelated" and not include_screened_out:
+    eligible = []
+    for card in cards:
+        screening = card.get("screening_assessment") or {}
+        outcome_match = screening.get("outcome", {}).get("match")
+        if not include_screened_out and (
+            card.get("label") == "likely_unrelated"
+            or ((screening or card.get("status") == "provisional_model_screen")
+                and outcome_match not in {"match", "partial"})
+        ):
             continue
+        eligible.append(card)
+    if not eligible:
+        raise ValueError("No sources passed outcome screening. Review the claim scope or retrieve more evidence.")
+
+    chosen = []
+    for card in sorted(eligible, key=priority):
         if len(chosen) >= maximum:
             break
         candidate = make(chosen + [card])
@@ -642,7 +666,7 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
             f"Provisional-screen bypass={bool(settings.get('include_screened_out'))}. "
             "No full-text or exhaustive-search appraisal."
         )
-        dump(folder / "source-selection.json", {"policy": "evidence-selection-v2", "requested_maximum": settings["source_limit"], "sources": selection, "coverage": coverage})
+        dump(folder / "source-selection.json", {"policy": "evidence-selection-v3", "requested_maximum": settings["source_limit"], "sources": selection, "coverage": coverage})
         # Adaptive output allowance v2; the prior attempt remains consumed.
         context_limit, initial_output_limit = _appraisal_limits()
         output_limit = initial_output_limit

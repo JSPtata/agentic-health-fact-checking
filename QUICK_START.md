@@ -38,3 +38,17 @@ directory was moved from its original location. Supply the evidence JSON
 alone to audit the saved abstracts without replaying the shortlist.
 
 For the results and a presentation order, see [Submission guide](docs/submission.md).
+
+## Explore an ambiguous outcome in the video runner
+
+For recognized phrases such as “dryness within our own bodies,” the video
+runner can search PubMed for skin dryness or hydration and for whole-body
+hydration. It requests up to five records per interpretation and preserves the
+original claim wording. As with regular PubMed runs, set the contact email
+through the NCBI_EMAIL environment variable.
+
+The report lists the interpretations and candidate PMIDs and pauses for outcome
+clarification. The searches and abstracts are saved in
+exploratory-retrieval.json. This path ends before screening, verification, or
+adjudication. Other vague phrases without configured interpretations still
+require clarification.

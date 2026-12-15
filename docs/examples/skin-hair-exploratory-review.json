@@ -1,0 +1,27 @@
+{
+  "profile": "exploratory-screening-notes-v1",
+  "claim_id": "transcript-c001",
+  "reviews": [
+    {
+      "query": "(\"highly processed foods\"[tiab] OR \"ultra-processed food\"[tiab] OR \"ultra-processed foods\"[tiab]) AND (\"dehydration\"[tiab] OR \"hydration status\"[tiab] OR \"body water\"[tiab])",
+      "pmid": "39408247",
+      "disposition": "background",
+      "reason": "The review discusses dietary patterns and dehydration in relation to kidney disease progression. The abstract gives no test of processed-food intake against hydration in people.",
+      "quote": "factors like dehydration, electrolyte imbalances, nephrotoxin exposure, gastrointestinal dysbiosis, and renal microcrystal formation exacerbate ADPKD"
+    },
+    {
+      "query": "(\"highly processed foods\"[tiab] OR \"ultra-processed food\"[tiab] OR \"ultra-processed foods\"[tiab]) AND (\"dehydration\"[tiab] OR \"hydration status\"[tiab] OR \"body water\"[tiab])",
+      "pmid": "40286079",
+      "disposition": "excluded",
+      "reason": "Osmotic dehydration is an apple processing step. The study measures product composition and properties.",
+      "quote": "via impregnation or osmotic dehydration process"
+    },
+    {
+      "query": "(\"highly processed foods\"[tiab] OR \"ultra-processed food\"[tiab] OR \"ultra-processed foods\"[tiab]) AND (\"dehydration\"[tiab] OR \"hydration status\"[tiab] OR \"body water\"[tiab])",
+      "pmid": "40616339",
+      "disposition": "excluded",
+      "reason": "The review describes methods for drying and enriching fruit snacks. Its use of dehydration refers to food processing.",
+      "quote": "vacuum impregnation, osmotic dehydration, edible coatings, and modifications of the drying process"
+    }
+  ]
+}

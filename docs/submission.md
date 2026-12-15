@@ -84,9 +84,6 @@ independently assessed held-out videos. [HealthFC evaluation details](../submiss
 
 ## Software checks
 
-Run the scientific-workflow suite with
-`.venv/bin/python -m unittest discover -s scientific_revision_v5/tests`.
-The repository-wide Pytest run currently stops during collection of four
-legacy modules. The failures concern the older model definitions, video
-collection helpers, and Whisper preprocessing import. The submission uses
-the documented reviewed replay and saved-transcript workflow.
+See the [test setup](../tests/README.md) to run the package and scientific
+workflow suites in a fresh environment. The reviewed replay and
+saved-transcript workflow are the submission demonstration paths.

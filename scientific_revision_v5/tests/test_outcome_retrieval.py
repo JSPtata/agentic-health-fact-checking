@@ -4,11 +4,15 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from retrieval_controller import compile_plan
+import retrieval_controller
+from retrieval_controller import compile_plan, exploratory_outcome_plan
+from run_video import Runner
 from screen_relevance_batch import ranked_screen_jobs
 from select_screening_sources import screen_shortlist, semantic_order
 
@@ -64,6 +68,63 @@ class OutcomeQueryTests(unittest.TestCase):
             compile_plan({**self.claim, "exposure": "another diet"}, self.terms)
         with self.assertRaisesRegex(ValueError, "neutral concepts"):
             compile_plan(self.claim, {**self.terms, "outcome_terms": ["fat[tiab]"]})
+
+
+class ExploratoryDrynessTests(unittest.TestCase):
+    claim = {
+        "claim_id": "dryness-test",
+        "claim_text": "Dry foods cause only dryness within our own bodies. These are your highly processed foods like chips. Eat whole grains.",
+        "exposure": "Eat whole grains",
+        "outcome": None,
+    }
+
+    def test_only_recognized_ambiguous_outcomes_get_interpretations(self):
+        plan = exploratory_outcome_plan(self.claim)
+        self.assertEqual(len(plan), 2)
+        self.assertTrue(all(probe["query"].startswith('("highly processed foods"[tiab]') for probe in plan))
+        self.assertTrue(all('"ultra-processed foods"[tiab]' in probe["query"] for probe in plan))
+        self.assertIn('"skin hydration"[tiab]', plan[0]["query"])
+        self.assertIn('"dehydration"[tiab]', plan[1]["query"])
+        for outcome in ("dry skin", "general health"):
+            claim = {**self.claim, "claim_text": f"Whole grains affect {outcome}.",
+                     "exposure": "Whole grains", "outcome": outcome}
+            self.assertEqual(exploratory_outcome_plan(claim), [])
+
+    def test_report_keeps_candidates_out_of_verification_and_reuses_cache(self):
+        plan = exploratory_outcome_plan(self.claim)
+        searches = [
+            {"query": plan[0]["query"], "total_matches": "1", "returned_pmids": ["1"]},
+            {"query": plan[1]["query"], "total_matches": "0", "returned_pmids": []},
+        ]
+        with tempfile.TemporaryDirectory() as folder, patch.object(
+            retrieval_controller, "collect", return_value=(
+                searches, {"1"}, {"1"}, {"1": {"pmid": "1", "text": "Test abstract."}},
+            )
+        ) as collect, patch.object(retrieval_controller, "query_plan") as planner, patch.dict(
+            "os.environ", {"NCBI_EMAIL": "test@example.org"},
+        ):
+            runner = Runner(SimpleNamespace(
+                run_dir=folder, video=None, transcript=Path(folder) / "input.json",
+                max_new_calls=0, model="qwen3:4b", open_report=False,
+            ))
+            runner.rt = retrieval_controller
+            row = runner.claim(self.claim, {}, {})
+            self.assertEqual(row, runner.claim(self.claim, {}, {}))
+            self.assertEqual(collect.call_count, 1)
+            self.assertEqual(collect.call_args.kwargs["results_per_query"], 5)
+            planner.assert_not_called()
+            self.assertEqual(row["status"], "claim_clarification_required")
+            self.assertIsNone(row["verdict"])
+            retrieval = row["exploratory_retrieval"]
+            self.assertEqual(retrieval["explorations"][0]["usable_pmids"], ["1"])
+            self.assertEqual(retrieval["explorations"][1]["usable_pmids"], [])
+            self.assertTrue(Path(retrieval["exploratory_path"]).is_file())
+            self.assertFalse(list(Path(folder).rglob("evidence-input.json")))
+            runner.state["claims"] = [row]
+            self.assertEqual(runner.report(), 2)
+            report = (Path(folder) / "final-report.md").read_text()
+            self.assertIn("Skin dryness or hydration", report)
+            self.assertIn("Whole-body hydration", report)
 
 
 class SavedRankingTests(unittest.TestCase):

@@ -1,11 +1,16 @@
-import subprocess
-import os
-import sys
-import json
-import whisper #type:ignore
-import cv2 #type:ignore
-import pytesseract #type:ignore
 import difflib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+
+def find_ffmpeg():
+    executable = shutil.which("ffmpeg")
+    if executable is None:
+        raise FileNotFoundError("Install FFmpeg and make ffmpeg available on PATH.")
+    return executable
 
 def extract_audio(video_file,output_ext="wav"):
     base=os.path.basename(video_file)
@@ -14,7 +19,7 @@ def extract_audio(video_file,output_ext="wav"):
     audio_name=name+".wav"
     output_path=os.path.join("data/processed/audio",audio_name)
     subprocess.call(
-        ["ffmpeg",
+        [find_ffmpeg(),
          "-y",
          "-i",
          video_file,
@@ -27,6 +32,8 @@ def extract_audio(video_file,output_ext="wav"):
 
 
 def transcribe_audio(audio_file):
+    import whisper  # type: ignore
+
     model=whisper.load_model("small")
     result=model.transcribe(audio_file)
     print(result["text"])
@@ -43,6 +50,9 @@ def transcribe_audio(audio_file):
     return result
 
 def ocr_extraction(video_file):
+    import cv2  # type: ignore
+    import pytesseract  # type: ignore
+
     os.makedirs("data/processed/frames", exist_ok=True)
     vidcap=cv2.VideoCapture(video_file)
     fps=vidcap.get(cv2.CAP_PROP_FPS)
