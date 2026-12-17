@@ -1,8 +1,10 @@
 """Compile supplied review notes into an unapproved assessment. No API calls."""
 import argparse
 from copy import deepcopy
+from decimal import Decimal
 import json
 from pathlib import Path
+import re
 
 import select_screening_sources
 from adjudicate_batch import ReadyReport, assessment_hash, decide, sha
@@ -282,8 +284,6 @@ def _evidence_priority(card):
 
 # Claim requirement contract v1: conservative checklist, not semantic proof.
 def claim_requirements(claim):
-    import re
-
     text = claim["claim_text"]
     rows = [{
         "requirement_id": "R1",
@@ -531,6 +531,59 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
     return make(chosen)
 
 
+class EvidenceValidationError(ValueError):
+    """The generated assessment failed a source-evidence check."""
+
+
+def _evidence_validation_errors(claim, summary, criteria, requirements, aliases):
+    """Check explicit walking pace and simple source-attributed systolic changes."""
+    errors = []
+    core_supported = criteria[0]["conclusion"] == "supported"
+    for criterion, requirement in zip(criteria, requirements, strict=True):
+        if requirement["kind"] != "intervention_pace":
+            continue
+        if criterion["conclusion"] != "supported":
+            if core_supported:
+                errors.append(f"The complete claim cannot be supported while {criterion['criterion_id']} is unresolved")
+            continue
+        if not any(
+            re.search(r"\b(?:brisk(?:ly)?|(?:low|moderate|vigorous|high)[-\s]intensity|"
+                      r"(?:km/h|mph|steps per minute))\b", cite["quote"], re.I)
+            for cite in criterion["citations"]
+        ):
+            errors.append(f"{criterion['criterion_id']} needs an explicit pace or intensity quotation")
+
+    if not re.search(r"\bsystolic\b", claim.get("outcome") or claim["claim_text"], re.I):
+        return errors
+
+    # Recognize one reported systolic before-and-after pair with units. Skip
+    # abstracts with multiple pairs or formats this check cannot interpret.
+    pair_pattern = (
+        r"\bsystolic\s*(?:blood pressure\s*)?\(\s*"
+        r"(\d+(?:\.\d+)?)\s*(?:±\s*\d+(?:\.\d+)?\s*)?to\s*"
+        r"(\d+(?:\.\d+)?)\s*(?:±\s*\d+(?:\.\d+)?\s*)?mm\s*Hg\b"
+    )
+    for match in re.finditer(
+        r"\b(D\d+)\s*:\s*(\d+(?:\.\d+)?)\s*mm\s*Hg\s+decrease\b", summary, re.I,
+    ):
+        alias, reported = match.groups()
+        source = aliases.get(alias.upper())
+        if source is None:
+            continue
+        pairs = set(re.findall(pair_pattern, source["source"]["text"], re.I))
+        if len(pairs) == 1:
+            before, after = next(iter(pairs))
+            expected = Decimal(before) - Decimal(after)
+            if Decimal(reported) != expected:
+                pmid = source["source"]["metadata"]["pmid"]
+                errors.append(
+                    f"PMID {pmid} labels a {reported} mmHg decrease in the draft. "
+                    f"The abstract reports {before} to {after} mmHg "
+                    f"(before minus after = {expected} mmHg)"
+                )
+    return errors
+
+
 def decode_bounded(value, claim, refs, aliases, coverage):
     from verification_schemas import Criterion
     def quoted(ids, expected=None):
@@ -590,6 +643,9 @@ def decode_bounded(value, claim, refs, aliases, coverage):
         raise ValueError("At least one core claim criterion is required")
     if not isinstance(value["evidence_gaps"], list) or any(not isinstance(g, str) or not g.strip() for g in value["evidence_gaps"]):
         raise ValueError("Evidence gaps must be text")
+    errors = _evidence_validation_errors(claim, value["summary"], criteria, requirements, aliases)
+    if errors:
+        raise EvidenceValidationError(". ".join(errors) + ".")
     notes = {"claim_id": claim["claim_id"], "claim_text_sha256": sha(claim["claim_text"].encode()),
              "source_reviews": source_notes, "criteria": criteria, "summary": value["summary"],
              "evidence_gaps": value["evidence_gaps"] + [coverage], "reviewer": "local-model-draft"}
@@ -684,6 +740,20 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
                 output_limit = min(retry_cap, context_limit - prior_tokens - 512)
                 if output_limit <= initial_output_limit:
                     raise ValueError("No context room to extend output; source scope needs review")
+            elif previous.get("failure_kind") == "evidence_validation":
+                feedback = (
+                    "\n\nThe previous draft failed these evidence checks (C1 corresponds to R1, and so on): "
+                    + previous["error"][:1000]
+                    + "\nCorrect those issues using the same abstracts. If the cited text lacks the claimed "
+                    "intervention or pace detail, mark that requirement insufficient_evidence. "
+                    "Keep before-and-after values with their own study and use a difference only "
+                    "when it follows from those values. Return the complete assessment in the same JSON schema."
+                )
+                prior_tokens = prior.get("prompt_eval_count")
+                if (type(prior_tokens) is not int or prior_tokens <= 0
+                        or prior_tokens + len(feedback.encode()) + output_limit + 512 > context_limit):
+                    raise ValueError("Evidence retry exceeds the context budget; review the saved response")
+                prompt += feedback
         settings["remaining"][0] -= 1
         event = {"status": "started", "prompt_sha256": sha(prompt.encode()),
                  "num_ctx": context_limit, "num_predict": output_limit,
@@ -731,6 +801,8 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
             return {"status": "draft_requires_review", "draft_path": str(folder / "assessment-draft.json"), "retryable": False}
         except (OSError, ValueError, KeyError, TypeError) as error:
             event.update(status="error", error=str(error))
+            if isinstance(error, EvidenceValidationError):
+                event["failure_kind"] = "evidence_validation"
             if isinstance(error, OSError):
                 settings["paused"] = True
             return {"status": "verification_request_failed", "error": str(error), "retryable": len(state["events"]) < 2}

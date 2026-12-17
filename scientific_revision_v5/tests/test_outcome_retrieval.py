@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import retrieval_controller
+import extract_claims
 from retrieval_controller import compile_plan, exploratory_outcome_plan
 from run_video import Runner
 from screen_relevance_batch import ranked_screen_jobs
@@ -108,6 +109,7 @@ class ExploratoryDrynessTests(unittest.TestCase):
                 max_new_calls=0, model="qwen3:4b", open_report=False,
             ))
             runner.rt = retrieval_controller
+            runner.ex = extract_claims
             row = runner.claim(self.claim, {}, {})
             self.assertEqual(row, runner.claim(self.claim, {}, {}))
             self.assertEqual(collect.call_count, 1)
@@ -125,6 +127,35 @@ class ExploratoryDrynessTests(unittest.TestCase):
             report = (Path(folder) / "final-report.md").read_text()
             self.assertIn("Skin dryness or hydration", report)
             self.assertIn("Whole-body hydration", report)
+
+
+class ClaimDirectionTests(unittest.TestCase):
+    def test_existing_deficiency_pauses_before_any_search(self):
+        claim = {
+            "claim_id": "new-video-c001",
+            "claim_text": "many people have vitamin D3 deficiency all of them are taking shots of D3, they are eating gholia",
+            "outcome": "vitamin D3 deficiency",
+            "exposure": "taking shots of D3",
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            runner = Runner(SimpleNamespace(
+                run_dir=folder, video=None, transcript=Path(folder) / "input.json",
+                max_new_calls=0, open_report=False,
+            ))
+            runner.ex = extract_claims
+            with patch.object(runner, "retrieve") as retrieve:
+                row = runner.claim(claim, {}, {})
+                retrieve.assert_not_called()
+            self.assertEqual(row["status"], "claim_clarification_required")
+            self.assertIsNone(row["verdict"])
+            runner.state["claims"] = [row]
+            self.assertEqual(runner.report(), 2)
+        treatment_claim = {
+            **claim,
+            "claim_text": "Taking shots of D3 can resolve vitamin D3 deficiency.",
+            "outcome": "resolve vitamin D3 deficiency",
+        }
+        self.assertIsNone(extract_claims.existing_condition_warning(treatment_claim))
 
 
 class SavedRankingTests(unittest.TestCase):

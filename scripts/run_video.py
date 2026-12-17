@@ -361,6 +361,10 @@ class Runner:
         directory.mkdir(parents=True, exist_ok=True)
         assessment = imported.get(cid)
         if assessment is None:
+            if issue := self.ex.existing_condition_warning(claim):
+                return {"claim_id": cid, "claim_text": claim["claim_text"],
+                        "status": "claim_clarification_required", "verdict": None,
+                        "error": issue}
             if ((not claim.get("outcome") or self.rt._generic_outcome(claim["outcome"]))
                     and not self.rt.exploratory_outcome_plan(claim)):
                 return {"claim_id": cid, "claim_text": claim["claim_text"], "status": "claim_clarification_required", "verdict": None}
@@ -394,7 +398,7 @@ class Runner:
         rows = self.state["claims"]
         complete = not error and bool(rows) and all(
             r.get("verdict") is not None or (
-                r["status"] == "claim_clarification_required" and not r.get("exploratory_retrieval")
+                r["status"] == "claim_clarification_required" and not r.get("error")
             ) for r in rows
         )
         data = {"profile": "new-video-workflow-v1", "status": "complete_with_evidence_limits" if complete else "paused",
