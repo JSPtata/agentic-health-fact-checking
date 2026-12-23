@@ -17,7 +17,6 @@ from unittest.mock import patch
 
 import select_screening_sources
 import review_feedback_router
-import review_feedback_router
 import review_loop_state
 import review_revision
 
@@ -93,6 +92,7 @@ class Runner:
                    "model": self.a.model, "backend": os.environ.get("HEALTH_MODEL_BACKEND", "ollama"), "asr_model": self.a.asr_model,
                    "screen_top_k": self.a.screen_top_k, "verify_sources": self.a.verify_sources,
                    "max_seconds": self.a.max_seconds,
+                   "auto_revise": getattr(self.a, "auto_revise", False),
                    "code": {p.name: sha(p.read_bytes()) for p in files},
                    "versions": {n: version(n) for n in ("pydantic", "langgraph", "langgraph-checkpoint-sqlite")}}
         if self.state.get("binding") not in (None, binding):
@@ -760,6 +760,8 @@ def main():
     parser.add_argument("--max-new-calls", type=int, default=24)
     parser.add_argument("--max-seconds", type=int, default=300)
     parser.add_argument("--review-mode", choices=("model", "pause"), default="model")
+    parser.add_argument("--auto-revise", action="store_true",
+                        help="Enable bounded automatic scientific revision")
     parser.add_argument("--reviewed", action="append", default=[])
     parser.add_argument("--open-report", action="store_true")
     args = parser.parse_args()
