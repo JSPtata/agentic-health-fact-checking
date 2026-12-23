@@ -267,6 +267,7 @@ def _evidence_priority(card):
     return (
         fit,
         axis("outcome"),
+        0 if meta.get("reported_outcome_cue") and axis("outcome") <= 1 else 1,
         axis("exposure"),
         axis("context"),
         design,
@@ -339,13 +340,40 @@ def claim_requirements(claim):
         ),
     ]
 
+    # The same modifier can describe different parts of a claim. Anchor it
+    # to the supplied verbatim phrase before deduplicating the checklist.
+    magnitude_scopes = []
+    for kind, field, prefix in (
+        ("outcome_magnitude", "outcome", "Assess the magnitude of the claimed outcome: "),
+        ("exposure_magnitude", "exposure", "Assess the stated amount of the intervention or exposure: "),
+        ("context_magnitude", "context", "Assess the stated amount in the starting context or population: "),
+    ):
+        phrase = claim.get(field)
+        if not isinstance(phrase, str) or not phrase.strip():
+            continue
+        pattern = r"(?<!\w)" + r"\s+".join(re.escape(word) for word in phrase.split()) + r"(?!\w)"
+        magnitude_scopes.extend(
+            (span, kind, prefix) for span in re.finditer(pattern, text, re.I)
+        )
+
     for kind, pattern, prefix in patterns:
         seen = set()
         for match in re.finditer(pattern, text, re.I):
             quote = match.group()
-            if quote.casefold() not in seen:
-                add(kind, quote, prefix + quote)
-                seen.add(quote.casefold())
+            requirement_kind = kind
+            wording = prefix + quote
+            if kind == "magnitude":
+                for span, scoped_kind, scoped_prefix in magnitude_scopes:
+                    if (span.start() <= match.start() and match.end() <= span.end()
+                            and span.span() != match.span()):
+                        quote = span.group()
+                        requirement_kind = scoped_kind
+                        wording = scoped_prefix + quote + ". Use the reported measure and units."
+                        break
+            key = (requirement_kind, " ".join(quote.casefold().split()))
+            if key not in seen:
+                add(requirement_kind, quote, wording)
+            seen.add(key)
 
     return rows
 
@@ -403,6 +431,10 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         "intervention, timing, or generality matches the EXACT claim. When a source "
         "reports an outcome, do not say there is no evidence for that outcome; "
         "state the scope and why it may not establish this particular claim. "
+        "If fat mass decreased but the abstract gives only kilograms of body-weight change, "
+        "report the fat-mass finding and leave its amount unspecified. "
+        "Distinguish the follow-up duration from how quickly the change began. "
+        "Limit all stated evidence gaps to the supplied abstracts. "
         "Avoid incomplete words and clipped sentences. Screening labels are not proof. "
     )
     priority = _evidence_priority
@@ -497,11 +529,12 @@ def decode_bounded(value, claim, refs, aliases, coverage):
                               "rationale": json.dumps(fact, ensure_ascii=False),
                               "facts": fact, "quotations": evidence,
                               "status": "model_proposed_requires_review"}
-    requirements = {r["requirement_id"]: r for r in _validate_requirement_coverage(value, claim)}
+    requirements = _validate_requirement_coverage(value, claim)
+    responses = {item["requirement_id"]: item for item in value["criteria"]}
     criteria = []
-    for index, raw in enumerate(value["criteria"], 1):
-        item = dict(raw)
-        requirement = requirements[item.pop("requirement_id")]
+    for index, requirement in enumerate(requirements, 1):
+        item = dict(responses[requirement["requirement_id"]])
+        item.pop("requirement_id")
         item.update(wording=requirement["wording"], role=requirement["role"])
         item["citations"] = quoted(item.pop("quote_ids"))
         item["criterion_id"] = "C" + str(index)
@@ -578,6 +611,8 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
                       "verification_scope": "selected_complete_abstract" if c["source_id"] in selected else "not_assessed_in_this_draft",
                       "original_screen_status": c["status"], "screen_label": c.get("label"),
                       "publication_types": c["source"]["metadata"].get("publication_types", []),
+                      **({"reported_outcome_cue": c["source"]["metadata"]["reported_outcome_cue"]}
+                         if "reported_outcome_cue" in c["source"]["metadata"] else {}),
                       "selection_priority": list(_evidence_priority(c))} for c in row["sources"]]
         coverage = (
             f"Bounded assessment of {len(selected)}/{len(selection)} available abstracts; "

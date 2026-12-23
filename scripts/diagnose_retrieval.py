@@ -178,7 +178,7 @@ class NCBI:
         )
 
 
-def collect(api, queries):
+def collect(api, queries, *, results_per_query=50, exclude_pmids=()):
     searches = []
     small = set()
     all_ids = set()
@@ -190,7 +190,7 @@ def collect(api, queries):
                 "db": "pubmed",
                 "term": query,
                 "retmode": "json",
-                "retmax": 50,
+                "retmax": results_per_query,
                 "sort": "relevance",
             },
         )
@@ -198,7 +198,7 @@ def collect(api, queries):
         result = json.loads(raw)["esearchresult"]
         ids = result["idlist"]
 
-        if len(ids) > 50:
+        if len(ids) > results_per_query:
             raise ValueError(
                 "PubMed returned more IDs than requested"
             )
@@ -218,7 +218,7 @@ def collect(api, queries):
         })
 
     records = {}
-    ordered = sorted(all_ids, key=int)
+    ordered = sorted(all_ids.difference(exclude_pmids), key=int)
 
     for start in range(0, len(ordered), 50):
         batch = ordered[start:start + 50]
