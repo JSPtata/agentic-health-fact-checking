@@ -117,8 +117,189 @@ For live retrieval, set `NCBI_EMAIL` to your PubMed contact email and replace
 at two searches with up to 20 results each. Rerun with the same arguments to
 resume from the checkpoint. The output `evidence-input.json` contains new
 candidates for relevance screening, and `state.json` records query targets,
-hashes, and PubMed request history. This command runs one round. Ranking,
-screening, and renewed verification still need to be coordinated separately.
+hashes, and PubMed request history.
+
+## Record abstract screening for the targeted round
+
+Print the review packet with the complete abstract anchors and a notes template.
+Assess the intervention, measured outcome, and context for **each** criterion
+that retrieved an available abstract.
+
+```bash
+python scripts/screen_evidence_gaps.py --evidence /path/to/round/evidence-input.json
+```
+
+Save the packet's `notes_template` as a separate JSON file. Keep its
+`evidence_sha256`, fill in the reviewer and method (`human` or `assisted`), and
+add one decision per criterion and PMID. A decision uses the shared relevance
+screening schema. This example uses placeholder identifiers and quote IDs.
+
+```json
+{
+  "criterion_id": "C2",
+  "pmid": "123",
+  "assessment": {
+    "exposure": {"match": "match", "quote_ids": ["Q2"]},
+    "outcome": {"match": "match", "quote_ids": ["Q3"]},
+    "context": {"match": "partial", "quote_ids": ["Q2"]},
+    "needs_scope_clarification": false,
+    "reason": "The trial reports a morning intervention and vascular measurements.",
+    "gaps": ["The abstract does not specify time since waking."]
+  }
+}
+```
+
+```bash
+python scripts/screen_evidence_gaps.py \
+  --evidence /path/to/round/evidence-input.json \
+  --notes /path/to/screening-notes.json \
+  --out-dir /path/to/new-screening-run
+```
+
+The report preserves each screen, the supporting quotations, the input hashes,
+and the next action for each criterion. A directly matching abstract becomes a
+candidate for appraisal alongside the prior evidence. Indirect or unrelated
+abstracts with no direct match leave that criterion unresolved. An unavailable
+abstract is recorded separately. This step stays at abstract-level relevance
+and leaves scientific verification and adjudication to their existing steps.
+
+## Checkpoint the screening handoff in LangGraph
+
+Use a one-claim worklist with the exact claim object from the targeted evidence
+file and no reviewed assessment attached. Create a JSON manifest next to the
+files it names, or use absolute paths:
+
+```json
+{
+  "evidence": "evidence-input.json",
+  "notes": "screening-notes.json",
+  "screening": "targeted-screening.json",
+  "assessment": "assessment-draft.json"
+}
+```
+
+The assessment is the earlier, unapproved assessment that supplied the targeted
+criteria. Run the controller with a new output directory:
+
+```bash
+python scripts/claim_workflow.py \
+  --worklist /path/to/one-claim-worklist.json \
+  --targeted-handoff /path/to/handoff.json \
+  --run-dir /path/to/new-workflow-run
+```
+
+The controller checks the report against the source abstracts and screening notes,
+matches criterion IDs and wording against the earlier assessment, and saves the
+decision in its SQLite checkpoint. With no candidates it records
+`targeted_criterion_review_required`. With candidates it records
+`targeted_appraisal_required` and exports `targeted-appraisal-bundle.json` with
+the candidate and prior abstracts, then pauses for appraisal notes.
+
+The notes use the same inputs as `prepare_assessment_draft.py --notes`:
+`claim_id`, `claim_text_sha256`, `reviewer`, `source_reviews`, `criteria`,
+`summary`, and `evidence_gaps`. Add `bundle_sha256` with the SHA-256 of the
+exact `targeted-appraisal-bundle.json` file. Each source review supplies the
+abstract hash and rationale. Preserve the bundle's criterion IDs, wording,
+and roles. Cite each supporting abstract by PMID and exact quotation.
+
+Resume the same checkpoint by adding `--appraisal-notes`:
+
+```bash
+python scripts/claim_workflow.py \
+  --worklist /path/to/one-claim-worklist.json \
+  --targeted-handoff /path/to/handoff.json \
+  --run-dir /path/to/new-workflow-run \
+  --appraisal-notes /path/to/appraisal-notes.json
+```
+
+Successful appraisal saves `targeted-assessment-draft.json` with status
+`targeted_draft_requires_review`. An invalid submission leaves the waiting
+checkpoint available for a corrected submission. Rerunning the same accepted
+submission reuses the draft. This handoff makes no model calls and issues no
+verdict. The draft requires critical review.
+
+## Search for body-fat measurements
+
+The first PubMed query keeps the original claim anchors and planner expansions.
+For a body-fat outcome, the exploratory query looks for “fat mass” or “body fat”
+regardless of the direction of change. For a comma-separated food list that
+includes both animal foods and produce, the query pairs a food from each group.
+It also allows dietary patterns proposed by the planner. These patterns are
+discovery terms. Check the actual foods and exclusions during screening.
+
+Each plan still allows up to two queries of 50 records each. The controller
+can replan once after zero results within its two planner attempts. Start a
+fresh run directory when testing changed retrieval code. Previous retrieval
+snapshots retain their original queries and results.
+
+## Compare screening shortlists
+
+For body-fat claims, the video runner can reserve one screening slot for an
+abstract whose methods or results report body-fat measurement or change. It
+keeps the screening budget fixed. The ordinary relevance screen still checks
+the exposure, outcome, and context. When screened sources have equal relevance
+and outcome fit, the verifier prefers a source with the recorded cue.
+
+To compare the two shortlists on an existing ranking, without retrieval or a
+model call, run:
+
+```bash
+python scripts/select_screening_sources.py \
+  --ranking-summary /path/to/ranking-summary.json \
+  --screen-top-k 3
+```
+
+When the outcome specifies magnitude, such as “lose a lot of fat”, the
+reserved slot first looks for a numerical change attached to fat mass or
+body fat in a structured Results or Findings section. If none is found, the
+existing measurement rule applies. An amount describing the starting diet
+alone does not activate this preference. A numerical cue can break ties
+between screened sources with the same relevance, endpoint fit, exposure
+fit, context fit and design priority.
+
+The pattern accepts increases and zero changes. It can miss unstructured
+abstracts or unfamiliar wording. Review the exact quote for units, comparison
+groups, population, intervention and follow-up. A cue cannot establish how
+much counts as “a lot” or how soon counts as “quickly”.
+
+### Replay the saved nutrition example
+
+From the repository root with the project environment active, run
+
+```bash
+python scripts/select_screening_sources.py --relocated --screen-top-k 3 \
+  --ranking-summary data/processed/claim-contract-pilot-v1/claims/*/ranking/ranking-summary.json
+```
+
+Use `--relocated` for an intact copy of a saved run. Keep the ranking and
+retrieval folders together under the original layout. The loader resolves
+paths relative to the copied run and verifies the stored hashes.
+
+On this 45-abstract development example the first two papers stay in place.
+The third slot changes from [PMID 33916669](https://pubmed.ncbi.nlm.nih.gov/33916669/)
+to [PMID 25178568](https://pubmed.ncbi.nlm.nih.gov/25178568/), originally sixth.
+The trial reports a between-group difference in fat-mass change of −1.5%
+at 12 months. The −3.5 kg figure concerns body weight. The trial compared
+low-carbohydrate and low-fat diets. It leaves the exact food list and rapid
+onset unresolved. This replay checks shortlist selection on existing records.
+It cannot measure the new search query’s retrieval performance.
+
+### Keep the claimed quantities separate
+
+The verification checklist uses the verbatim context, exposure, and outcome
+phrases to identify what an amount describes. A claim containing both
+“eating a lot of processed foods” and “lose a lot of fat” gets separate
+requirements for the starting diet and the size of the outcome. The
+appraisal must assess both requirements and the original timing language
+without inventing thresholds. New drafts use the checklist order for
+criterion IDs. Use a fresh output directory when applying this change to a
+previously saved run.
+
+For a selected body-fat source with a recorded outcome cue, the verifier also
+retains a matching quotation from the abstract's results or findings section
+in the whole-claim criterion and its citations. The provenance records the
+retained passage. This preserves the source's wording alongside the model's
+assessment and leaves the claim judgment for review.
 
 ## Limitations
 

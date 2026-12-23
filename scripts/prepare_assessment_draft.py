@@ -1,11 +1,14 @@
 """Compile supplied review notes into an unapproved assessment. No API calls."""
 import argparse
 from copy import deepcopy
+from decimal import Decimal
 import json
 from pathlib import Path
+import re
 
+import select_screening_sources
 from adjudicate_batch import ReadyReport, assessment_hash, decide, sha
-from verify_claim_agent import dump, exclusive_run
+from verify_claim_agent import dump, exclusive_run, normalized
 
 
 def build(bundle, notes):
@@ -255,6 +258,7 @@ def _evidence_priority(card):
         design = 3
 
     ranks = meta.get("ranking_positions") or {}
+    cue = meta.get("reported_outcome_cue") or {}
 
     def position(name):
         value = ranks.get(name)
@@ -267,10 +271,11 @@ def _evidence_priority(card):
     return (
         fit,
         axis("outcome"),
-        0 if meta.get("reported_outcome_cue") and axis("outcome") <= 1 else 1,
+        0 if cue and axis("outcome") <= 1 else 1,
         axis("exposure"),
         axis("context"),
         design,
+        0 if cue.get("amount_cue") and axis("outcome") <= 1 else 1,
         position("cross_encoder"),
         position("bi_encoder"),
         str(meta["pmid"]),
@@ -279,8 +284,6 @@ def _evidence_priority(card):
 
 # Claim requirement contract v1: conservative checklist, not semantic proof.
 def claim_requirements(claim):
-    import re
-
     text = claim["claim_text"]
     rows = [{
         "requirement_id": "R1",
@@ -316,8 +319,14 @@ def claim_requirements(claim):
 
     patterns = [
         (
+            "intervention_pace",
+            r"\bbrisk(?:ly)?\s+walk(?:ing|s|ed)?\b|\bwalk(?:ing|s|ed)?\s+briskly\b",
+            "Check whether the intervention specified brisk walking or a comparable pace "
+            "with explicit evidence. Steps and minutes alone do not establish pace: ",
+        ),
+        (
             "magnitude",
-            r"\b(?:a lot|large amounts?|substantial(?:ly)?|dramatic(?:ally)?)\b",
+            select_screening_sources.MAGNITUDE_PATTERN,
             "Assess the stated amount or magnitude, without inventing "
             "a numerical threshold: ",
         ),
@@ -431,12 +440,20 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         "intervention, timing, or generality matches the EXACT claim. When a source "
         "reports an outcome, do not say there is no evidence for that outcome; "
         "state the scope and why it may not establish this particular claim. "
-        "If fat mass decreased but the abstract gives only kilograms of body-weight change, "
-        "report the fat-mass finding and leave its amount unspecified. "
+        "Keep between-group differences separate from within-group changes. "
+        "Preserve units and distinguish relative percentages from kilograms. "
+        "Keep each number with its own study, study arm and follow-up. "
+        "Before summarizing, check every number against its source. "
+        "Report only gaps relevant to this claim and its stated criteria. "
         "Distinguish the follow-up duration from how quickly the change began. "
         "Limit all stated evidence gaps to the supplied abstracts. "
         "Avoid incomplete words and clipped sentences. Screening labels are not proof. "
     )
+    if select_screening_sources.body_fat_outcome(claim):
+        prompt += (
+            "If fat mass decreased but the abstract gives only kilograms of body-weight change, "
+            "report the fat-mass finding and leave its amount unspecified. "
+        )
     priority = _evidence_priority
 
     requirements = claim_requirements(claim)
@@ -478,10 +495,22 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         return actual, schema, refs, aliases
 
     context_limit, output_limit = _appraisal_limits()
-    chosen = []
-    for card in sorted(cards, key=priority):
-        if card.get("label") == "likely_unrelated" and not include_screened_out:
+    eligible = []
+    for card in cards:
+        screening = card.get("screening_assessment") or {}
+        outcome_match = screening.get("outcome", {}).get("match")
+        if not include_screened_out and (
+            card.get("label") == "likely_unrelated"
+            or ((screening or card.get("status") == "provisional_model_screen")
+                and outcome_match not in {"match", "partial"})
+        ):
             continue
+        eligible.append(card)
+    if not eligible:
+        raise ValueError("No sources passed outcome screening. Review the claim scope or retrieve more evidence.")
+
+    chosen = []
+    for card in sorted(eligible, key=priority):
         if len(chosen) >= maximum:
             break
         candidate = make(chosen + [card])
@@ -502,6 +531,59 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
     return make(chosen)
 
 
+class EvidenceValidationError(ValueError):
+    """The generated assessment failed a source-evidence check."""
+
+
+def _evidence_validation_errors(claim, summary, criteria, requirements, aliases):
+    """Check explicit walking pace and simple source-attributed systolic changes."""
+    errors = []
+    core_supported = criteria[0]["conclusion"] == "supported"
+    for criterion, requirement in zip(criteria, requirements, strict=True):
+        if requirement["kind"] != "intervention_pace":
+            continue
+        if criterion["conclusion"] != "supported":
+            if core_supported:
+                errors.append(f"The complete claim cannot be supported while {criterion['criterion_id']} is unresolved")
+            continue
+        if not any(
+            re.search(r"\b(?:brisk(?:ly)?|(?:low|moderate|vigorous|high)[-\s]intensity|"
+                      r"(?:km/h|mph|steps per minute))\b", cite["quote"], re.I)
+            for cite in criterion["citations"]
+        ):
+            errors.append(f"{criterion['criterion_id']} needs an explicit pace or intensity quotation")
+
+    if not re.search(r"\bsystolic\b", claim.get("outcome") or claim["claim_text"], re.I):
+        return errors
+
+    # Recognize one reported systolic before-and-after pair with units. Skip
+    # abstracts with multiple pairs or formats this check cannot interpret.
+    pair_pattern = (
+        r"\bsystolic\s*(?:blood pressure\s*)?\(\s*"
+        r"(\d+(?:\.\d+)?)\s*(?:±\s*\d+(?:\.\d+)?\s*)?to\s*"
+        r"(\d+(?:\.\d+)?)\s*(?:±\s*\d+(?:\.\d+)?\s*)?mm\s*Hg\b"
+    )
+    for match in re.finditer(
+        r"\b(D\d+)\s*:\s*(\d+(?:\.\d+)?)\s*mm\s*Hg\s+decrease\b", summary, re.I,
+    ):
+        alias, reported = match.groups()
+        source = aliases.get(alias.upper())
+        if source is None:
+            continue
+        pairs = set(re.findall(pair_pattern, source["source"]["text"], re.I))
+        if len(pairs) == 1:
+            before, after = next(iter(pairs))
+            expected = Decimal(before) - Decimal(after)
+            if Decimal(reported) != expected:
+                pmid = source["source"]["metadata"]["pmid"]
+                errors.append(
+                    f"PMID {pmid} labels a {reported} mmHg decrease in the draft. "
+                    f"The abstract reports {before} to {after} mmHg "
+                    f"(before minus after = {expected} mmHg)"
+                )
+    return errors
+
+
 def decode_bounded(value, claim, refs, aliases, coverage):
     from verification_schemas import Criterion
     def quoted(ids, expected=None):
@@ -513,7 +595,7 @@ def decode_bounded(value, claim, refs, aliases, coverage):
         return [{"pmid": aliases[refs[q][0]]["source"]["metadata"]["pmid"], "quote": refs[q][1]} for q in ids]
     if set(value) != {"facts", "criteria", "summary", "evidence_gaps"} or set(value["facts"]) != set(aliases):
         raise ValueError("Every selected source needs a facts card")
-    articles, source_notes = {}, {}
+    articles, source_notes, outcome_results = {}, {}, []
     for alias, original in aliases.items():
         fact = value["facts"][alias]
         fields = {"design", "population", "intervention_comparator", "outcomes", "results", "limitations", "quote_ids"}
@@ -529,6 +611,14 @@ def decode_bounded(value, claim, refs, aliases, coverage):
                               "rationale": json.dumps(fact, ensure_ascii=False),
                               "facts": fact, "quotations": evidence,
                               "status": "model_proposed_requires_review"}
+        cue = meta.get("reported_outcome_cue") or {}
+        if cue.get("outcome") == "body_fat":
+            finding = select_screening_sources.reported_body_fat(
+                source["text"], results_only=True, prefer_amount=bool(cue.get("amount_cue")),
+            )
+            if finding:
+                outcome_results.append({"pmid": pmid, "quote": finding["quote"]})
+                source_notes[pmid]["retained_outcome_result"] = finding
     requirements = _validate_requirement_coverage(value, claim)
     responses = {item["requirement_id"]: item for item in value["criteria"]}
     criteria = []
@@ -538,6 +628,14 @@ def decode_bounded(value, claim, refs, aliases, coverage):
         item.update(wording=requirement["wording"], role=requirement["role"])
         item["citations"] = quoted(item.pop("quote_ids"))
         item["criterion_id"] = "C" + str(index)
+        if requirement["kind"] == "whole_claim":
+            for result in outcome_results:
+                quote, pmid = result["quote"], result["pmid"]
+                if normalized(quote) not in normalized(item["rationale"]):
+                    item["rationale"] += f'\n\nAbstract result (PMID {pmid}) “{quote}”'
+                if not any(cite["pmid"] == pmid and normalized(quote) in normalized(cite["quote"])
+                           for cite in item["citations"]):
+                    item["citations"].append(result)
         check = {**item, "citations": [{"source_id": "PMID:" + c["pmid"], "quote": c["quote"]} for c in item["citations"]]}
         Criterion.model_validate(check)
         criteria.append(item)
@@ -545,6 +643,9 @@ def decode_bounded(value, claim, refs, aliases, coverage):
         raise ValueError("At least one core claim criterion is required")
     if not isinstance(value["evidence_gaps"], list) or any(not isinstance(g, str) or not g.strip() for g in value["evidence_gaps"]):
         raise ValueError("Evidence gaps must be text")
+    errors = _evidence_validation_errors(claim, value["summary"], criteria, requirements, aliases)
+    if errors:
+        raise EvidenceValidationError(". ".join(errors) + ".")
     notes = {"claim_id": claim["claim_id"], "claim_text_sha256": sha(claim["claim_text"].encode()),
              "source_reviews": source_notes, "criteria": criteria, "summary": value["summary"],
              "evidence_gaps": value["evidence_gaps"] + [coverage], "reviewer": "local-model-draft"}
@@ -566,6 +667,7 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
                "model": settings["model"], "model_digest": settings["model_digest"],
                "source_limit": settings["source_limit"], "attempt_limit": 2,
                "anchors_sha256": sha(Path(local_quote_backend.__file__).read_bytes()),
+               "outcome_cues_sha256": sha(Path(select_screening_sources.__file__).read_bytes()),
                "schema_sha256": sha(Path(verification_schemas.__file__).read_bytes()),
                "script_sha256": sha(Path(__file__).read_bytes())}
     # Bind non-default audit policy into immutable verification state.
@@ -620,7 +722,7 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
             f"Provisional-screen bypass={bool(settings.get('include_screened_out'))}. "
             "No full-text or exhaustive-search appraisal."
         )
-        dump(folder / "source-selection.json", {"policy": "evidence-selection-v2", "requested_maximum": settings["source_limit"], "sources": selection, "coverage": coverage})
+        dump(folder / "source-selection.json", {"policy": "evidence-selection-v3", "requested_maximum": settings["source_limit"], "sources": selection, "coverage": coverage})
         # Adaptive output allowance v2; the prior attempt remains consumed.
         context_limit, initial_output_limit = _appraisal_limits()
         output_limit = initial_output_limit
@@ -638,6 +740,20 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
                 output_limit = min(retry_cap, context_limit - prior_tokens - 512)
                 if output_limit <= initial_output_limit:
                     raise ValueError("No context room to extend output; source scope needs review")
+            elif previous.get("failure_kind") == "evidence_validation":
+                feedback = (
+                    "\n\nThe previous draft failed these evidence checks (C1 corresponds to R1, and so on): "
+                    + previous["error"][:1000]
+                    + "\nCorrect those issues using the same abstracts. If the cited text lacks the claimed "
+                    "intervention or pace detail, mark that requirement insufficient_evidence. "
+                    "Keep before-and-after values with their own study and use a difference only "
+                    "when it follows from those values. Return the complete assessment in the same JSON schema."
+                )
+                prior_tokens = prior.get("prompt_eval_count")
+                if (type(prior_tokens) is not int or prior_tokens <= 0
+                        or prior_tokens + len(feedback.encode()) + output_limit + 512 > context_limit):
+                    raise ValueError("Evidence retry exceeds the context budget; review the saved response")
+                prompt += feedback
         settings["remaining"][0] -= 1
         event = {"status": "started", "prompt_sha256": sha(prompt.encode()),
                  "num_ctx": context_limit, "num_predict": output_limit,
@@ -685,6 +801,8 @@ def bounded_snapshot_draft(snapshot_path, claim, directory, settings):
             return {"status": "draft_requires_review", "draft_path": str(folder / "assessment-draft.json"), "retryable": False}
         except (OSError, ValueError, KeyError, TypeError) as error:
             event.update(status="error", error=str(error))
+            if isinstance(error, EvidenceValidationError):
+                event["failure_kind"] = "evidence_validation"
             if isinstance(error, OSError):
                 settings["paused"] = True
             return {"status": "verification_request_failed", "error": str(error), "retryable": len(state["events"]) < 2}

@@ -236,6 +236,9 @@ class Runner:
         return claims
 
     def retrieve(self, claim, directory):
+        if self.rt.exploratory_outcome_plan(claim):
+            return self.rt.retrieve(claim, directory, self.a.model, os.environ.get("NCBI_EMAIL"))
+
         state = read(directory / "state.json", {})
         if not state.get("output"):
             if self.remaining[0] < 2 or self.paused:
@@ -617,9 +620,18 @@ class Runner:
         directory.mkdir(parents=True, exist_ok=True)
         assessment = imported.get(cid)
         if assessment is None:
-            if not claim.get("outcome") or self.rt._generic_outcome(claim["outcome"]):
+            if issue := self.ex.existing_condition_warning(claim):
+                return {"claim_id": cid, "claim_text": claim["claim_text"],
+                        "status": "claim_clarification_required", "verdict": None,
+                        "error": issue}
+            if ((not claim.get("outcome") or self.rt._generic_outcome(claim["outcome"]))
+                    and not self.rt.exploratory_outcome_plan(claim)):
                 return {"claim_id": cid, "claim_text": claim["claim_text"], "status": "claim_clarification_required", "verdict": None}
             retrieval = self.retrieve(claim, directory / "retrieval")
+            if retrieval["status"] == "claim_clarification_required":
+                return {"claim_id": cid, "claim_text": claim["claim_text"],
+                        "status": retrieval["status"], "verdict": None,
+                        "error": retrieval["reason"], "exploratory_retrieval": retrieval}
             if retrieval["status"] != "awaiting_relevance_screening":
                 raise Pending(retrieval["status"])
             jobs, available = self.sources(claim, retrieval, directory)
@@ -676,7 +688,11 @@ class Runner:
 
     def report(self, error=None):
         rows = self.state["claims"]
-        complete = not error and bool(rows) and all(r.get("verdict") is not None or r["status"] == "claim_clarification_required" for r in rows)
+        complete = not error and bool(rows) and all(
+            r.get("verdict") is not None or (
+                r["status"] == "claim_clarification_required" and not r.get("error")
+            ) for r in rows
+        )
         data = {"profile": "new-video-workflow-v1", "status": "complete_with_evidence_limits" if complete else "paused",
             "source": self.state.get("binding"), "claims": rows, "error": error,
             "new_model_attempts_this_invocation": self.a.max_new_calls - self.remaining[0],
@@ -689,6 +705,19 @@ class Runner:
         for row in rows:
             lines += ["## " + row["claim_id"], "", row["claim_text"], "", "Result: " + (row.get("verdict") or row["status"]), "",
                       row.get("error", row.get("adjudication", {}).get("summary", "")), ""]
+            if exploration := row.get("exploratory_retrieval"):
+                lines += ["### Exploratory PubMed candidates", ""]
+                for search in exploration["explorations"]:
+                    candidates = ", ".join(
+                        f"[PMID {pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/)"
+                        for pmid in search["usable_pmids"]
+                    ) or "None"
+                    lines += [f"- **{search['interpretation']}** for “{search['ambiguous_phrase']}”",
+                              f"  - Search exposure: {search['exposure']}",
+                              f"  - Query: {search['query']}",
+                              f"  - PubMed matches: {search['total_matches']}",
+                              f"  - Candidate abstracts: {candidates}"]
+                lines += ["", f"Saved searches and abstracts: {exploration['exploratory_path']}", ""]
             if row.get("verdict"):
                 lines += ["Review method: " + row["review_method"] + "; independent expert validation: no.", ""]
             for criterion in row.get("adjudication", {}).get("criteria", []):

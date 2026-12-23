@@ -5,6 +5,7 @@ from pathlib import Path
 
 import requests
 import diagnose_retrieval
+import select_screening_sources
 import verification_tools
 from diagnose_retrieval import NCBI, collect
 from verify_claim_agent import dump, exclusive_run
@@ -94,6 +95,48 @@ def _source_phrase(value):
     return '"' + ' '.join(words) + '"[tiab]'
 
 
+def exploratory_outcome_plan(claim):
+    """Return bounded search interpretations for recognized ambiguous wording."""
+    wording = " ".join((claim.get("claim_text") or "").split())
+    raw_outcome, raw_exposure = claim.get("outcome"), claim.get("exposure")
+    outcome = " ".join(raw_outcome.casefold().split()) if isinstance(raw_outcome, str) else ""
+    exposure = " ".join(raw_exposure.split()) if isinstance(raw_exposure, str) else ""
+    # The transcript may state the dryness assertion separately from the
+    # intervention picked by the extractor. Require the adjacent explanation.
+    diet = re.search(
+        r"\b(?:cause|causes)\s+(?:only\s+)?(dryness\s+(?:within|in)\s+"
+        r"(?:our own bodies|our bodies|the body))\.\s+"
+        r"these are (?:your )?((?:highly |ultra-)?processed foods)\b",
+        wording, re.I,
+    )
+    if diet:
+        ambiguous_phrase, exposure = diet.groups()
+        exposure_query = "(" + " OR ".join(_source_phrase(term) for term in (
+            exposure, "ultra-processed food", "ultra-processed foods",
+        )) + ")"
+    elif outcome in {"dryness", "body dryness", "dryness in the body",
+                     "dryness within our own bodies"} and exposure and exposure in wording:
+        ambiguous_phrase = claim["outcome"]
+        exposure_query = _source_phrase(exposure)
+    else:
+        return []
+
+    return [
+        {
+            "interpretation": label,
+            "ambiguous_phrase": ambiguous_phrase,
+            "exposure": exposure,
+            "query": exposure_query + " AND (" + " OR ".join(
+                _source_phrase(term) for term in terms
+            ) + ")",
+        }
+        for label, terms in (
+            ("Skin dryness or hydration", ("skin dryness", "xerosis", "skin hydration")),
+            ("Whole-body hydration", ("dehydration", "hydration status", "body water")),
+        )
+    ]
+
+
 def _plan_terms(claim, plan):
     names = ("exposure", "outcome", "context")
     current = {name + "_terms" for name in names}
@@ -122,7 +165,24 @@ def _plan_terms(claim, plan):
     return result
 
 
-# Strict discovery plus exploratory fallback v1
+def _body_fat_discovery(exposure, probes, default_exposure):
+    """Look for endpoint measurements regardless of the direction of change."""
+    words = set(re.findall(r"\w+", exposure.casefold()))
+    protein = sorted(words.intersection({"meat", "fish", "egg", "eggs", "poultry"}))
+    produce = sorted(words.intersection({"fruit", "fruits", "vegetables"}))
+    exposure_block = default_exposure
+    if protein and produce and "," in exposure:
+        # A lone food consumption study is a poor probe for a mixed diet.
+        # Retain diet-pattern expansions as exploratory alternatives.
+        def either(items):
+            return "(" + " OR ".join(_source_phrase(item) for item in items) + ")"
+
+        patterns = [term for term in probes if re.search(r"\b(?:diets?|dietary)\b", term, re.I)]
+        mixed = f"({either(protein)} AND {either(produce)})"
+        exposure_block = f"({mixed} OR {either(patterns)})" if patterns else mixed
+    return exposure_block + ' AND ("fat mass"[tiab] OR "body fat"[tiab])'
+
+
 def compile_plan(claim, plan):
     terms = _plan_terms(claim, plan)
     blocks = {}
@@ -188,6 +248,12 @@ def compile_plan(claim, plan):
         if blocks["context"] else broad
     )
 
+    if select_screening_sources.body_fat_outcome(claim):
+        exploratory = _body_fat_discovery(
+            claim["exposure"], terms["exposure_terms"], relaxed_exposure or blocks["exposure"],
+        )
+        return list(dict.fromkeys([focused, exploratory]))
+
     if relaxed_exposure:
         outcome_terms = terms["outcome_terms"]
         discovery_outcome = (
@@ -233,7 +299,9 @@ def query_plan(claim, folder, state, model):
         "Return exposure_terms, outcome_terms, context_terms "
         "with at most five neutral plain-text terms each. "
         "Prefer whole-intervention concepts, not isolated components. "
-        "Related outcomes are exploratory probes, not equivalent "
+        "For lists of foods prefer applicable dietary patterns over "
+        "separate terms for consumption of each food. Related diets and "
+        "outcomes are exploratory probes, not equivalent "
         "evidence. No query syntax, tags, verdicts or benefit wording. "
         "Context terms must be empty if no context is stated. "
         "CLAIM: " + json.dumps(claim, ensure_ascii=False)
@@ -328,7 +396,7 @@ def query_plan(claim, folder, state, model):
             state.update(
                 concept_plan=concepts,
                 queries=queries,
-                query_compiler="strict-exploratory-v3.1",
+                query_compiler="strict-exploratory-v3.2",
             )
             event["status"] = "validated"
             return queries
@@ -359,7 +427,8 @@ def query_plan(claim, folder, state, model):
 
 def retrieve(claim, directory, model, email):
     """Keep returned candidates for subsequent scientific assessment."""
-    if (
+    exploration = exploratory_outcome_plan(claim)
+    if not exploration and (
         not isinstance(claim.get("outcome"), str)
         or not claim["outcome"].strip() or _generic_outcome(claim["outcome"])
     ):
@@ -372,11 +441,13 @@ def retrieve(claim, directory, model, email):
         }
 
     folder = Path(directory).resolve()
+    output = folder / ("exploratory-retrieval.json" if exploration else "evidence-input.json")
     binding = {
         "profile": "compiled-concept-retrieval-v2",
         "claim": claim,
         "model": model,
         "controller_sha256": sha256(Path(__file__).read_bytes()),
+        "outcome_cues_sha256": sha256(Path(select_screening_sources.__file__).read_bytes()),
         "pubmed_client_sha256": sha256(
             Path(diagnose_retrieval.__file__).read_bytes()
         ),
@@ -384,9 +455,9 @@ def retrieve(claim, directory, model, email):
             Path(verification_tools.__file__).read_bytes()
         ),
         "limits": {
-            "planner_attempts": 2,
-            "queries_per_plan": 2, "max_queries_total": 4,
-            "results_per_query": 50,
+            "planner_attempts": 0 if exploration else 2,
+            "queries_per_plan": 2, "max_queries_total": 2 if exploration else 4,
+            "results_per_query": 5 if exploration else 50,
             "http_attempts_per_request": 2,
         },
     }
@@ -417,7 +488,7 @@ def retrieve(claim, directory, model, email):
         if state.get("output"):
             ref = state["output"]
             actual_hash = sha256(
-                (folder / "evidence-input.json").read_bytes()
+                output.read_bytes()
             )
             if actual_hash != ref["sha256"]:
                 raise ValueError(
@@ -435,13 +506,17 @@ def retrieve(claim, directory, model, email):
         dump(path, state)
 
         try:
-            queries = query_plan(claim, folder, state, model)
+            queries = (
+                [item["query"] for item in exploration]
+                if exploration else query_plan(claim, folder, state, model)
+            )
             searches, small, all_ids, records = collect(
                 SharedRateNCBI(folder, state, email),
                 queries,
+                results_per_query=binding["limits"]["results_per_query"],
             )
             if (
-                not all_ids
+                not exploration and not all_ids
                 and not state.get("zero_result_searches")
                 and len(state["planner_attempts"]) < 2
             ):
@@ -505,17 +580,12 @@ def retrieve(claim, directory, model, email):
             ),
         }
 
-        output = folder / "evidence-input.json"
-        dump(output, document)
-
         result = {
             "status": (
                 "awaiting_relevance_screening"
                 if usable
                 else "retrieval_no_usable_abstracts"
             ),
-            "evidence_path": str(output),
-            "evidence_sha256": sha256(output.read_bytes()),
             "candidate_pmids": len(all_ids),
             "usable_abstracts": usable,
             "unresolved_pmids": sorted(
@@ -528,11 +598,42 @@ def retrieve(claim, directory, model, email):
             ],
             "queries": [item["query"] for item in searches],
         }
+        if exploration:
+            available = {article["pmid"] for article in articles if article["abstract_available"]}
+            labeled_searches = [
+                {**probe, **search,
+                 "usable_pmids": [pmid for pmid in search["returned_pmids"] if pmid in available]}
+                for probe, search in zip(exploration, searches, strict=True)
+            ]
+            document = {
+                "profile": "exploratory-outcome-retrieval-v1",
+                "claim": claim,
+                "searches": labeled_searches,
+                "candidates": articles,
+                "retrieval_scope": "Candidate abstracts for outcome clarification only.",
+            }
+            result.update(
+                status="claim_clarification_required",
+                reason="Clarify which measurable outcome the speaker meant before verification.",
+                exploratory_path=str(output),
+                explorations=[
+                    {key: search[key] for key in (
+                        "interpretation", "ambiguous_phrase", "exposure", "query",
+                        "total_matches", "returned_pmids", "usable_pmids",
+                    )}
+                    for search in labeled_searches
+                ],
+            )
+        else:
+            result["evidence_path"] = str(output)
+        dump(output, document)
+        output_hash = sha256(output.read_bytes())
+        result["exploratory_sha256" if exploration else "evidence_sha256"] = output_hash
 
         state.update(
             status=result["status"],
             result=result,
-            output={"sha256": result["evidence_sha256"]},
+            output={"sha256": output_hash},
         )
         state.pop("last_error", None)
         dump(path, state)

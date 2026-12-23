@@ -246,7 +246,7 @@ def request_data(job):
 
 
 # Ranking-to-suitability input v1.
-def ranking_jobs(summary_file, selected, top_k):
+def ranking_jobs(summary_file, selected, top_k, *, relocated=False):
     """Load original abstracts; ranking scores never establish findings."""
     if top_k < 0:
         raise ValueError(
@@ -254,9 +254,23 @@ def ranking_jobs(summary_file, selected, top_k):
         )
 
     fingerprints = {}
+    summary = Path(summary_file).resolve()
+    original_root = None
+
+    def report_path(filename):
+        if original_root is None:
+            return Path(filename).resolve()
+        # A copied run keeps the original directory layout and file hashes.
+        # Resolve only inside this copy, even if the old paths still exist.
+        local_root = summary.parent.parent
+        relative = Path(filename).relative_to(original_root)
+        path = (local_root / relative).resolve()
+        if not path.is_relative_to(local_root):
+            raise ValueError("Saved ranking path leaves the copied run")
+        return path
 
     def read(filename, expected_hash=None):
-        path = Path(filename).resolve()
+        path = report_path(filename)
         raw = path.read_bytes()
         digest = sha256(raw)
 
@@ -268,7 +282,11 @@ def ranking_jobs(summary_file, selected, top_k):
         fingerprints[str(path)] = digest
         return json.loads(raw)
 
-    report = read(summary_file)
+    report = read(summary)
+    if relocated:
+        original_root = Path(report["workflow_path"]).parent
+        if not original_root.is_absolute() or original_root == original_root.parent:
+            raise ValueError("Expected an absolute workflow directory for a copied run")
     jobs, seen = [], set()
 
     for row in report["claims"]:
@@ -289,13 +307,11 @@ def ranking_jobs(summary_file, selected, top_k):
             )
         seen.add(cid)
 
-        passage_path = Path(row["passage_report"]).resolve()
+        passage_path = row["passage_report"]
         passage = read(
             passage_path, row["passage_report_sha256"]
         )
-        adapter_path = Path(
-            passage["source_diagnostic"]
-        ).resolve()
+        adapter_path = passage["source_diagnostic"]
         adapter = read(
             adapter_path, passage["binding"]["input_sha256"]
         )
@@ -356,7 +372,7 @@ def ranking_jobs(summary_file, selected, top_k):
             )
             if (
                 cross["binding"]["input_sha256"]
-                != fingerprints[str(passage_path)]
+                != fingerprints[str(report_path(passage_path))]
             ):
                 raise ValueError(
                     "Cross-encoder used another passage input"

@@ -1,40 +1,60 @@
-import csv 
-import yt_dlp #type:ignore
+"""Download pending videos and record their status in the manifest."""
 
-ydl_opts={}
+import csv
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+MANIFEST = Path("data/manifest_v2.csv")
+
 
 def csv_to_list(filename):
-    result_list=[]
-    with open(filename) as file_obj:
-        reader=csv.DictReader(file_obj,delimiter=",")
-        for row in reader:
-            result_list.append(row)
-    
-    return result_list
-
-rows=csv_to_list("data/manifest_v2.csv")
+    with open(filename, encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
 
 
-for row in rows:
-    if(row["status"]=="pending"):
-        url=row["url"]
-        video_id=row["video_id"]
+def load_rows():
+    return csv_to_list(MANIFEST)
 
-        ydl_opts={
-            "outtmpl":f"data/raw/videos/{video_id}.%(ext)s"
-        }
 
+def save_rows(rows):
+    with MANIFEST.open(encoding="utf-8", newline="") as handle:
+        columns = csv.DictReader(handle).fieldnames
+    if not columns:
+        raise ValueError("Video manifest has no CSV header")
+
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", newline="", dir=MANIFEST.parent, delete=False
+    ) as handle:
+        temporary = Path(handle.name)
         try:
-            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                ydl.extract_info(url,download=True)
-            row["status"]="downloaded"
+            writer = csv.DictWriter(handle, fieldnames=columns)
+            writer.writeheader()
+            writer.writerows(rows)
+            handle.close()
+            os.replace(temporary, MANIFEST)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def main():
+    import yt_dlp
+
+    rows = load_rows()
+    for row in rows:
+        if row["status"] != "pending":
+            continue
+        options = {"outtmpl": f"data/raw/videos/{row['video_id']}.%(ext)s"}
+        try:
+            with yt_dlp.YoutubeDL(options) as downloader:
+                downloader.extract_info(row["url"], download=True)
+            row["status"] = "downloaded"
         except yt_dlp.utils.DownloadError as error:
-            row["status"]="download_error"
-            row["notes"]=str(error)
+            row["status"] = "download_error"
+            row["notes"] = str(error)
+
+    save_rows(rows)
 
 
-        
-with open("data/manifest_v2.csv","w",newline="") as file:
-    writer=csv.DictWriter(file,fieldnames=["video_id","category","url","status","notes"])
-    writer.writeheader() 
-    writer.writerows(rows) 
+if __name__ == "__main__":
+    main()

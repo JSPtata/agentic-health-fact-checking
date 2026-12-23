@@ -6,6 +6,7 @@ The completed demonstration follows **reviewed evidence -> LangGraph adjudicatio
 
 - [Results, architecture, evaluation and limitations](PROJECT_STATUS.md)
 - [Reproduce the reviewed demonstration](QUICK_START.md)
+- [Submission guide and evaluation results](docs/submission.md)
 - [Final claim report](data/processed/reviewed-release-v1/final-report.md)
 - [Machine-readable results](data/processed/reviewed-release-v1/final-report.json)
 

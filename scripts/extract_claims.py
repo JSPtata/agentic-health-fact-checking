@@ -77,10 +77,38 @@ EXAMPLE OUTPUT: {"claims":[{"claim_text":"People with hypertension changed their
 The example illustrates extraction only; it is not evidence of a medical effect.
 
 For a standalone recommendation with no stated health effect, outcome is null.
+If the speaker describes an existing condition and then mentions a treatment,
+the condition is context. Leave outcome null unless the speaker states a
+health effect of the treatment. Keep unrelated topics out of the claim span.
 Do not invent sleep benefits for screen advice or an outcome for 'best time'.
 Keep vague 'healthier' wording vague; do not invent a specific endpoint.
 Ignore OCR noise and duplicates. An empty claims list is allowed.
 SOURCE:\n"""
+
+
+def existing_condition_warning(claim):
+    """Catch an existing condition followed immediately by a treatment mention."""
+    exposure, outcome = claim.get("exposure"), claim.get("outcome")
+    if not exposure or not outcome:
+        return None
+    text = norm(claim["claim_text"])
+    outcome_phrase = r"\b" + re.escape(norm(outcome)) + r"\b"
+    if len(re.findall(outcome_phrase, text, re.I)) != 1:
+        return None
+    pattern = (
+        r"\b(?:have|has|had|already have|already had)\s+(?:an?\s+)?"
+        + outcome_phrase
+        + r"[\s,.;:]+(?:(?:all|some|many)\s+of\s+them|they)\s+"
+        + r"(?:are|were)\s+"
+        + re.escape(norm(exposure))
+        + r"\b"
+    )
+    if re.search(pattern, text, re.I):
+        return (
+            "The extracted outcome appears as an existing condition before the treatment "
+            "mention. Clarify what effect the speaker claimed and check the audio before searching."
+        )
+    return None
 
 
 # Conservative source quotation repair v1

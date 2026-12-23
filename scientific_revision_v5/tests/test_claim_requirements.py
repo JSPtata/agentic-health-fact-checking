@@ -47,6 +47,19 @@ class ClaimRequirementsTests(unittest.TestCase):
         self.assertEqual(amount["kind"], "magnitude")
         self.assertEqual(amount["source_quote"], "a lot")
 
+    def test_brisk_walking_requires_a_separate_pace_assessment(self):
+        claim = {
+            "claim_text": "Regular brisk walking lowers systolic blood pressure in adults with hypertension.",
+            "context": "adults with hypertension",
+        }
+        rows = claim_requirements(claim)
+        self.assertEqual([row["kind"] for row in rows], [
+            "whole_claim", "context", "intervention_pace",
+        ])
+        self.assertEqual(rows[-1]["source_quote"], "brisk walking")
+        claim["claim_text"] = claim["claim_text"].replace("brisk walking", "walking")
+        self.assertEqual(len(claim_requirements(claim)), 2)
+
     def test_quote_uses_original_whitespace_and_capitalization(self):
         claim = {"claim_text": "They LOSE a lot of\nfat.", "outcome": "lose a lot of fat"}
         _, amount = claim_requirements(claim)

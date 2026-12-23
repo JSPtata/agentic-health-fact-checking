@@ -12,6 +12,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+workflow = [
+    "requests",
+    "beautifulsoup4",
+    "pypdf",
+    "langgraph",
+    "langgraph-checkpoint-sqlite",
+]
 preprocessing = [
     "faster-whisper>=1.0",
     "easyocr>=1.7",
