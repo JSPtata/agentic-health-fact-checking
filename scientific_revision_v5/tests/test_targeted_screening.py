@@ -1,12 +1,15 @@
 import copy
+import io
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from screen_evidence_gaps import compile_report, load_round, review_packet
+from screen_evidence_gaps import compile_report, load_round, review_packet, screen_automatically
 from verification_schemas import sha
 
 
@@ -64,6 +67,39 @@ class TargetedScreeningTests(unittest.TestCase):
         self.assertEqual(screen["quotations"]["Q1"], self.source["abstract"])
         packet = review_packet(encode(self.evidence), load_round(encode(self.evidence)))
         self.assertEqual(packet["notes_template"]["evidence_sha256"], report["evidence_sha256"])
+
+    def test_automatic_screening_resumes_by_criterion_and_source(self):
+        self.evidence["claims"][0]["context"] = None
+        population = {**self.target, "criterion_id": "C3", "gap_type": "population",
+                      "criterion_wording": "Assess older adults", "gap": "Age applicability"}
+        self.evidence["searches"][0]["targets"].append(population)
+        evidence = encode(self.evidence)
+        data = load_round(evidence)
+
+        def response(payload, timeout):
+            return io.StringIO(json.dumps({"done": True, "done_reason": "stop", "prompt_eval_count": 400,
+                                           "message": {"content": json.dumps(self.assessment)}}))
+
+        with TemporaryDirectory() as directory, patch("screen_relevance_batch.model_digest", return_value="model-hash"), \
+                patch("gemini_backend.open_chat", side_effect=response) as chat:
+            output = Path(directory)
+            status, _ = screen_automatically(evidence, data, output, "fixture", 1)
+            self.assertEqual(status, "screening_budget_pending")
+            self.assertFalse((output / "targeted-screening.json").exists())
+            status, report_path = screen_automatically(evidence, data, output, "fixture", 1)
+            self.assertEqual(status, "no_reverification_candidates")
+            self.assertEqual(screen_automatically(evidence, data, output, "fixture", 0), (status, report_path))
+            self.assertEqual(chat.call_count, 2)
+            for call, target in zip(chat.call_args_list, (self.target, population), strict=True):
+                payload = call.args[0]
+                self.assertIn(target["criterion_wording"], payload["messages"][0]["content"])
+                self.assertNotIn("not_applicable", payload["format"]["$defs"]["ContextAxis"]["properties"]["match"]["enum"])
+            report = json.loads(report_path.read_bytes())
+            self.assertEqual(report["method"], "model")
+            self.assertFalse(report["adjudication_allowed"])
+            self.assertEqual([row["screens"][0]["pmid"] for row in report["criteria"]], ["1", "1"])
+            with self.assertRaisesRegex(ValueError, "Screening evidence, code or model changed"):
+                screen_automatically(evidence + b"\n", data, output, "fixture", 0)
 
     def test_matching_candidate_is_routed_to_appraisal_but_has_no_verdict(self):
         self.assessment["context"]["match"] = "match"

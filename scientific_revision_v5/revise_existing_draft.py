@@ -71,11 +71,61 @@ def llm_call(prompt, schema, model, ctx, output_cap):
     return raw
 
 
+def video_inputs(root, claim_id):
+    from revise_saved_assessment import load_inputs
+    from verification_schemas import assessment_hash
+
+    _, _, draft, provenance, review, _, paths = load_inputs(
+        root, claim_id, review_decisions=('revise', 'needs_more_evidence'),
+    )
+    if review.get('extraction_faithful') is not True:
+        raise ValueError('Resolve claim extraction before revising the evidence assessment')
+    verification = paths[-2].parent
+    saved_draft, draft_bytes = read_json(verification/'assessment-draft.json')
+    if (saved_draft != draft or provenance['assessment_sha256'] != assessment_hash(draft)
+            or provenance['snapshot_sha256'] != digest(paths[3].read_bytes())):
+        raise ValueError('Video verification provenance does not bind this draft and screening snapshot')
+    full_selection, selection_bytes = read_json(verification/'source-selection.json')
+    selection = {
+        **full_selection,
+        'sources': [s for s in full_selection['sources']
+                    if s['verification_scope'] == 'selected_complete_abstract'],
+    }
+    # The video review supplies criterion-level rationales only. The adapter
+    # identifies the sources without attributing a source-level judgment to it.
+    reviewer = {
+        'draft_file_sha256': digest(draft_bytes),
+        'status': 'requires_human_scientific_review',
+        'adjudication_allowed': False,
+        'independent_expert_review': False,
+        'reviewer_findings': {
+            'criterion_reviews': [
+                {'criterion_id': row['criterion_id'], 'rationale': row['rationale'],
+                 'finding': 'video_review_rationale'} for row in review['criterion_reviews']
+            ],
+            'source_reviews': [{'source_id': sid, 'rationale': 'No source-specific review was supplied.'}
+                               for sid in draft['sources']],
+            'review_summary': review['summary'],
+            'unresolved_objections': review['unresolved_objections'],
+        },
+    }
+    trace = {
+        'run': str(root), 'review_decision': review['decision'],
+        'review_response_sha256': digest(json.dumps(review, sort_keys=True).encode()),
+        'original_selection_sha256': digest(selection_bytes),
+    }
+    return verification, draft, draft_bytes, selection, selection_bytes, reviewer, trace
+
+
 def run(args):
-    source_dir=args.verification_dir.expanduser().resolve()
-    review_dir=args.review_dir.expanduser().resolve()
     output=args.out_dir.expanduser().resolve()
-    for protected in (source_dir,review_dir):
+    if args.from_run:
+        protected_inputs = (args.from_run.expanduser().resolve(),)
+    else:
+        source_dir = args.verification_dir.expanduser().resolve()
+        review_dir = args.review_dir.expanduser().resolve()
+        protected_inputs = (source_dir, review_dir)
+    for protected in protected_inputs:
         if (output==protected or output.is_relative_to(protected)
                 or protected.is_relative_to(output)):
             raise ValueError('Output must be separate from BOTH original input directories')
@@ -85,9 +135,16 @@ def run(args):
         raise ValueError('--correction-file requires --replay-run')
     if output.exists() and any(output.iterdir()) and not args.dry_run:
         raise ValueError('Output directory is nonempty: use a new one to preserve history')
-    draft,db=read_json(source_dir/'assessment-draft.json')
-    selection,sb=read_json(source_dir/'source-selection.json')
-    reviewer,rb=read_json(review_dir/'review-report.json')
+    video_trace = None
+    if args.from_run:
+        source_dir, draft, db, selection, sb, reviewer, video_trace = video_inputs(
+            protected_inputs[0], args.claim_id,
+        )
+        rb = json.dumps(reviewer, sort_keys=True).encode()
+    else:
+        draft,db=read_json(source_dir/'assessment-draft.json')
+        selection,sb=read_json(source_dir/'source-selection.json')
+        reviewer,rb=read_json(review_dir/'review-report.json')
     defects=check_inputs(draft,db,selection,reviewer)
     # Verify prior checkpoint hashes when present; never infer validity from a
     # matching filename or status alone.
@@ -98,8 +155,8 @@ def run(args):
         for name,raw in (('assessment-draft.json',db),('source-selection.json',sb)):
             if name in recorded and recorded[name]!=digest(raw):
                 raise ValueError('Original verification checkpoint mismatch: '+name)
-    review_binding_file=review_dir/'binding.json'
-    if review_binding_file.is_file():
+    review_binding_file = None if args.from_run else review_dir/'binding.json'
+    if review_binding_file is not None and review_binding_file.is_file():
         review_binding,_=read_json(review_binding_file)
         if review_binding.get('verification_draft_file_sha256')!=digest(db):
             raise ValueError('Reviewer binding does not match original draft')
@@ -117,6 +174,10 @@ def run(args):
         if provenance.get('assessment_sha256') != assessment_hash(draft):
             raise ValueError('Verification provenance does not bind this exact assessment')
     prompt,schema,refs=build_request(draft,reviewer,quote_anchors)
+    if video_trace:
+        prompt += '\nPrior review objections for assessment, which may be mistaken:\n' + json.dumps(
+            reviewer['reviewer_findings']['unresolved_objections'], ensure_ascii=False,
+        )
     ctx=args.num_ctx
     output_cap=args.output_tokens
     total_bytes=len(prompt.encode())+len(json.dumps(schema,separators=(',',':')).encode())
@@ -157,11 +218,16 @@ def run(args):
             if prior_binding.get(name) != fingerprint:
                 raise ValueError('Replay binding mismatch: '+name)
         original_code = prior_binding.get('code_sha256') or {}
-        if original_code != {
+        expected_code = {
             'contracts.py':'ee98b994bc6be12d84d80ad2867d3ce8004b7897a56a9ae841034c0ead201a83',
             'revise_existing_draft.py':'5f37e1df2136801e416b749d4d41f0317cba71a8f276d75d556c56b4d7e38b75',
-        }:
-            raise ValueError('Replay source code differs from original v5; refusing unknown provenance')
+        }
+        if video_trace:
+            expected_code = {name: digest((HERE/name).read_bytes()) for name in expected_code}
+            if prior_binding.get('video_review_provenance') != video_trace:
+                raise ValueError('Replay does not match the saved video review')
+        if original_code != expected_code:
+            raise ValueError('Replay source code differs from the expected revision code')
         if (prior_binding.get('schema_version') != 'scientific-revision-binding-v5'
                 or prior_binding.get('model') != args.model
                 or not prior_binding.get('model_digest')):
@@ -213,6 +279,8 @@ def run(args):
         'reviewer_defects':defects,
         'research_status':'unapproved',
     }
+    if video_trace:
+        binding['video_review_provenance'] = video_trace
     output.mkdir(parents=True,exist_ok=True)
     write_once(output/'binding.json',binding)
 
@@ -296,8 +364,11 @@ def run(args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--verification-dir',type=Path,required=True)
-    p.add_argument('--review-dir',type=Path,required=True)
+    inputs = p.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--verification-dir',type=Path)
+    inputs.add_argument('--from-run',type=Path,help='Video run with a saved critical review')
+    p.add_argument('--review-dir',type=Path)
+    p.add_argument('--claim-id',help='Exact saved claim ID, required with --from-run')
     p.add_argument('--out-dir',type=Path,required=True)
     p.add_argument('--model',default='qwen3:4b')
     p.add_argument('--num-ctx',type=int,default=12288)
@@ -308,6 +379,11 @@ def main():
     p.add_argument('--correction-file', type=Path,
                    help='Use a documented replacement candidate bound to the saved response; requires --replay-run')
     args=p.parse_args()
+    if args.from_run:
+        if not args.claim_id or args.review_dir:
+            p.error('--from-run requires --claim-id and does not take --review-dir')
+    elif not args.review_dir or args.claim_id:
+        p.error('--verification-dir requires --review-dir and does not take --claim-id')
     if args.num_ctx<4096 or args.output_tokens<1024 or args.output_tokens>=args.num_ctx:
         p.error('Unsafe context/output budget')
     try:

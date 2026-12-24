@@ -17,7 +17,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_inputs(root, cid):
+def load_inputs(root, cid, *, review_decisions=("revise",)):
     claims = read(root / "claims-draft.json")["claims"]
     claims = [c for c in claims if c["claim_id"] == cid]
     if len(claims) != 1:
@@ -42,8 +42,8 @@ def load_inputs(root, cid):
     ]
     critique = state["calls"]["review/" + cid]["output"]
 
-    if not critique or critique.get("decision") != "revise":
-        raise ValueError("A saved revise decision is required")
+    if not critique or critique.get("decision") not in review_decisions:
+        raise ValueError("Expected a saved review decision of " + " or ".join(review_decisions))
 
     if draft["claim"] != {
         k: claim[k] for k in ("claim_id", "claim_text")
@@ -71,7 +71,7 @@ def load_inputs(root, cid):
                 raise ValueError("Source identity or hash mismatch")
             cards.append(card)
 
-    if len(cards) != len(draft["sources"]):
+    if len(cards) != len(draft["sources"]) or len({card["source"]["metadata"]["pmid"] for card in cards}) != len(cards):
         raise ValueError("Could not recover every assessed source")
 
     return (

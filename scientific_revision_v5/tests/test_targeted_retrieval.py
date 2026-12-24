@@ -7,12 +7,13 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from test_v5 import candidate, fixture
+from test_v5 import candidate, fixture, digest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from retrieve_evidence_gaps import execute_round, prepare_round
 from prepare_claim_sources import load_jobs
+from verification_schemas import assessment_hash
 
 
 def write(path, value):
@@ -76,6 +77,62 @@ class TargetedRetrievalTests(unittest.TestCase):
         self.assertIn('AND ("after waking up"[tiab] OR "upon waking"[tiab])', row["query"])
         self.assertEqual(row["targets"][0]["criterion_id"], "C2")
         self.assertIn("41666573", binding["excluded_pmids"])
+
+    def test_video_revision_cli_supplies_targeted_retrieval_and_checks_extraction(self):
+        draft, raw, selection, _ = fixture()
+        root = self.root / "video-run"
+        cid = self.claim["claim_id"]
+        claim_dir = root / "claims" / digest(cid.encode())[:16]
+        verification = claim_dir / "verification"
+        verification.mkdir(parents=True)
+        (verification / "assessment-draft.json").write_bytes(raw)
+        selection["sources"].append({"pmid": "42", "verification_scope": "not_assessed_in_this_draft"})
+        write(verification / "source-selection.json", selection)
+        write(root / "transcript.json", {"text": self.claim["claim_text"]})
+        write(root / "claims-draft.json", {"claims": [self.claim]})
+        snapshot = write(claim_dir / "screening-snapshot.json", {"claims": [{
+            "claim": self.claim,
+            "sources": [{"source": {"text": row["text"], "metadata": {"pmid": sid.split(":")[1]}}}
+                        for sid, row in draft["sources"].items()],
+        }]})
+        write(verification / "provenance.json", {"assessment_sha256": assessment_hash(draft),
+                                                  "snapshot_sha256": digest(snapshot.read_bytes())})
+        review = {
+            "decision": "needs_more_evidence", "extraction_faithful": True,
+            "summary": "The waking-time comparison is untested.",
+            "criterion_reviews": [{"criterion_id": row["criterion_id"], "rationale": row["rationale"]}
+                                  for row in draft["criteria"]],
+            "unresolved_objections": [{"severity": "major", "problem": "No study tests waking-time stretching."}],
+        }
+        state = {"calls": {"review/" + cid: {"output": review}}}
+        state_path = write(root / "state.json", state)
+        output = self.root / "video-revision"
+        cmd = [sys.executable, str(ROOT / "scientific_revision_v5/revise_existing_draft.py"),
+               "--from-run", str(root), "--claim-id", cid, "--out-dir", str(output)]
+
+        review["extraction_faithful"] = False
+        write(state_path, state)
+        stopped = subprocess.run([*cmd, "--dry-run"], capture_output=True, text=True, timeout=15)
+        self.assertNotEqual(stopped.returncode, 0)
+        self.assertIn("Resolve claim extraction", stopped.stderr)
+        self.assertFalse(output.exists())
+
+        review["extraction_faithful"] = True
+        old_state = write(state_path, state).read_bytes()
+        dry = subprocess.run([*cmd, "--dry-run"], capture_output=True, text=True, timeout=15)
+        self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+        self.assertFalse(output.exists())
+        response = write(self.root / "video-response.json", candidate(draft))
+        result = subprocess.run([*cmd, "--offline-response", str(response)], capture_output=True,
+                                text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        claim, binding = prepare_round(output, root / "claims-draft.json", self.spec, [])
+        self.assertEqual(claim, self.claim)
+        self.assertEqual(binding["queries"][0]["targets"][0]["criterion_id"], "C2")
+        self.assertEqual(state_path.read_bytes(), old_state)
+        self.assertEqual((verification / "assessment-draft.json").read_bytes(), raw)
+        saved = json.loads((output / "binding.json").read_bytes())
+        self.assertEqual(saved["video_review_provenance"]["review_decision"], "needs_more_evidence")
 
     def test_rejects_unrequested_gap_and_invented_timing(self):
         target = self.spec_data["targets"][0]

@@ -43,11 +43,32 @@ If source coverage, hashes and token budget pass, perform **one local model revi
 A successful revision creates **new** files under the specified output directory:
 
 - `assessment-draft.json` — new *unapproved* revised assessment; still no verdict.
-- `source-selection.json` — byte-equivalent copy of original selection for later reviewers.
+- `source-selection.json` — assessed source selection for later reviewers.
 - `evidence-ledger.json` — proposed source-level findings and anchor quotations.
 - `retrieval-plan.json` — targeted retrieval suggestions, not executed queries/results.
 - `revision-audit.json` — input defects, changed criteria, audit warnings, trace hashes, adjudication disabled.
 - `revision-model-response.json` and `binding.json` — model trace and run binding.
+
+## Revise directly from a video run
+
+If `run_video.py --review-mode model` saved a `revise` or `needs_more_evidence`
+decision for a faithful extraction, pass that run and claim ID directly. The
+CLI reads the saved draft, screening snapshot, and critical review. It uses
+the same revision engine as the separate verification/review-directory mode.
+
+```bash
+python scientific_revision_v5/revise_existing_draft.py \
+  --from-run /path/to/video-run \
+  --claim-id fitness-02-c001 \
+  --out-dir /path/to/new-revision \
+  --dry-run
+```
+
+Remove `--dry-run` for one local Ollama revision. If the result requests
+`targeted_retrieval`, pass that output directory to `retrieve_evidence_gaps.py`
+and use the video run's `claims-draft.json` as `--claims-file`. A run paused
+before review needs to finish its critical review first. If that reviewer flags
+an extraction error, fix the extracted claim before revising the assessment.
 
 ## Replay a saved response
 
@@ -120,6 +141,25 @@ candidates for relevance screening, and `state.json` records query targets,
 hashes, and PubMed request history.
 
 ## Record abstract screening for the targeted round
+
+For a completed PubMed round, automatic screening evaluates each available
+abstract against each criterion that retrieved it. This uses local Ollama
+and saves provisional decisions for the existing appraisal handoff.
+
+```bash
+python scripts/screen_evidence_gaps.py \
+  --evidence /path/to/round/evidence-input.json \
+  --auto --max-new-calls 6 \
+  --out-dir /path/to/new-screening-run
+```
+
+If the call budget runs out, rerun against the same output directory to resume
+from `state.json`. When all available pairs have been screened, the directory
+contains `screening-notes.json` with `method=model` and `targeted-screening.json`.
+Use those two files in the checkpoint handoff below. Use a separate output
+directory for human or assisted notes if any model decision needs correction.
+
+### Screen with human or assisted notes
 
 Print the review packet with the complete abstract anchors and a notes template.
 Assess the intervention, measured outcome, and context for **each** criterion
