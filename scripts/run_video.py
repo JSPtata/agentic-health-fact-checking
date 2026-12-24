@@ -16,6 +16,9 @@ from types import SimpleNamespace as NS
 from unittest.mock import patch
 
 import select_screening_sources
+import review_feedback_router
+import review_loop_state
+import review_revision
 
 sys.dont_write_bytecode = True
 
@@ -75,6 +78,12 @@ class Runner:
             if sha((self.folder / name).read_bytes()) != digest:
                 raise ValueError("Saved artifact changed: " + name)
         files = [Path(m.__file__) for m in (extraction, retrieval, ranking, screening, preparer, reviews, adjudicator, workflow)]
+        files.append(Path(review_feedback_router.__file__))
+        files.append(Path(review_loop_state.__file__))
+        files.append(Path(__file__).with_name("review_retrieval.py"))
+        files.append(Path(__file__).with_name("retrieve_evidence_gaps.py"))
+        files.append(Path(review_revision.__file__))
+        files.append(Path(review_revision.contracts.__file__))
         files += [Path(__file__), Path(select_screening_sources.__file__), Path(__file__).with_name("gemini_backend.py")] + [Path(extraction.__file__).with_name(n + ".py") for n in
                   ("verification_schemas", "verification_tools", "verify_claim_agent", "local_quote_backend",
                    "diagnose_retrieval", "assess_source_roles", "rerank_cross_encoder", "adjudicate_claim")]
@@ -83,6 +92,7 @@ class Runner:
                    "model": self.a.model, "backend": os.environ.get("HEALTH_MODEL_BACKEND", "ollama"), "asr_model": self.a.asr_model,
                    "screen_top_k": self.a.screen_top_k, "verify_sources": self.a.verify_sources,
                    "max_seconds": self.a.max_seconds,
+                   "auto_revise": getattr(self.a, "auto_revise", False),
                    "code": {p.name: sha(p.read_bytes()) for p in files},
                    "versions": {n: version(n) for n in ("pydantic", "langgraph", "langgraph-checkpoint-sqlite")}}
         if self.state.get("binding") not in (None, binding):
@@ -309,7 +319,82 @@ class Runner:
         provenance = read(Path(result["draft_path"]).with_name("provenance.json"))
         return draft, provenance, f"{len(jobs)}/{available} ranked abstracts screened; " + provenance["coverage"]
 
-    def review(self, claim, transcript, draft, provenance, coverage):
+    def review_journal(self, claim_id):
+
+        histories = self.state.setdefault(
+            "review_actions", {}
+        )
+
+        actions = histories.setdefault(claim_id, [])
+
+        return review_loop_state.ReviewJournal(
+            actions,
+            self.save
+        )
+    
+
+    def revise(self, draft, provenance, feedback_path):
+
+        from local_quote_backend import quote_anchors
+
+        feedback_path = Path(feedback_path)
+        feedback = read(feedback_path)
+
+        prompt, schema, validate = review_revision.prepare_revision(
+            draft,
+            provenance,
+            feedback,
+            quote_anchors,
+            self.adj.decide
+        )
+
+        cid = draft["claim"]["claim_id"]
+        request_hash = feedback["request_sha256"]
+
+        journal = self.review_journal(cid)
+        entry = journal.find(request_hash)
+
+        result_path = feedback_path.with_name("revision.json")
+        key = "revision/" + cid + "/" + request_hash
+
+        if entry is not None and entry["status"] == "completed":
+
+            if (
+                entry["action"] != "revise"
+                or entry["feedback_hash"] != review_loop_state.feedback_hash(
+                    feedback["raw_review"]
+                )
+                or entry["result_ref"] != str(result_path)
+                or not result_path.is_file()
+                or self.state["calls"].get(key, {}).get("output") is None
+            ):
+                raise ValueError(
+                    "Completed revision cannot be safely replayed"
+                )
+
+        else:
+            journal.reserve(
+                request_hash,
+                feedback["raw_review"]
+            )
+
+        result = self.call(
+            key,
+            schema,
+            prompt,
+            validate
+        )
+
+        fixed(result_path, result)
+
+        journal.complete(
+            request_hash,
+            str(result_path)
+        )
+
+        return result, result_path
+
+    def review(self, claim, transcript, draft, coverage, directory):
         if self.a.review_mode == "pause":
             raise Pending("Draft ready for review; supply --reviewed PATH or use --review-mode model")
         string = {"type": "string", "minLength": 1, "maxLength": 500}
@@ -349,11 +434,185 @@ class Runner:
                 "resolved_objections": value["resolved_objections"], "unresolved_objections": value["unresolved_objections"]}
             self.rv.ReviewRecord.model_validate(record)
             return value, record
-        value, record = self.call("review/" + claim["claim_id"], schema, prompt, validate)
-        if value["decision"] != "accept" or not value["extraction_faithful"]:
-            raise Pending("Critical review: " + value["decision"] + "; " + value["summary"])
-        assessed, _ = self.rv.apply_review(draft, provenance, record)
-        return assessed, record
+        request_hash = sha(
+            json.dumps([schema, prompt], sort_keys=True).encode()
+        )
+
+        key = "review/" + claim["claim_id"] + "/" + request_hash
+
+        value, record = self.call(key, schema, prompt, validate)
+
+        # Preserve feedback for later corrective actions.
+        feedback_path = fixed(
+            directory / "review-attempts" / request_hash / "feedback.json",
+            {
+                "claim_id": claim["claim_id"],
+                "request_sha256": request_hash,
+                "draft_assessment_sha256": record["draft_assessment_sha256"],
+                "raw_review": value,
+                "review_record": record,
+            },
+        )
+        journal = self.review_journal(claim["claim_id"])
+
+        route = journal.route(request_hash, value)
+
+        return route, record, feedback_path
+
+
+
+    def review_until_decision(
+        self, claim, transcript, draft,
+        provenance, coverage, directory
+    ):
+
+        enabled = getattr(self.a, "auto_revise", False)
+
+        seen = set()
+
+        # One initial review + at most two revision reviews.
+        for index in range(3):
+
+            route, record, feedback_path = self.review(
+                claim, transcript, draft, coverage, directory
+            )
+
+            if not enabled:
+                return draft, provenance, route, record, feedback_path
+
+            feedback = read(feedback_path)
+
+            request_hash = feedback["request_sha256"]
+
+            journal = self.review_journal(claim["claim_id"])
+
+            entry = journal.find(request_hash)
+
+            # Recover a previously completed revision.
+            replay = (
+                route.reason == "review_action_already_completed"
+                and entry is not None
+                and entry["status"] == "completed"
+                and entry["action"] == "revise"
+            )
+
+            if route.action != "revise" and not replay:
+                return draft, provenance, route, record, feedback_path
+
+            # The current revision contract cannot add missing criteria.
+            if not feedback["raw_review"]["claim_requirements_complete"]:
+
+                route = review_feedback_router.Route(
+                    "pause",
+                    "claim_requirements_need_separate_correction"
+                )
+
+                return draft, provenance, route, record, feedback_path
+
+            # Additional defensive execution limit.
+            if index == 2:
+
+                route = review_feedback_router.Route(
+                    "pause",
+                    "revision_review_pass_limit"
+                )
+
+                return draft, provenance, route, record, feedback_path
+
+            seen.add(self.adj.assessment_hash(draft))
+
+            # Execute or replay the revision.
+            result, _ = self.revise(
+                draft,
+                provenance,
+                feedback_path
+            )
+
+            revised = result["draft"]
+
+            # Stop if an assessment version repeats.
+            if self.adj.assessment_hash(revised) in seen:
+
+                route = review_feedback_router.Route(
+                    "pause",
+                    "revision_cycle_detected"
+                )
+
+                return draft, provenance, route, record, feedback_path
+
+            # Review the new version in the next iteration.
+            draft = revised
+            provenance = result["provenance"]
+
+        raise RuntimeError("Unexpected review-loop exit")
+
+
+    def retrieve_targeted(self, claim, draft, provenance,
+                          feedback_path, prior_evidence):
+
+        import review_retrieval
+        import retrieve_evidence_gaps as gaps
+
+        feedback_path = Path(feedback_path)
+        feedback = read(feedback_path)
+
+        prompt, schema, validate = (
+            review_retrieval.prepare_targeted_request(
+                claim,
+                draft,
+                provenance,
+                feedback,
+                prior_evidence,
+                self.adj.decide
+            )
+        )
+
+        cid = claim["claim_id"]
+        request_hash = feedback["request_sha256"]
+
+        journal = self.review_journal(cid)
+
+        journal.reserve(
+            request_hash,
+            feedback["raw_review"]
+        )
+
+        key = "targeted-plan/" + cid + "/" + request_hash
+
+        binding = self.call(
+            key,
+            schema,
+            prompt,
+            validate
+        )
+
+        fixed(
+            feedback_path.with_name("targeted-plan.json"),
+            binding
+        )
+
+        folder = feedback_path.parent / "targeted-retrieval"
+
+        try:
+            result = gaps.execute_round(
+                claim,
+                binding,
+                folder,
+                os.environ.get("NCBI_EMAIL")
+            )
+
+        except (
+            OSError,
+            gaps.ParseError,
+            gaps.requests.RequestException
+        ) as error:
+
+            raise Pending(
+                "Targeted PubMed retrieval paused: " + str(error)
+            ) from error
+
+        # Keep the action started until scientific reassessment.
+        return result, folder / "evidence-input.json"
 
     def claim(self, claim, transcript, imported):
         cid = claim["claim_id"]
@@ -377,7 +636,40 @@ class Runner:
                 raise Pending(retrieval["status"])
             jobs, available = self.sources(claim, retrieval, directory)
             draft, provenance, coverage = self.draft(claim, jobs, available, directory)
-            assessment, record = self.review(claim, transcript, draft, provenance, coverage)
+            draft, provenance, route, record, feedback_path = (
+                self.review_until_decision(
+                    claim,
+                    transcript,
+                    draft,
+                    provenance,
+                    coverage,
+                    directory
+                )
+            )
+
+            if route.action != "accept":
+                return {
+                    "claim_id": cid,
+                    "claim_text": claim["claim_text"],
+                    "status": "review_or_retry_required",
+                    "verdict": None,
+                    "next_action": route.action,
+                    "route_reason": route.reason,
+                    "review_feedback_path": str(feedback_path),
+                    "error": (
+                        "Critical review: "
+                        + route.reason
+                        + "; "
+                        + record["summary"]
+                    ),
+                }
+
+            # Routing is not approval.
+            # Preserve the existing scientific validation gate.
+            assessment, _ = self.rv.apply_review(
+                draft, provenance, record
+            )
+
             fixed(directory / "review-record.json", record)
         if assessment["claim"] != {k: claim[k] for k in ("claim_id", "claim_text")}:
             raise ValueError("Reviewed assessment belongs to different claim wording")
@@ -497,6 +789,8 @@ def main():
     parser.add_argument("--max-new-calls", type=int, default=24)
     parser.add_argument("--max-seconds", type=int, default=300)
     parser.add_argument("--review-mode", choices=("model", "pause"), default="model")
+    parser.add_argument("--auto-revise", action="store_true",
+                        help="Enable bounded automatic scientific revision")
     parser.add_argument("--reviewed", action="append", default=[])
     parser.add_argument("--open-report", action="store_true")
     args = parser.parse_args()
