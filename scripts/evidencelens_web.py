@@ -9,7 +9,8 @@ import uuid
 from pathlib import Path
 import streamlit as st
 
-st.set_page_config(page_title="EvidenceLens / Implementation", layout="wide")
+APP_NAME = "ClipEvidence"
+st.set_page_config(page_title=APP_NAME, layout="wide")
 ROOT = Path.cwd()
 DATA = ROOT / "data"
 META = DATA / "ui-runtime"
@@ -53,9 +54,10 @@ def discover():
             job = read(path, {})
             if job.get("run"):
                 paths.append(Path(job["run"]))
+    local_runs = {path.resolve() for path in paths}
     return sorted(
-        set(paths),
-        key=lambda p: p.stat().st_mtime if p.exists() else 0,
+        (path for path in local_runs if path.is_relative_to(ROOT) and path.is_dir()),
+        key=lambda path: path.stat().st_mtime,
         reverse=True,
     )
 
@@ -124,99 +126,26 @@ def launch(source, kind, folder, budget, email, job=None):
     st.session_state.active_root = str(folder)
 
 
-st.title("EvidenceLens / implementation")
-st.caption(
-    "Actual video inputs → saved stage outputs → recorded verdicts."
-)
-st.markdown("""
-<style>
-h1,h2,h3,p,label,code,pre,[data-testid="stMetricValue"]{
-font-family:ui-monospace,Menlo,monospace!important
-}
-h1{letter-spacing:-1.5px}
-button{border-radius:3px!important}
-</style>
-""", unsafe_allow_html=True)
-
+st.html(f"<style>{Path(__file__).with_name('clipevidence_home.css').read_text()}</style>")
 with st.sidebar:
-    st.header("1 / Input")
-    choices = []
-    for base, kind in [
-        (DATA / "raw/videos", "video"),
-        (DATA / "processed/transcripts", "transcript"),
-    ]:
-        extensions = (
-            {".json"} if kind == "transcript"
-            else {".mp4", ".webm", ".mov", ".mkv", ".m4v", ".avi"}
-        )
-        if base.exists():
-            choices.extend(
-                (p, kind) for p in sorted(base.iterdir())
-                if p.is_file() and p.suffix.lower() in extensions
-            )
-
-    selected = st.selectbox(
-        "Project input",
-        choices,
-        index=None,
-        format_func=lambda item: f"[{item[1]}] {item[0].name}",
+    view = st.radio(
+        "View", ["Workspace", "Results", "Evaluation", "Architecture"],
+        key="clip_website_view",
     )
-    upload = st.file_uploader(
-        "Or upload a video",
-        type=["mp4", "webm", "mov", "mkv", "m4v", "avi"],
-    )
-    if upload:
-        raw = upload.getvalue()
-        if len(raw) > 120 * 1024 * 1024:
-            st.error("Upload limit: 120 MiB.")
-            st.stop()
-        filename = (
-            "upload-" + hashlib.sha256(raw).hexdigest()[:16]
-            + Path(upload.name).suffix.lower()
-        )
-        source = DATA / "raw/ui-uploads" / filename
-        source.parent.mkdir(parents=True, exist_ok=True)
-        if not source.exists():
-            source.write_bytes(raw)
-        selected = (source, "video")
-
-    st.caption("Video limit: 300 seconds. Local model: qwen3:4b.")
-    email = st.text_input(
-        "NCBI contact email", value=os.environ.get("NCBI_EMAIL", "")
-    )
-    budget = st.selectbox("New model-call budget", [6, 12, 24, 30], index=1)
-
-    if st.button(
-        "Run new workflow", type="primary", disabled=selected is None
-    ):
-        try:
-            folder = DATA / "processed/web-runs" / (
-                time.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:8]
-            )
-            launch(selected[0], selected[1], folder, budget, email)
-            st.rerun()
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            st.error(str(error))
-
-    st.header("2 / Saved runs")
+    st.divider()
+    st.header("Saved runs")
     runs = discover()
 
     def choose_run():
-        st.session_state.active_root = str(st.session_state.run_choice)
+        if selected_run := st.session_state.run_choice:
+            st.session_state.active_root = str(selected_run)
 
     st.selectbox(
-        "Open existing outputs",
-        runs,
-        index=None,
-        key="run_choice",
-        on_change=choose_run,
-        format_func=lambda p: str(p.relative_to(ROOT)),
+        "Open a saved run", runs, index=None, key="run_choice",
+        on_change=choose_run, format_func=lambda path: str(path.relative_to(ROOT)),
     )
-    st.caption("Opening saved outputs makes no model calls.")
     if st.button("Refresh saved runs"):
         st.rerun()
-
-    view = st.radio('Website view', ['Implementation', 'Architecture', 'Results', 'Evaluation'], key='el_website_view')
 
 # EVIDENCELENS_ARCHITECTURE_VIEW_V1
 if view == 'Architecture':
@@ -256,6 +185,89 @@ if view == "Evaluation":
         "Only the two fresh-sample runs form a same-sample comparison."
     )
     st.stop()
+
+st.html(
+    f"""
+<section class="clip-intro" aria-label="{APP_NAME}">
+    <div class="clip-brand">{APP_NAME}</div>
+    <h1>Check the claim<br>behind <span>the clip.</span></h1>
+    <p>Upload a short health video and see which PubMed abstracts address its claims.</p>
+</section>
+"""
+)
+upload_column, sample_column = st.columns([2, 1], gap="large")
+with upload_column, st.container(key="clip_upload_panel"):
+    st.header("Upload a clip", anchor="check-a-video")
+    upload = st.file_uploader(
+        "Drag a video here or choose a file",
+        type=["mp4", "webm", "mov", "mkv", "m4v", "avi"],
+    )
+    st.caption("Videos up to 5 minutes and 120 MiB.")
+    with st.expander("Project files and run settings"):
+        choices = []
+        for base, kind in [
+            (DATA / "raw/videos", "video"),
+            (DATA / "processed/transcripts", "transcript"),
+        ]:
+            extensions = (
+                {".json"} if kind == "transcript"
+                else {".mp4", ".webm", ".mov", ".mkv", ".m4v", ".avi"}
+            )
+            if base.exists():
+                choices.extend(
+                    (p, kind) for p in sorted(base.iterdir())
+                    if p.is_file() and p.suffix.lower() in extensions
+                )
+
+        selected = st.selectbox(
+            "Use a project video or transcript",
+            choices,
+            index=None,
+            format_func=lambda item: f"[{item[1]}] {item[0].name}",
+        )
+        email = st.text_input(
+            "NCBI contact email", value=os.environ.get("NCBI_EMAIL", "")
+        )
+        budget = st.selectbox("New model-call budget", [6, 12, 24, 30], index=1)
+    if upload:
+        raw = upload.getvalue()
+        if len(raw) > 120 * 1024 * 1024:
+            st.error("Upload limit: 120 MiB.")
+            st.stop()
+        filename = (
+            "upload-" + hashlib.sha256(raw).hexdigest()[:16]
+            + Path(upload.name).suffix.lower()
+        )
+        source = DATA / "raw/ui-uploads" / filename
+        source.parent.mkdir(parents=True, exist_ok=True)
+        if not source.exists():
+            source.write_bytes(raw)
+        selected = (source, "video")
+
+    if st.button(
+        "Check video claims", type="primary", disabled=selected is None
+    ):
+        try:
+            folder = DATA / "processed/web-runs" / (
+                time.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:8]
+            )
+            launch(selected[0], selected[1], folder, budget, email)
+            st.rerun()
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            st.error(str(error))
+
+
+with sample_column:
+    st.html("""
+<article class="clip-sample" aria-label="Example claim">
+    <div class="clip-sample-label">Example claim</div>
+    <blockquote>Mean systolic blood pressure <mark>fell over 20 weeks</mark> in a walking pilot.</blockquote>
+    <div class="clip-sample-footer">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/37623330/" target="_blank" rel="noopener noreferrer">Read the PubMed abstract ↗</a>
+        <small>Single-arm pilot with 21 participants</small>
+    </div>
+</article>
+""")
 
 # EVIDENCELENS_USABILITY_CONTROLS_V1
 from evidencelens_controls import stage_navigation
@@ -313,7 +325,8 @@ def outputs():
             st.session_state.get("process") and process_folder == str(folder)
         ):
             status = "previous_process_not_monitored"
-        st.write("Run status:", status)
+        st.subheader("Run progress")
+        st.write("Status:", status.replace("_", " "))
         if report.get("error"):
             st.warning(report["error"])
 

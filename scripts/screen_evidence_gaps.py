@@ -22,7 +22,7 @@ class ScreeningDecision(Strict):
 class ReviewNotes(Strict):
     evidence_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     reviewer: str = Field(min_length=1)
-    method: Literal["human", "assisted"]
+    method: Literal["human", "assisted", "model"]
     decisions: list[ScreeningDecision]
 
 

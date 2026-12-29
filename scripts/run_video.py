@@ -81,6 +81,8 @@ class Runner:
         files.append(Path(review_feedback_router.__file__))
         files.append(Path(review_loop_state.__file__))
         files.append(Path(__file__).with_name("review_retrieval.py"))
+        files.append(Path(__file__).with_name("review_screening.py"))
+        files.append(Path(__file__).with_name("screen_evidence_gaps.py"))
         files.append(Path(__file__).with_name("retrieve_evidence_gaps.py"))
         files.append(Path(review_revision.__file__))
         files.append(Path(review_revision.contracts.__file__))
@@ -613,6 +615,44 @@ class Runner:
 
         # Keep the action started until scientific reassessment.
         return result, folder / "evidence-input.json"
+
+    def screen_targeted(self, claim, retrieval, evidence_path):
+        import review_screening
+
+        evidence_path = Path(evidence_path)
+        directory = evidence_path.parent / "model-screening"
+
+        notes_path = directory / "screening-notes.json"
+        report_path = directory / "targeted-screening.json"
+
+        replay_only = notes_path.exists() or report_path.exists()
+
+        def cached_call(key, schema, prompt, validator):
+            if replay_only and self.state["calls"].get(key, {}).get("output") is None:
+                raise ValueError("Completed screening cache missing: " + key)
+            return self.call(key, schema, prompt, validator)
+
+        reviewer = os.environ.get("HEALTH_MODEL_BACKEND", "ollama") + ":" + self.a.model
+
+        notes, report = review_screening.screen_round(
+            claim,
+            retrieval,
+            evidence_path.read_bytes(),
+            reviewer,
+            cached_call
+        )
+
+        outputs = ((notes_path, notes), (report_path, report))
+
+        for path, value in outputs:
+            if path.exists() and path.read_bytes() != review_screening.encode(value):
+                raise ValueError("Immutable screening artifact changed: " + str(path))
+
+        for path, value in outputs:
+            if not path.exists():
+                fixed(path, value)
+
+        return report, notes_path, report_path
 
     def claim(self, claim, transcript, imported):
         cid = claim["claim_id"]
