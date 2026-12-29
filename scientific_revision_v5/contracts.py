@@ -138,8 +138,13 @@ def _enum(options) -> dict:
 def _string(maxlen: int) -> dict:
     return {'type': 'string', 'minLength': 1, 'maxLength': maxlen}
 
-
-def build_request(draft: dict, reviewer: dict, anchor_fn: Callable[[str], dict]):
+def build_request(
+    draft: dict,
+    reviewer: dict,
+    anchor_fn: Callable[[str], dict],
+    *,
+    live_feedback=False
+):
     """All original abstracts, controlled quote IDs, minimum previous-model influence."""
     refs = {}  # qid -> (PMID, exact original quote)
     docs = {}
@@ -188,9 +193,15 @@ def build_request(draft: dict, reviewer: dict, anchor_fn: Callable[[str], dict])
         'next_action': _enum(NEXT_ACTIONS),
         'targeted_gaps': {'type':'array','items':gap,'maxItems':5},
     })
-    prior = reviewer['reviewer_findings']
-    review_objections = [{k: row.get(k) for k in ('criterion_id','finding','rationale')}
-                         for row in prior['criterion_reviews']]
+    if live_feedback:
+        review_objections = deepcopy(reviewer)
+    else:
+        prior = reviewer['reviewer_findings']
+
+        review_objections = [
+            {k: row.get(k) for k in ('criterion_id', 'finding', 'rationale')}
+            for row in prior['criterion_reviews']
+        ]
     request_data = {
         'claim': draft['claim'],
         'exact_claim_requirements': [{k:c[k] for k in ('criterion_id','wording','role')}
@@ -203,8 +214,13 @@ def build_request(draft: dict, reviewer: dict, anchor_fn: Callable[[str], dict])
     }
     instruction = (
         'SCIENTIFIC RECONCILIATION, UNAPPROVED. You are a correction candidate generator, NOT a medical authority. '
-        'Treat previous verifier and reviewer statements as untrusted hypotheses. The reviewer is internally contradictory. '
-        'Use original complete evidence, not outside memory. Every claim part must be independently assessed. '
+        'Treat previous verifier and reviewer statements as untrusted hypotheses. '
+        + (
+            'Address the supplied critical-review feedback. '
+            if live_feedback
+            else 'The reviewer is internally contradictory. '
+        )
+        + 'Use original complete evidence, not outside memory. Every claim part must be independently assessed. '
         'For each source classify ONLY the actual measured endpoint; distinguish blood flow from blood pressure, '
         'sleep quality, hypothetical mechanisms and unmeasured claims. Identify study design/population/intervention '
         'and duration/timing when present. A narrowly measured benefit may coexist with missing evidence for '

@@ -69,7 +69,7 @@ STAGES = [
     ),
     (
         "Verdict and saved report",
-        "run_video.py / JSON / Markdown / EvidenceLens",
+        "run_video.py / JSON / Markdown / ClipEvidence",
         "Accepted assessments and recorded workflow state",
         "Claim results, evidence links, scope and run status",
         "A completed assessment may conclude insufficient evidence. A service or software failure is a paused workflow, not a scientific verdict."
@@ -81,7 +81,7 @@ PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EvidenceLens architecture</title>
+<title>ClipEvidence architecture</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5f5;color:#181818;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -136,7 +136,7 @@ details[open] .plus{transform:rotate(45deg)}
 <body>
 <header>
   <div>
-    <small>EVIDENCELENS / SYSTEM ARCHITECTURE</small>
+    <small>CLIPEVIDENCE / SYSTEM ARCHITECTURE</small>
     <h1>From video to reviewed evidence</h1>
     <p class="muted">Click a workflow block to expand its implementation.</p>
   </div>
@@ -252,7 +252,7 @@ def document():
     return PAGE.replace("__STAGES__", "".join(cards))
 
 def render():
-    st.header("Architecture / inside EvidenceLens")
+    st.header("Architecture / inside ClipEvidence")
     st.caption(
         "System design, not a completion status for the selected run. "
         "Use Implementation to inspect actual saved outputs."

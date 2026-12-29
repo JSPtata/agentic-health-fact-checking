@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Morning stretch",
+    "video": "videos/clip1.mp4",
+    "analysis": [
+      {
+        "claim": "Always stretch your body after waking up to boost circulation.",
+        "status": "Review or retry required",
+        "explanation": "The run paused because no complete abstract fit the bounded local request. No final verdict was reached.",
+        "sources": []
+      },
+      {
+        "claim": "Avoid drinking coffee on an empty stomach to prevent acidity.",
+        "status": "Review or retry required",
+        "explanation": "The run paused because no complete abstract fit the bounded local request. No final verdict was reached.",
+        "sources": []
+      },
+      {
+        "claim": "Eat fruits before meals, not after, for better digestion.",
+        "status": "Review or retry required",
+        "explanation": "The retrieval step returned no usable abstracts. No final verdict was reached.",
+        "sources": []
+      },
+      {
+        "claim": "The best time for exercise is early morning or evening.",
+        "status": "Claim clarification required",
+        "explanation": "The run paused and requires clarification.",
+        "sources": []
+      },
+      {
+        "claim": "Avoid screen time at least 30 minutes before going to bed.",
+        "status": "Claim clarification required",
+        "explanation": "The run paused and requires clarification.",
+        "sources": []
+      },
+      {
+        "claim": "Maintain proper posture while sitting to prevent back pain.",
+        "status": "Review or retry required",
+        "explanation": "The critical review requested revision. It found that the retrieved study did not directly measure prevention of back pain while sitting. No final verdict was reached.",
+        "sources": [
+          {
+            "title": "Retrieved study discussed in the review — PMID 39296165",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39296165/"
+          }
+        ]
+      },
+      {
+        "claim": "Replace sugary drinks with herbal tea for a healthier alternative.",
+        "status": "Claim clarification required",
+        "explanation": "The run paused and requires clarification.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "title": "Fitness 01",
+    "video": "videos/fitness-01.webm",
+    "analysis": null
+  },
+  {
+    "title": "Nutrition 01",
+    "video": "videos/nutrition-01.webm",
+    "analysis": null
+  },
+  {
+    "title": "Nutrition 02",
+    "video": "videos/nutrition-02.webm",
+    "analysis": null
+  },
+  {
+    "title": "Skin Hair 01",
+    "video": "videos/skin_hair-01.webm",
+    "analysis": null
+  },
+  {
+    "title": "Skin Hair 02",
+    "video": "videos/skin_hair-02.webm",
+    "analysis": null
+  },
+  {
+    "title": "Supplements 01",
+    "video": "videos/supplements-01.webm",
+    "analysis": null
+  },
+  {
+    "title": "Supplements 02",
+    "video": "videos/supplements-02.webm",
+    "analysis": null
+  },
+  {
+    "title": "Weight Loss 01",
+    "video": "videos/weight_loss-01.webm",
+    "analysis": null
+  },
+  {
+    "title": "Weight Loss 02",
+    "video": "videos/weight_loss-02.webm",
+    "analysis": null
+  }
+]
