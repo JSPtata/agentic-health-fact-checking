@@ -283,6 +283,9 @@ def _evidence_priority(card):
 
 
 # Claim requirement contract v1: conservative checklist, not semantic proof.
+import claim_reference
+
+
 def claim_requirements(claim):
     text = claim["claim_text"]
     rows = [{
@@ -456,6 +459,7 @@ def bounded_request(claim, cards, maximum, *, include_screened_out=False):
         )
     priority = _evidence_priority
 
+    prompt += claim_reference.guidance(claim)
     requirements = claim_requirements(claim)
     def make(chosen):
         docs, refs, aliases = {}, {}, {}

@@ -131,6 +131,13 @@ def request_data(claim, source, target=None):
         "complete_abstract": anchors,
     }
 
+    if claim.get("reference"):
+        ref = claim["reference"]
+        context["reference_from_transcript"] = {
+            ref["phrase"]: ref["resolved_to"],
+            "quote": ref["quote"],
+        }
+
     prompt = PROMPT
     if target is not None:
         context["target_criterion"] = target
