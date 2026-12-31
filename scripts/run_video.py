@@ -19,6 +19,7 @@ import select_screening_sources
 import review_feedback_router
 import review_loop_state
 import review_revision
+import claim_reference
 
 sys.dont_write_bytecode = True
 
@@ -80,6 +81,7 @@ class Runner:
         files = [Path(m.__file__) for m in (extraction, retrieval, ranking, screening, preparer, reviews, adjudicator, workflow)]
         files.append(Path(review_feedback_router.__file__))
         files.append(Path(review_loop_state.__file__))
+        files.append(Path(claim_reference.__file__))
         files.append(Path(__file__).with_name("review_retrieval.py"))
         files.append(Path(__file__).with_name("review_screening.py"))
         files.append(Path(__file__).with_name("screen_evidence_gaps.py"))
@@ -224,14 +226,21 @@ class Runner:
             return read(path)["claims"]
         self.model()
         claims, seen = [], set()
-        for index, passage in enumerate(self.ex.chunks(self.ex.source_text(transcript))):
+        passages = [p for c in self.ex.chunks(self.ex.source_text(transcript)) for p in self.ex.split_items(c)]
+        for index, passage in enumerate(passages):
             rows = self.call("extraction/" + str(index), self.ex.SCHEMA,
                              self.ex.PROMPT + passage, lambda v: self.ex.check(v, passage))
             for row in rows:
                 identity = self.ex.norm(row["claim_text"]).casefold()
                 if identity not in seen:
                     seen.add(identity)
+                    ref = claim_reference.resolve(row, passage)
+                    if ref:
+                        row["reference"] = ref
                     claims.append({**row, "claim_id": f"{transcript['video_id']}-c{len(claims)+1:03d}"})
+        claims = self.ex.drop_containers(claims)
+        for number, row in enumerate(claims, 1):
+            row["claim_id"] = f"{transcript['video_id']}-c{number:03d}"
         if not claims:
             raise Pending("No claims extracted; review speech/OCR before concluding that no claims exist")
         fixed(path, {"claims": claims, "status": "model_extracted_provisional"})
@@ -351,6 +360,8 @@ class Runner:
         )
 
         cid = draft["claim"]["claim_id"]
+        known = read(self.folder / "claims-draft.json", {}).get("claims", [])
+        prompt += claim_reference.guidance(next((c for c in known if c["claim_id"] == cid), {}))
         request_hash = feedback["request_sha256"]
 
         journal = self.review_journal(cid)
@@ -419,13 +430,18 @@ class Runner:
             "overlooked contradictory evidence; do not accept just because JSON is valid. Accept may acknowledge limited evidence "
             "only if the exact claim is fully decomposed and its limits are explicit. If revisions or extra retrieval are needed, "
             "choose revise or needs_more_evidence. Cover every criterion and explicitly resolve every original objection. "
-            "Do not claim independent/expert review.\n" + json.dumps({"claim": claim,
+            "Do not claim independent/expert review." + claim_reference.guidance(claim) + "\n" + json.dumps({"claim": claim,
                 "source_transcript_ocr": self.ex.source_text(transcript), "draft": draft, "coverage": coverage}, ensure_ascii=False))
         def validate(value):
             if set(value) != set(schema["properties"]) or value["decision"] not in ("accept", "revise", "needs_more_evidence"):
                 raise ValueError("Invalid critical-review fields")
             if type(value["extraction_faithful"]) is not bool or type(value["claim_requirements_complete"]) is not bool:
                 raise ValueError("Critical-review flags must be booleans")
+            added = claim_reference.unstated_strength(claim["claim_text"], [draft.get("summary")] + [
+                c.get(k) for c in draft.get("criteria", []) for k in ("wording", "rationale")])
+            if added and value["decision"] == "accept":  # only ever makes review stricter
+                value = {**value, "decision": "revise", "unresolved_objections": value["unresolved_objections"] + [
+                    {"severity": "major", "problem": "Draft uses wording the speaker did not: " + ", ".join(added)}]}
             record = {"schema_version": "assessment-review-v1", "claim_id": claim["claim_id"],
                 "draft_assessment_sha256": self.adj.assessment_hash(draft),
                 "decision": "accept" if value["decision"] == "accept" else "revise",
@@ -664,16 +680,26 @@ class Runner:
                 return {"claim_id": cid, "claim_text": claim["claim_text"],
                         "status": "claim_clarification_required", "verdict": None,
                         "error": issue}
+            if (claim_reference.referential(claim.get("exposure")) and not claim.get("reference")
+                    and not self.rt.exploratory_outcome_plan(claim)):
+                return {"claim_id": cid, "claim_text": claim["claim_text"], "status": "claim_clarification_required",
+                        "verdict": None, "clarification_reason": f'"{claim["exposure"]}" refers to something the '
+                        "transcript does not clearly name. Say what it means. No research search was run."}
             if ((not claim.get("outcome") or self.rt._generic_outcome(claim["outcome"]))
                     and not self.rt.exploratory_outcome_plan(claim)):
-                return {"claim_id": cid, "claim_text": claim["claim_text"], "status": "claim_clarification_required", "verdict": None}
+                outcome = claim.get("outcome")
+                reason = (f'"{outcome}" is too general to search. Name the specific health effect.' if outcome else
+                          f'No health effect was stated for "{claim["exposure"]}", so there is nothing specific to check.'
+                          if claim.get("exposure") else "No specific behaviour and health effect were stated.")
+                return {"claim_id": cid, "claim_text": claim["claim_text"], "status": "claim_clarification_required",
+                        "verdict": None, "clarification_reason": reason + " No research search was run."}
             retrieval = self.retrieve(claim, directory / "retrieval")
             if retrieval["status"] == "claim_clarification_required":
                 return {"claim_id": cid, "claim_text": claim["claim_text"],
                         "status": retrieval["status"], "verdict": None,
                         "error": retrieval["reason"], "exploratory_retrieval": retrieval}
             if retrieval["status"] != "awaiting_relevance_screening":
-                raise Pending(retrieval["status"])
+                raise Pending(retrieval["status"] + (": " + retrieval["reason"] if retrieval.get("reason") else ""))
             jobs, available = self.sources(claim, retrieval, directory)
             draft, provenance, coverage = self.draft(claim, jobs, available, directory)
             draft, provenance, route, record, feedback_path = (
@@ -728,6 +754,24 @@ class Runner:
 
     def report(self, error=None):
         rows = self.state["claims"]
+        draft = read(self.folder / "claims-draft.json", {})
+        refs = {c["claim_id"]: c["reference"] for c in draft.get("claims", []) if c.get("reference")}
+        for row in rows:
+            if row["claim_id"] in refs:
+                row["reference"] = refs[row["claim_id"]]
+        saved = read(self.folder / "transcript.json", {})
+        spoken, spans = "", []
+        for segment in saved.get("segments", []):
+            piece = " ".join(segment.get("text", "").split())
+            if piece and "start" in segment and "end" in segment:
+                spans.append((len(spoken), len(spoken) + len(piece), segment["start"], segment["end"]))
+                spoken += piece + " "
+        for row in rows:
+            wanted = " ".join(row["claim_text"].split())
+            at = spoken.find(wanted)
+            hit = [s for s in spans if at >= 0 and s[0] < at + len(wanted) and s[1] > at]
+            if hit:
+                row["source_time"] = {"start": hit[0][2], "end": hit[-1][3]}
         complete = not error and bool(rows) and all(
             r.get("verdict") is not None or (
                 r["status"] == "claim_clarification_required" and not r.get("error")
@@ -744,7 +788,7 @@ class Runner:
             lines += ["Blocked stage: " + error, ""]
         for row in rows:
             lines += ["## " + row["claim_id"], "", row["claim_text"], "", "Result: " + (row.get("verdict") or row["status"]), "",
-                      row.get("error", row.get("adjudication", {}).get("summary", "")), ""]
+                      row.get("error") or row.get("clarification_reason") or row.get("adjudication", {}).get("summary", ""), ""]
             if exploration := row.get("exploratory_retrieval"):
                 lines += ["### Exploratory PubMed candidates", ""]
                 for search in exploration["explorations"]:

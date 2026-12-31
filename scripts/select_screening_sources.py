@@ -103,6 +103,9 @@ def reported_body_fat(abstract, *, results_only=False, prefer_amount=False):
     return first
 
 
+import claim_reference
+
+
 def semantic_order(job):
     ranks = job["source"]["metadata"]["ranking_positions"]
     return ranks.get("cross_encoder", 10**9), ranks.get("bi_encoder", 10**9)
@@ -110,6 +113,8 @@ def semantic_order(job):
 
 def screen_shortlist(claim, jobs, limit):
     ranked = sorted(jobs, key=semantic_order)
+    if not body_fat_outcome(claim):  # stable sort keeps the model's order within each score
+        ranked.sort(key=lambda job: -claim_reference.measured_score(claim, job["source"].get("text", "")))
     chosen = ranked[:limit]
     if not chosen or not body_fat_outcome(claim):
         return chosen

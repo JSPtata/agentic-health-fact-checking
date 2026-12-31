@@ -42,6 +42,9 @@ _EDGE_WORDS = _DIRECTION_WORDS | {
 }
 
 
+import claim_reference
+
+
 def _generic_outcome(value):
     return " ".join(value.casefold().split()) in {
         "health", "healthy", "healthier", "healthier alternative",
@@ -183,6 +186,22 @@ def _body_fat_discovery(exposure, probes, default_exposure):
     return exposure_block + ' AND ("fat mass"[tiab] OR "body fat"[tiab])'
 
 
+def discovery_queries(claim, terms):
+    """Broader probes: no spoken number and no long conversational phrase required."""
+    blocks = []
+    for name in ("exposure", "outcome"):
+        source = claim.get(name) or ""
+        if name == "exposure":
+            own = claim_reference.exposure_concepts(claim)
+        else:
+            own = [claim_reference.core_outcome(source)]
+        if not claim.get("reference") or name != "exposure":
+            own += [source] if len(source.split()) <= 2 else []
+        choices = [t for t in dict.fromkeys(own + terms[name + "_terms"]) if t] or [source]
+        blocks.append("(" + " OR ".join(_source_phrase(t) for t in choices) + ")")
+    return [" AND ".join(blocks)]
+
+
 def compile_plan(claim, plan):
     terms = _plan_terms(claim, plan)
     blocks = {}
@@ -204,7 +223,10 @@ def compile_plan(claim, plan):
                 name + " must be grounded in the unchanged claim"
             )
 
-        alternatives = [_source_phrase(source)]
+        concepts = claim_reference.exposure_concepts(claim) if name == "exposure" else []
+        alternatives = [_source_phrase(t) for t in concepts] or [_source_phrase(source)]
+        if name == "outcome" and claim_reference.core_outcome(source):
+            alternatives.append(_source_phrase(claim_reference.core_outcome(source)))
         probes = terms[name + "_terms"]
         words = set(re.findall(r"\w+", source.casefold()))
 
@@ -316,6 +338,11 @@ def query_plan(claim, folder, state, model):
             }
             for search in feedback
         ])
+        base_prompt += (" The searches found nothing. Give DIFFERENT standard biomedical synonyms. "
+                        "Do not copy conversational phrases or spoken numbers. ALREADY TRIED: "
+                        + json.dumps(state.get("previous_terms", {})))
+        if claim.get("reference"):
+            base_prompt += " The unclear exposure refers to: " + claim["reference"]["resolved_to"]
 
     while len(state["planner_attempts"]) < 2:
         previous_errors = [
@@ -353,7 +380,7 @@ def query_plan(claim, folder, state, model):
                         {"role": "user", "content": prompt}
                     ],
                     "options": {
-                        "temperature": 0,
+                        "temperature": 0.4 if feedback else 0,
                         "num_ctx": 8192,
                         "num_predict": 700,
                     },
@@ -376,7 +403,14 @@ def query_plan(claim, folder, state, model):
                 raise ValueError("Incomplete Ollama concept plan")
 
             concepts = json.loads(raw["message"]["content"])
-            queries = compile_plan(claim, concepts)
+            if feedback:
+                terms = _plan_terms(claim, concepts)
+                tried = {t.casefold() for values in state.get("previous_terms", {}).values() for t in values}
+                if not {t.casefold() for name in ("exposure_terms", "outcome_terms") for t in terms[name]} - tried:
+                    raise ValueError("Retry repeated the terms that already returned nothing")
+                queries = discovery_queries(claim, terms)
+            else:
+                queries = compile_plan(claim, concepts)
 
             old = {
                 " ".join(search["query"].split()).casefold()
@@ -423,6 +457,22 @@ def query_plan(claim, folder, state, model):
         "retrieval_budget_exhausted",
     )
 
+
+
+def retry_queries(claim, folder, state, model):
+    try:
+        return query_plan(claim, folder, state, model)
+    except RetrievalPaused as error:
+        if getattr(error, "status", "") != "retrieval_budget_exhausted":
+            raise
+        tried = {s["query"] for s in state["zero_result_searches"]}
+        queries = [q for q in discovery_queries(claim, {"exposure_terms": [], "outcome_terms": []}) if q not in tried]
+        errors = [e["error"] for e in state["planner_attempts"] if e.get("error")]
+        state["retry_note"] = "Planner retry failed: " + (errors[-1][:200] if errors else "no attempts left")
+        if not queries:
+            raise RetrievalPaused("No PubMed matches. " + state["retry_note"], "retrieval_budget_exhausted")
+        state["queries"] = queries
+        return queries
 
 
 def retrieve(claim, directory, model, email):
@@ -508,7 +558,8 @@ def retrieve(claim, directory, model, email):
         try:
             queries = (
                 [item["query"] for item in exploration]
-                if exploration else query_plan(claim, folder, state, model)
+                if exploration else (retry_queries if state.get("zero_result_searches") else query_plan)(
+                    claim, folder, state, model)
             )
             searches, small, all_ids, records = collect(
                 SharedRateNCBI(folder, state, email),
@@ -518,13 +569,13 @@ def retrieve(claim, directory, model, email):
             if (
                 not exploration and not all_ids
                 and not state.get("zero_result_searches")
-                and len(state["planner_attempts"]) < 2
             ):
                 state["zero_result_searches"] = searches
+                state["previous_terms"] = state.get("concept_plan", {})
                 state.pop("queries", None)
                 dump(path, state)
 
-                queries = query_plan(claim, folder, state, model)
+                queries = retry_queries(claim, folder, state, model)
                 searches, small, all_ids, records = collect(
                     SharedRateNCBI(folder, state, email), queries
                 )
@@ -598,6 +649,9 @@ def retrieve(claim, directory, model, email):
             ],
             "queries": [item["query"] for item in searches],
         }
+        if not usable and not exploration:
+            result["reason"] = ("No usable PubMed abstracts. Tried: " + " | ".join(result["queries"])
+                                + (". " + state["retry_note"] if state.get("retry_note") else ""))
         if exploration:
             available = {article["pmid"] for article in articles if article["abstract_available"]}
             labeled_searches = [

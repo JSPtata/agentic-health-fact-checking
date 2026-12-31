@@ -45,6 +45,24 @@ def chunks(text, limit=2200):
     return result
 
 
+ITEM = re.compile(r"(?:^|(?<=[.!?]\s))(?=(?:and\s+)?number\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b)", re.I)
+
+
+def split_items(passage):
+    """Give each numbered tip its own passage; a lone question is not a claim."""
+    parts = [passage]
+    if len(ITEM.findall(passage)) >= 2:
+        parts = [p.strip() for p in ITEM.split(passage) if p.strip()]
+    return [p for p in parts if not re.fullmatch(r"[^.!?]+\?", p)]
+
+
+def drop_containers(claims):
+    """Remove a span that merely wraps two or more other extracted claims."""
+    texts = [norm(c["claim_text"]).casefold() for c in claims]
+    return [c for c, t in zip(claims, texts)
+            if sum(other != t and other in t for other in set(texts)) < 2]
+
+
 FIELDS = ("claim_text", "exposure", "outcome", "context")
 SCHEMA = {"type": "object", "required": ["claims"], "additionalProperties": False,
           "properties": {"claims": {"type": "array", "maxItems": 12, "items": {
@@ -60,6 +78,10 @@ span covering both. Include intervening sentences; never stitch or paraphrase.
 Keep conditions, comparisons, exclusions, negation, magnitude and timing.
 Do not repeat the individual instruction fragments of the same health assertion.
 Keep genuinely independent recommendations separate.
+Never put two topics (for example exercise and sleep) in one claim_text, and never
+return a long span that contains other claims. Do not extract questions.
+When the speaker says a behaviour affects, hampers or improves something, that
+thing is the outcome. A recommendation alone does not imply an effect.
 
 FIELDS:
 - claim_text: a verbatim contiguous source span, possibly several sentences.

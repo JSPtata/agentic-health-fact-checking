@@ -131,6 +131,10 @@ def request_data(claim, source):
         "complete_abstract": anchors,
     }
 
+    if claim.get("reference"):
+        ref = claim["reference"]
+        context["reference_from_transcript"] = {ref["phrase"]: ref["resolved_to"], "quote": ref["quote"]}
+
     prompt = PROMPT + json.dumps(
         context,
         ensure_ascii=False,
